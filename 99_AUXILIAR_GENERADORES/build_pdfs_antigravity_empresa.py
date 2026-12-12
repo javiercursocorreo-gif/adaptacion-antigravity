@@ -351,6 +351,24 @@ def build_02_gap():
     ]
     for t, desc in pasos:
         doc.box(t, [desc])
+    doc.section("Que hago manana cuando lleguen nuevos requisitos o un nuevo proyecto?")
+    doc.box(
+        "Caso A - Mismo proyecto, llega una Vuelta 2 (mas requisitos para anadir)",
+        [
+            "- NO borres los documentos antiguos de 02_FUENTES_DATOS. Crea una subcarpeta (ej: Lote_02) y mete ahi los nuevos.",
+            "- Pide a Antigravity: 'Incorpora los nuevos requisitos de Lote_02 y genera una nueva version del Excel (v2) en 03_INFORMES_SALIDA sin borrar ni sobrescribir el Excel v1 anterior'.",
+            "- Asi conservas el historial intacto y el nuevo Excel va creciendo con los nuevos requisitos debajo (o en una pestana nueva si prefieres)."
+        ],
+        bg="0.96 0.97 0.99", border="0.22 0.50 0.85"
+    )
+    doc.box(
+        "Caso B - Proyecto o cliente distinto (para no mezclar nada)",
+        [
+            "- Crea una subcarpeta con el nombre del nuevo proyecto dentro de 02_FUENTES_DATOS (ej: Proyecto_Cliente_B) y pon ahi sus requisitos y analisis.",
+            "- Antigravity generara su propio Excel independiente en 03_INFORMES_SALIDA (ej: GAP_Proyecto_Cliente_B_fecha.xlsx) sin mezclarlo con proyectos anteriores."
+        ],
+        bg="0.91 0.98 0.94", border="0.13 0.77 0.37", title_color="0.02 0.30 0.14"
+    )
     doc.save(os.path.join(OUT_DIR, "02. PROCEDIMIENTO_GAP_FUNCIONAL_DETERMINISTA.pdf"))
 
 

@@ -12,7 +12,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 2566 >>
+<< /Length 2641 >>
 stream
 0.06 0.09 0.16 rg
 44 721.89 507.28 74.00 re f
@@ -58,10 +58,10 @@ BT /F1 9.3 Tf 56 514.19 Td (- desactivar_gobernanza.bat: desactiva temporalmente
 0.22 0.74 0.97 rg
 44 429.79 4 59.60 re f
 0.06 0.14 0.28 rg
-BT /F2 10 Tf 56 473.39 Td (Carpeta 99_AUXILIAR_SISTEMA \(ficheros internos que NO necesitas abrir\)) Tj ET
+BT /F2 10 Tf 56 473.39 Td (Carpeta 99_AUXILIAR_SISTEMA \(motor comun y ficheros internos que NO necesitas abrir\)) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 458.39 Td (Guarda las plantillas CSV, el indice del proyecto, el estado de tareas y la configuracion interna que) Tj ET
-BT /F1 9.3 Tf 56 445.59 Td (Antigravity lee automaticamente.) Tj ET
+BT /F1 9.3 Tf 56 458.39 Td (Guarda el motor de scripts Python comun que Antigravity reutiliza en todos tus analisis GAP \(carpeta) Tj ET
+BT /F1 9.3 Tf 56 445.59 Td (motor_gap\), junto con las plantillas CSV, el indice del proyecto y la configuracion interna.) Tj ET
 0.75 0.78 0.82 RG 0.5 w
 44 34 m 551.28 34 l S
 0.40 0.45 0.52 rg
@@ -80,9 +80,9 @@ xref
 0000000115 00000 n 
 0000000212 00000 n 
 0000000314 00000 n 
-0000002932 00000 n 
+0000003007 00000 n 
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-3075
+3150
 %%EOF

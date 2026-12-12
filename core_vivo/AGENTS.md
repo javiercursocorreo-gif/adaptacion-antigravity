@@ -1,11 +1,11 @@
 # REGLAS DE GOBERNANZA PARA CONSULTORÍA SENIOR (ANTIGRAVITY & GITLAB)
 
 ## 1. ESTRUCTURA DEL WORKSPACE
-- `01_EJEMPLO_REAL_COMPLETO/`: Ejemplo piloto ADMS resuelto (`01_RESULTADOS_FINALES/` y `99_AUXILIAR_SCRIPTS_EJEMPLO/`).
+- `01_EJEMPLO_REAL_COMPLETO/`: Solo los resultados finales del ejemplo ADMS (Excel, PDF y prototipo HTML) para consultar como referencia visual.
 - `02_FUENTES_DATOS/`: Documentos del cliente y análisis funcionales vigentes.
 - `03_INFORMES_SALIDA/`: Todos los borradores y entregas finales generadas.
 - `04_COMANDOS/`: Scripts ejecutables para el consultor (`anonimizar_documentos.py`, `actualizar_core_antigravity.py`, `validar_entrega_antigravity.py`, `.bat`/`.command`).
-- `99_AUXILIAR_SISTEMA/`: Ficheros internos de soporte (plantillas, estado JSON, índice YAML).
+- `99_AUXILIAR_SISTEMA/`: Motor común de scripts Python (`motor_gap/`) y ficheros internos de soporte (plantillas, estado JSON, índice YAML) reutilizados en todos los proyectos.
 
 ## 2. SEGURIDAD Y CONFIDENCIALIDAD DE DOCUMENTOS
 - Nunca subas `02_FUENTES_DATOS/`, `03_INFORMES_SALIDA/` ni documentos de clientes a repositorios públicos. `.gitignore` los bloquea por defecto.

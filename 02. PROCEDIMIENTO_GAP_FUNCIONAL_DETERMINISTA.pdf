@@ -12,7 +12,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 4766 >>
+<< /Length 4772 >>
 stream
 0.06 0.09 0.16 rg
 44 721.89 507.28 74.00 re f
@@ -24,82 +24,83 @@ BT /F2 15 Tf 58 755.89 Td (Procedimiento de Gap Funcional Determinista) Tj ET
 0.78 0.84 0.92 rg
 BT /F1 9.5 Tf 58 737.89 Td (Como trabajar paso a paso de forma clara y reproducible \(sin rutas complicadas\).) Tj ET
 0.91 0.98 0.94 rg
-44 597.09 507.28 110.80 re f
+44 584.29 507.28 123.60 re f
 0.13 0.77 0.37 rg
-44 597.09 4 110.80 re f
+44 584.29 4 123.60 re f
 0.02 0.30 0.14 rg
 BT /F2 10 Tf 56 691.89 Td (Mapa rapido del Kit \(las 5 carpetas al descomprimir el ZIP\)) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 676.89 Td (- 01_EJEMPLO_REAL_COMPLETO -> Empieza mirando este ejemplo ADMS ya resuelto \(resultados finales) Tj ET
-BT /F1 9.3 Tf 56 664.09 Td (separados de los scripts\).) Tj ET
+BT /F1 9.3 Tf 56 676.89 Td (- 01_EJEMPLO_REAL_COMPLETO -> Solo los resultados finales del ejemplo ADMS \(Excel, PDF y prototipo) Tj ET
+BT /F1 9.3 Tf 56 664.09 Td (HTML\).) Tj ET
 BT /F1 9.3 Tf 56 651.29 Td (- 02_FUENTES_DATOS -> Aqui metes TUS documentos \(Requisitos del cliente y Analisis vigentes\).) Tj ET
 BT /F1 9.3 Tf 56 638.49 Td (- 03_INFORMES_SALIDA -> Aqui salen TUS informes finales \(Excel, PDF y prototipos\).) Tj ET
 BT /F1 9.3 Tf 56 625.69 Td (- 04_COMANDOS -> Solo los comandos que puedes lanzar tu \(anonimizar, actualizar, validar\).) Tj ET
-BT /F1 9.3 Tf 56 612.89 Td (- 99_AUXILIAR_SISTEMA -> Ficheros internos del sistema \(NO hace falta que los abras ni los toques\).) Tj ET
+BT /F1 9.3 Tf 56 612.89 Td (- 99_AUXILIAR_SISTEMA -> Motor de scripts comun a todos tus proyectos y ficheros internos \(NO hace) Tj ET
+BT /F1 9.3 Tf 56 600.09 Td (falta abrirla\).) Tj ET
 0.99 0.96 0.90 rg
-44 515.69 507.28 72.40 re f
+44 502.89 507.28 72.40 re f
 0.88 0.55 0.10 rg
-44 515.69 4 72.40 re f
+44 502.89 4 72.40 re f
 0.45 0.25 0.02 rg
-BT /F2 10 Tf 56 572.09 Td (Por que los documentos originales del ejemplo ADMS no estan dentro del ZIP) Tj ET
+BT /F2 10 Tf 56 559.29 Td (Por que los documentos originales del ejemplo ADMS no estan dentro del ZIP) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 557.09 Td (Por confidencialidad del piloto privado, en 01_EJEMPLO_REAL_COMPLETO se incluyen los resultados finales) Tj ET
-BT /F1 9.3 Tf 56 544.29 Td (\(Excel, PDF y HTML\) y los scripts que los generan, pero NO los Word privados originales del cliente.) Tj ET
-BT /F1 9.3 Tf 56 531.49 Td (Tus documentos reales iran siempre en la carpeta 02_FUENTES_DATOS.) Tj ET
+BT /F1 9.3 Tf 56 544.29 Td (Por confidencialidad del piloto privado, en 01_EJEMPLO_REAL_COMPLETO se incluyen solo los resultados) Tj ET
+BT /F1 9.3 Tf 56 531.49 Td (finales \(Excel, PDF y HTML\), pero NO los Word privados originales del cliente. Tus documentos reales) Tj ET
+BT /F1 9.3 Tf 56 518.69 Td (iran siempre en la carpeta 02_FUENTES_DATOS.) Tj ET
 0.92 0.96 0.99 rg
-44 480.69 507.28 22 re f
+44 467.89 507.28 22 re f
 0.08 0.38 0.68 rg
-44 480.69 4 22 re f
+44 467.89 4 22 re f
 0.06 0.14 0.28 rg
-BT /F2 11 Tf 54 487.69 Td (Los 8 Pasos del Trabajo Diario \(tu solo das UNA orden y recoges el resultado\)) Tj ET
+BT /F2 11 Tf 54 474.89 Td (Los 8 Pasos del Trabajo Diario \(tu solo das UNA orden y recoges el resultado\)) Tj ET
 0.96 0.97 0.98 rg
-44 413.09 507.28 59.60 re f
+44 400.29 507.28 59.60 re f
 0.22 0.74 0.97 rg
-44 413.09 4 59.60 re f
+44 400.29 4 59.60 re f
 0.06 0.14 0.28 rg
-BT /F2 10 Tf 56 456.69 Td (Paso 1. Descomprimir y abrir el Kit) Tj ET
+BT /F2 10 Tf 56 443.89 Td (Paso 1. Descomprimir y abrir el Kit) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 441.69 Td (Descarga el Kit ZIP del portal, descomprimelo en tu PC/Mac y abre esa carpeta directamente en) Tj ET
-BT /F1 9.3 Tf 56 428.89 Td (Antigravity.) Tj ET
+BT /F1 9.3 Tf 56 428.89 Td (Descarga el Kit ZIP del portal, descomprimelo en tu PC/Mac y abre esa carpeta directamente en) Tj ET
+BT /F1 9.3 Tf 56 416.09 Td (Antigravity.) Tj ET
 0.96 0.97 0.98 rg
-44 357.29 507.28 46.80 re f
+44 344.49 507.28 46.80 re f
 0.22 0.74 0.97 rg
-44 357.29 4 46.80 re f
+44 344.49 4 46.80 re f
 0.06 0.14 0.28 rg
-BT /F2 10 Tf 56 388.09 Td (Paso 2. Revisar tu nivel de Seguridad) Tj ET
+BT /F2 10 Tf 56 375.29 Td (Paso 2. Revisar tu nivel de Seguridad) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 373.09 Td (Comprueba el Evaluador de Riesgo \(Semaforo\) en el portal antes de meter documentos reales de clientes.) Tj ET
+BT /F1 9.3 Tf 56 360.29 Td (Comprueba el Evaluador de Riesgo \(Semaforo\) en el portal antes de meter documentos reales de clientes.) Tj ET
 0.96 0.97 0.98 rg
-44 288.69 507.28 59.60 re f
+44 275.89 507.28 59.60 re f
 0.22 0.74 0.97 rg
-44 288.69 4 59.60 re f
+44 275.89 4 59.60 re f
 0.06 0.14 0.28 rg
-BT /F2 10 Tf 56 332.29 Td (Paso 3. Depositar tus documentos) Tj ET
+BT /F2 10 Tf 56 319.49 Td (Paso 3. Depositar tus documentos) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 317.29 Td (Copia los requisitos del cliente y tus analisis funcionales vigentes dentro de la carpeta) Tj ET
-BT /F1 9.3 Tf 56 304.49 Td (02_FUENTES_DATOS.) Tj ET
+BT /F1 9.3 Tf 56 304.49 Td (Copia los requisitos del cliente y tus analisis funcionales vigentes dentro de la carpeta) Tj ET
+BT /F1 9.3 Tf 56 291.69 Td (02_FUENTES_DATOS.) Tj ET
 0.96 0.97 0.98 rg
-44 181.69 507.28 98.00 re f
+44 168.89 507.28 98.00 re f
 0.22 0.74 0.97 rg
-44 181.69 4 98.00 re f
+44 168.89 4 98.00 re f
 0.06 0.14 0.28 rg
-BT /F2 10 Tf 56 263.69 Td (Paso 4. Escribir esta UNICA FRASE en el chat de Antigravity \(desencadena todo lo demas\)) Tj ET
+BT /F2 10 Tf 56 250.89 Td (Paso 4. Escribir esta UNICA FRASE en el chat de Antigravity \(desencadena todo lo demas\)) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 248.69 Td (Copia y pega exactamente esta orden en el chat de Antigravity: "Analiza los documentos de) Tj ET
-BT /F1 9.3 Tf 56 235.89 Td (02_FUENTES_DATOS siguiendo el ejemplo de 01_EJEMPLO_REAL_COMPLETO. Busca en local los parrafos) Tj ET
-BT /F1 9.3 Tf 56 223.09 Td (relevantes para cada requisito, evalua cada uno citando archivo y seccion exacta, comprueba que no) Tj ET
-BT /F1 9.3 Tf 56 210.29 Td (falta ninguno, genera el Excel final con formulas en 03_INFORMES_SALIDA y verifica que el archivo es) Tj ET
-BT /F1 9.3 Tf 56 197.49 Td (valido.") Tj ET
+BT /F1 9.3 Tf 56 235.89 Td (Copia y pega exactamente esta orden en el chat de Antigravity: "Analiza los documentos de) Tj ET
+BT /F1 9.3 Tf 56 223.09 Td (02_FUENTES_DATOS siguiendo el ejemplo de 01_EJEMPLO_REAL_COMPLETO. Busca en local los parrafos) Tj ET
+BT /F1 9.3 Tf 56 210.29 Td (relevantes para cada requisito, evalua cada uno citando archivo y seccion exacta, comprueba que no) Tj ET
+BT /F1 9.3 Tf 56 197.49 Td (falta ninguno, genera el Excel final con formulas en 03_INFORMES_SALIDA y verifica que el archivo es) Tj ET
+BT /F1 9.3 Tf 56 184.69 Td (valido.") Tj ET
 0.96 0.97 0.98 rg
-44 100.29 507.28 72.40 re f
+44 87.49 507.28 72.40 re f
 0.22 0.74 0.97 rg
-44 100.29 4 72.40 re f
+44 87.49 4 72.40 re f
 0.06 0.14 0.28 rg
-BT /F2 10 Tf 56 156.69 Td (Paso 5. [Automatico] Busqueda local y evaluacion GAP con citas literales) Tj ET
+BT /F2 10 Tf 56 143.89 Td (Paso 5. [Automatico] Busqueda local y evaluacion GAP con citas literales) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 141.69 Td (No tienes que lanzar ningun comando. Antigravity busca en tu PC los parrafos que responden a cada) Tj ET
-BT /F1 9.3 Tf 56 128.89 Td (requisito \(sin copiar documentos enteros al chat\) y evalua si esta cubierto, parcial o no cubierto) Tj ET
-BT /F1 9.3 Tf 56 116.09 Td (citando archivo y seccion exacta.) Tj ET
+BT /F1 9.3 Tf 56 128.89 Td (No tienes que lanzar ningun comando. Antigravity busca en tu PC los parrafos que responden a cada) Tj ET
+BT /F1 9.3 Tf 56 116.09 Td (requisito \(sin copiar documentos enteros al chat\) y evalua si esta cubierto, parcial o no cubierto) Tj ET
+BT /F1 9.3 Tf 56 103.29 Td (citando archivo y seccion exacta.) Tj ET
 0.75 0.78 0.82 RG 0.5 w
 44 34 m 551.28 34 l S
 0.40 0.45 0.52 rg
@@ -162,11 +163,11 @@ xref
 0000000121 00000 n 
 0000000218 00000 n 
 0000000320 00000 n 
-0000005138 00000 n 
-0000005281 00000 n 
-0000006942 00000 n 
+0000005144 00000 n 
+0000005287 00000 n 
+0000006948 00000 n 
 trailer
 << /Size 9 /Root 1 0 R >>
 startxref
-7085
+7091
 %%EOF
