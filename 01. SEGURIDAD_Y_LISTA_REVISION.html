@@ -61,7 +61,7 @@
       <h2>2. Si usas cuenta personal, ¿has apagado la telemetría en Antigravity?</h2>
       <label class="opt">
         <input type="checkbox" id="chkTelemetria">
-        <span><strong>Sí, telemetría desactivada</strong> en <em>Settings &rarr; Account / Telemetry</em>.</span>
+        <span><strong>Sí, telemetría en <code>off</code></strong> (rueda dentada abajo a la izquierda &rarr; <em>Settings &rarr; Application &rarr; Telemetry &rarr; Telemetry Level: <code>off</code></em> y reiniciar Antigravity).</span>
       </label>
     </div>
 
@@ -135,7 +135,7 @@
         badge = 'NIVEL DE SEGURIDAD: BAJO (EN PELIGRO)';
         title = '🔴 RIESGO ALTO — No metas documentos reales todavía';
         desc = 'Con cuenta personal y telemetría activada, Google puede registrar tus consultas y fragmentos de archivos.';
-        acciones.push('Ve a Antigravity → Settings → Account / Telemetry y desactiva el envío de logs.');
+        acciones.push('Pincha en la rueda dentada (abajo a la izquierda) → Settings → Application → Telemetry → cambia Telemetry Level de "all" a "off" (y desmarca Feedback: Enabled). Reinicia Antigravity.');
       }
 
       if (nivel !== 'high' && cuenta === 'personal' && nda === 'si_sin_anon') {

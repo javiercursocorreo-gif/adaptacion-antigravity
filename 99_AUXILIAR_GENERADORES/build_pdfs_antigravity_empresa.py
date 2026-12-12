@@ -279,7 +279,7 @@ def build_01_seguridad():
     doc.box(
         "NIVEL 1 - IMPRESCINDIBLE (Riesgo legal / NDA si no se cumple)",
         [
-            "[ ] 1. Cuenta y Telemetria: si usas cuenta personal, ve a Ajustes -> Account/Telemetry y desactiva el envio de logs. (Si no lo haces, Google puede registrar tus consultas).",
+            "[ ] 1. Cuenta y Telemetria: si usas cuenta personal, pincha en la rueda dentada (abajo a la izquierda) -> Settings -> Application -> Telemetry -> cambia Telemetry Level de 'all' a 'off' (y desmarca Feedback: Enabled). Reinicia Antigravity.",
             "[ ] 2. GitLab de empresa SI / GitHub publico NO: puedes conectar tu carpeta al GitLab privado de tu empresa sin problema. Lo prohibido es subir documentos de clientes a un GitHub publico."
         ],
         bg="0.99 0.95 0.92", border="0.88 0.45 0.12", title_color="0.55 0.22 0.02"
