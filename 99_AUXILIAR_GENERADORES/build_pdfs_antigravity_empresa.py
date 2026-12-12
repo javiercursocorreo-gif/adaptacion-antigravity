@@ -357,7 +357,8 @@ def build_02_gap():
         [
             "- NO borres los documentos antiguos de 02_FUENTES_DATOS. Crea una subcarpeta (ej: Lote_02) y mete ahi los nuevos.",
             "- Pide a Antigravity: 'Incorpora los nuevos requisitos de Lote_02 y genera una nueva version del Excel (v2) en 03_INFORMES_SALIDA sin borrar ni sobrescribir el Excel v1 anterior'.",
-            "- Asi conservas el historial intacto y el nuevo Excel va creciendo con los nuevos requisitos debajo (o en una pestana nueva si prefieres)."
+            "- Asi conservas el historial intacto y el nuevo Excel va creciendo con los nuevos requisitos debajo (o en una pestana nueva si prefieres).",
+            "- Nota: este metodo es 100% adaptable; si prefieres otro formato de Excel o de carpetas para tu equipo, lo ajustamos sin problema."
         ],
         bg="0.96 0.97 0.99", border="0.22 0.50 0.85"
     )

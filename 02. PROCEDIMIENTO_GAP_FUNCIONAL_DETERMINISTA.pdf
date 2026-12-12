@@ -112,7 +112,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R  >>
 endobj
 7 0 obj
-<< /Length 3357 >>
+<< /Length 3558 >>
 stream
 0.06 0.09 0.16 rg
 0 813.89 595.28 28 re f
@@ -152,9 +152,9 @@ BT /F1 9.3 Tf 56 608.89 Td (Solo tienes que abrir la carpeta 03_INFORMES_SALIDA 
 0.06 0.14 0.28 rg
 BT /F2 11 Tf 54 565.09 Td (Que hago manana cuando lleguen nuevos requisitos o un nuevo proyecto?) Tj ET
 0.96 0.97 0.99 rg
-44 439.29 507.28 110.80 re f
+44 413.69 507.28 136.40 re f
 0.22 0.50 0.85 rg
-44 439.29 4 110.80 re f
+44 413.69 4 136.40 re f
 0.06 0.14 0.28 rg
 BT /F2 10 Tf 56 534.09 Td (Caso A - Mismo proyecto, llega una Vuelta 2 \(mas requisitos para anadir\)) Tj ET
 0.15 0.18 0.24 rg
@@ -164,17 +164,19 @@ BT /F1 9.3 Tf 56 493.49 Td (- Pide a Antigravity: 'Incorpora los nuevos requisit
 BT /F1 9.3 Tf 56 480.69 Td (\(v2\) en 03_INFORMES_SALIDA sin borrar ni sobrescribir el Excel v1 anterior'.) Tj ET
 BT /F1 9.3 Tf 56 467.89 Td (- Asi conservas el historial intacto y el nuevo Excel va creciendo con los nuevos requisitos debajo \(o) Tj ET
 BT /F1 9.3 Tf 56 455.09 Td (en una pestana nueva si prefieres\).) Tj ET
+BT /F1 9.3 Tf 56 442.29 Td (- Nota: este metodo es 100% adaptable; si prefieres otro formato de Excel o de carpetas para tu equipo,) Tj ET
+BT /F1 9.3 Tf 56 429.49 Td (lo ajustamos sin problema.) Tj ET
 0.91 0.98 0.94 rg
-44 345.09 507.28 85.20 re f
+44 319.49 507.28 85.20 re f
 0.13 0.77 0.37 rg
-44 345.09 4 85.20 re f
+44 319.49 4 85.20 re f
 0.02 0.30 0.14 rg
-BT /F2 10 Tf 56 414.29 Td (Caso B - Proyecto o cliente distinto \(para no mezclar nada\)) Tj ET
+BT /F2 10 Tf 56 388.69 Td (Caso B - Proyecto o cliente distinto \(para no mezclar nada\)) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 399.29 Td (- Crea una subcarpeta con el nombre del nuevo proyecto dentro de 02_FUENTES_DATOS \(ej:) Tj ET
-BT /F1 9.3 Tf 56 386.49 Td (Proyecto_Cliente_B\) y pon ahi sus requisitos y analisis.) Tj ET
-BT /F1 9.3 Tf 56 373.69 Td (- Antigravity generara su propio Excel independiente en 03_INFORMES_SALIDA \(ej:) Tj ET
-BT /F1 9.3 Tf 56 360.89 Td (GAP_Proyecto_Cliente_B_fecha.xlsx\) sin mezclarlo con proyectos anteriores.) Tj ET
+BT /F1 9.3 Tf 56 373.69 Td (- Crea una subcarpeta con el nombre del nuevo proyecto dentro de 02_FUENTES_DATOS \(ej:) Tj ET
+BT /F1 9.3 Tf 56 360.89 Td (Proyecto_Cliente_B\) y pon ahi sus requisitos y analisis.) Tj ET
+BT /F1 9.3 Tf 56 348.09 Td (- Antigravity generara su propio Excel independiente en 03_INFORMES_SALIDA \(ej:) Tj ET
+BT /F1 9.3 Tf 56 335.29 Td (GAP_Proyecto_Cliente_B_fecha.xlsx\) sin mezclarlo con proyectos anteriores.) Tj ET
 0.75 0.78 0.82 RG 0.5 w
 44 34 m 551.28 34 l S
 0.40 0.45 0.52 rg
@@ -195,9 +197,9 @@ xref
 0000000320 00000 n 
 0000005144 00000 n 
 0000005287 00000 n 
-0000008696 00000 n 
+0000008897 00000 n 
 trailer
 << /Size 9 /Root 1 0 R >>
 startxref
-8839
+9040
 %%EOF
