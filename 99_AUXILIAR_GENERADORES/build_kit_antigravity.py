@@ -52,8 +52,8 @@ METODOLOGIA_MD = """# 00. METODOLOGÍA DE ANÁLISIS GAP (EDITABLE POR EL CONSULT
 5. Verifica que el archivo generado no está vacío ni dañado.
 
 ## 5. Segundas Vueltas y Nuevos Proyectos (Editable)
-- **Mismo proyecto (Vuelta 2 / Lote nuevo):** Mantener documentos antiguos en `02_FUENTES_DATOS/`, colocar los nuevos en `Lote_02/` y generar una nueva versión fechada (`v2`) del Excel conservando las filas ya revisadas y añadiendo las nuevas debajo (sin sobrescribir `v1`).
-- **Nuevo proyecto / cliente distinto:** Crear una subcarpeta propia dentro de `02_FUENTES_DATOS/` (ej. `Proyecto_Cliente_B/`) y generar un Excel independiente en `03_INFORMES_SALIDA/`.
+- **Mismo proyecto (Vuelta 2 / Lote nuevo):** Pide primero a Antigravity que cree la subcarpeta (`Lote_02/`) dentro de `02_FUENTES_DATOS/` y la registre en `99_AUXILIAR_SISTEMA/INDICE_PROYECTO.yaml`. Después deposita los nuevos documentos y pide generar la nueva versión fechada (`v2`) en `03_INFORMES_SALIDA/` sin sobrescribir `v1`.
+- **Nuevo proyecto / cliente distinto:** Pide primero a Antigravity que cree la subcarpeta (`Proyecto_Cliente_B/`) dentro de `02_FUENTES_DATOS/` y la registre como nuevo proyecto en `INDICE_PROYECTO.yaml` para no mezclar nunca fuentes ni peticiones de clientes distintos.
 """
 
 AGENTS_MD = """# REGLAS DE GOBERNANZA PARA CONSULTORÍA SENIOR (ANTIGRAVITY & GITLAB)
@@ -80,7 +80,7 @@ AGENTS_MD = """# REGLAS DE GOBERNANZA PARA CONSULTORÍA SENIOR (ANTIGRAVITY & GI
 ## 4. REGLA «SOLO BORRADORES», VERSIONADO Y VARIOS LOTES/PROYECTOS
 - Guarda siempre borradores en `03_INFORMES_SALIDA/` con fecha o versión (`_v1`, `_v2`) y **nunca sobrescribas** un Excel anterior ya revisado.
 - Si llegan nuevos requisitos del **mismo proyecto (Vuelta 2 / Lote 2)**: mantén los documentos antiguos, coloca los nuevos en una subcarpeta (`Lote_02/`) y genera una nueva versión del Excel que conserve las filas anteriores y añada las nuevas (o en pestaña nueva si el usuario lo pide).
-- Si es un **proyecto o cliente distinto**: crea una subcarpeta propia dentro de `02_FUENTES_DATOS/` (ej. `Proyecto_B/`) para no mezclar nunca fuentes de clientes distintos.
+- Cuando el usuario pida crear un nuevo lote (`Lote_02`) o un nuevo proyecto/cliente (`Proyecto_Cliente_B`) dentro de `02_FUENTES_DATOS/`, créalo y **regístralo inmediatamente en `99_AUXILIAR_SISTEMA/INDICE_PROYECTO.yaml`** para mantener trazabilidad completa y no mezclar nunca clientes distintos.
 - Valida las entregas con `04_COMANDOS/validar_entrega_antigravity.py`.
 
 ## 5. ACTUALIZACIÓN VIVA DEL CORE

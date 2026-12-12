@@ -357,9 +357,8 @@ def build_02_gap():
     doc.box(
         "Caso A - Mismo proyecto, llega una Vuelta 2 (mas requisitos para anadir)",
         [
-            "- NO borres los documentos antiguos de 02_FUENTES_DATOS. Crea una subcarpeta (ej: Lote_02) y mete ahi los nuevos.",
-            "- Pide a Antigravity: 'Incorpora los nuevos requisitos de Lote_02 y genera una nueva version del Excel (v2) en 03_INFORMES_SALIDA sin borrar ni sobrescribir el Excel v1 anterior'.",
-            "- Asi conservas el historial intacto y el nuevo Excel va creciendo con los nuevos requisitos debajo (o en una pestana nueva si prefieres).",
+            "- NO borres los documentos antiguos. Dile primero a Antigravity: 'Crea la subcarpeta Lote_02 dentro de 02_FUENTES_DATOS y registrala en el proyecto'. Asi Antigravity sabe desde el primer momento que existe ese nuevo lote.",
+            "- Copia ahi los nuevos documentos y dile: 'Incorpora Lote_02 y genera una nueva version del Excel (v2) en 03_INFORMES_SALIDA sin sobrescribir el Excel v1 anterior'.",
             "- Nota: este metodo es 100% adaptable; si prefieres otro formato de Excel o de carpetas para tu equipo, lo ajustamos sin problema."
         ],
         bg="0.96 0.97 0.99", border="0.22 0.50 0.85"
@@ -367,8 +366,8 @@ def build_02_gap():
     doc.box(
         "Caso B - Proyecto o cliente distinto (para no mezclar nada)",
         [
-            "- Crea una subcarpeta con el nombre del nuevo proyecto dentro de 02_FUENTES_DATOS (ej: Proyecto_Cliente_B) y pon ahi sus requisitos y analisis.",
-            "- Antigravity generara su propio Excel independiente en 03_INFORMES_SALIDA (ej: GAP_Proyecto_Cliente_B_fecha.xlsx) sin mezclarlo con proyectos anteriores."
+            "- Dile primero a Antigravity: 'Crea la subcarpeta Proyecto_Cliente_B dentro de 02_FUENTES_DATOS y registrala como nuevo proyecto'. Asi Antigravity tiene conocimiento de que existe un nuevo cliente y no confundira peticiones ni documentos.",
+            "- Mete ahi sus requisitos y analisis, y al lanzar el paso 4 indica ese proyecto para que genere su propio Excel independiente en 03_INFORMES_SALIDA."
         ],
         bg="0.91 0.98 0.94", border="0.13 0.77 0.37", title_color="0.02 0.30 0.14"
     )
