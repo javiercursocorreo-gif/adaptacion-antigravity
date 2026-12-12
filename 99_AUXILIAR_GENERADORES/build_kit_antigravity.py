@@ -25,14 +25,46 @@ if os.path.exists(TMP_KIRO):
 with zipfile.ZipFile(KIRO_ZIP, "r") as zf:
     zf.extractall(TMP_KIRO)
 
+METODOLOGIA_MD = """# 00. METODOLOGÍA DE ANÁLISIS GAP (EDITABLE POR EL CONSULTOR)
+
+> **Cómo cambiar esta metodología:** No necesitas tocar ningún código Python.
+> Si quieres cambiar cualquier regla, columna del Excel o criterio, pídeselo en lenguaje normal a Antigravity en el chat (por ejemplo: *"Modifica 00_METODOLOGIA_GAP.md para añadir una columna de Esfuerzo en horas"*). Antigravity actualizará este fichero y todos los análisis futuros seguirán tu nueva metodología.
+
+## 1. Entradas y Salidas
+- **Entrada:** Documentos de requisitos del cliente y análisis vigentes en `02_FUENTES_DATOS/`.
+- **Salida:** Matriz Excel final con fórmulas reales en `03_INFORMES_SALIDA/`.
+
+## 2. Criterios de Evaluación (Editables)
+- **CUBIERTO:** El análisis vigente responde al 100 % al requisito con cita literal comprobable.
+- **PARCIAL:** Cubre una parte del requisito y requiere adaptación o configuración adicional.
+- **NO CUBIERTO:** No existe soporte en el producto actual; requiere desarrollo nuevo.
+- **Regla de rigor:** Prohibido inventar cifras o porcentajes. Cada fila debe citar archivo, sección y fragmento literal del documento.
+
+## 3. Estructura del Excel de Salida (Editable)
+- Hoja de Resumen Ejecutivo con totales calculados por fórmulas reales (`SUM`, `COUNTIF`).
+- Hoja de Detalle con columnas: `ID Requisito`, `Descripción`, `Estado (CUBIERTO/PARCIAL/NO CUBIERTO)`, `Documento y Sección de Respaldo`, `Cita del Texto`, `Observaciones / Gap`.
+
+## 4. Proceso Automático que Ejecuta Antigravity
+1. Busca en local en tu ordenador los párrafos relevantes de `02_FUENTES_DATOS/` (sin copiar documentos enteros al chat).
+2. Evalúa cada requisito aplicando los criterios del apartado 2.
+3. Comprueba automáticamente que no falta ningún requisito ni hay cifras incoherentes.
+4. Genera el Excel final con fórmulas en `03_INFORMES_SALIDA/` usando el motor común de `99_AUXILIAR_SISTEMA/motor_gap/`.
+5. Verifica que el archivo generado no está vacío ni dañado.
+
+## 5. Segundas Vueltas y Nuevos Proyectos (Editable)
+- **Mismo proyecto (Vuelta 2 / Lote nuevo):** Mantener documentos antiguos en `02_FUENTES_DATOS/`, colocar los nuevos en `Lote_02/` y generar una nueva versión fechada (`v2`) del Excel conservando las filas ya revisadas y añadiendo las nuevas debajo (sin sobrescribir `v1`).
+- **Nuevo proyecto / cliente distinto:** Crear una subcarpeta propia dentro de `02_FUENTES_DATOS/` (ej. `Proyecto_Cliente_B/`) y generar un Excel independiente en `03_INFORMES_SALIDA/`.
+"""
+
 AGENTS_MD = """# REGLAS DE GOBERNANZA PARA CONSULTORÍA SENIOR (ANTIGRAVITY & GITLAB)
 
 ## 1. ESTRUCTURA DEL WORKSPACE
-- `01_EJEMPLO_REAL_COMPLETO/`: Solo los resultados finales del ejemplo ADMS (Excel, PDF y prototipo HTML) para consultar como referencia visual.
+- `00_METODOLOGIA_GAP.md`: **Documento maestro de metodología** (editable por el consultor). Antigravity obedece siempre las reglas, criterios y columnas definidos aquí.
+- `01_EJEMPLO_REAL_COMPLETO/`: Solo los resultados finales del ejemplo ADMS (Excel, PDF y prototipo HTML) como muestra visual.
 - `02_FUENTES_DATOS/`: Documentos del cliente y análisis funcionales vigentes.
 - `03_INFORMES_SALIDA/`: Todos los borradores y entregas finales generadas.
 - `04_COMANDOS/`: Scripts ejecutables para el consultor (`anonimizar_documentos.py`, `actualizar_core_antigravity.py`, `validar_entrega_antigravity.py`, `.bat`/`.command`).
-- `99_AUXILIAR_SISTEMA/`: Motor común de scripts Python (`motor_gap/`) y ficheros internos de soporte (plantillas, estado JSON, índice YAML) reutilizados en todos los proyectos.
+- `99_AUXILIAR_SISTEMA/`: Motor común de scripts Python (`motor_gap/`) y ficheros internos de soporte reutilizados en todos los proyectos.
 
 ## 2. SEGURIDAD Y CONFIDENCIALIDAD DE DOCUMENTOS
 - Nunca subas `02_FUENTES_DATOS/`, `03_INFORMES_SALIDA/` ni documentos de clientes a repositorios públicos. `.gitignore` los bloquea por defecto.
@@ -61,9 +93,9 @@ name: analista-gap
 description: Analiza requisitos de cliente frente a análisis funcionales vigentes de forma determinista y sin inventar cifras.
 ---
 # Skill: Analista GAP Determinista
-1. Lee los documentos de `02_FUENTES_DATOS/` usando scripts Python locales.
-2. Usa y adapta los scripts comunes de `99_AUXILIAR_SISTEMA/motor_gap/` para todos los proyectos nuevos.
-3. Todo veredicto (`CUBIERTO`, `PARCIAL`, `NO CUBIERTO`) debe citar archivo, sección y fragmento literal comprobable.
+1. Lee y obedece siempre `00_METODOLOGIA_GAP.md` como documento maestro de metodología (criterios, columnas, segundas vueltas).
+2. Lee los documentos de `02_FUENTES_DATOS/` usando scripts Python locales y adapta el motor común de `99_AUXILIAR_SISTEMA/motor_gap/`.
+3. Todo veredicto debe citar archivo, sección y fragmento literal comprobable.
 4. Genera la salida consolidada en `03_INFORMES_SALIDA/` usando fórmulas Excel reales (`SUM`, `COUNTIF`).
 """,
     "gobernanza": """---
@@ -301,6 +333,7 @@ for root_dir in [CORE, STAGE]:
 
 open(os.path.join(CORE, "VERSION_CORE_ANTIGRAVITY.txt"), "w", encoding="utf-8").write(VERSION_TXT)
 open(os.path.join(CORE, "actualizar_core_antigravity.py"), "w", encoding="utf-8").write(ACTUALIZADOR_PY)
+open(os.path.join(STAGE, "00_METODOLOGIA_GAP.md"), "w", encoding="utf-8").write(METODOLOGIA_MD)
 open(os.path.join(STAGE, ".gitignore"), "w", encoding="utf-8").write(GITIGNORE_SAFE)
 
 # 01_EJEMPLO_REAL_COMPLETO (SOLO resultados finales, cero scripts tecnicos)

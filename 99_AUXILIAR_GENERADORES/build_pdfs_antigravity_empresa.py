@@ -312,13 +312,14 @@ def build_02_gap():
         "Como trabajar paso a paso de forma clara y reproducible (sin rutas complicadas)."
     )
     doc.box(
-        "Mapa rapido del Kit (las 5 carpetas al descomprimir el ZIP)",
+        "Mapa rapido del Kit (Metodologia editable + 5 carpetas limpias)",
         [
-            "- 01_EJEMPLO_REAL_COMPLETO -> Solo los resultados finales del ejemplo ADMS (Excel, PDF y prototipo HTML).",
+            "- 00_METODOLOGIA_GAP.md -> TU DOCUMENTO DE METODOLOGIA (reglas, criterios y columnas). Si quieres cambiar el metodo, pideselo a Antigravity sobre este archivo sin tocar codigo.",
+            "- 01_EJEMPLO_REAL_COMPLETO -> Solo una muestra visual de resultados terminados (Excel, PDF y HTML). No es la metodologia.",
             "- 02_FUENTES_DATOS -> Aqui metes TUS documentos (Requisitos del cliente y Analisis vigentes).",
             "- 03_INFORMES_SALIDA -> Aqui salen TUS informes finales (Excel, PDF y prototipos).",
             "- 04_COMANDOS -> Solo los comandos que puedes lanzar tu (anonimizar, actualizar, validar).",
-            "- 99_AUXILIAR_SISTEMA -> Motor de scripts comun a todos tus proyectos y ficheros internos (NO hace falta abrirla)."
+            "- 99_AUXILIAR_SISTEMA -> Motor de scripts comun y ficheros internos (NO hace falta abrirla)."
         ],
         bg="0.91 0.98 0.94", border="0.13 0.77 0.37", title_color="0.02 0.30 0.14"
     )
@@ -339,13 +340,14 @@ def build_02_gap():
          "Copia los requisitos del cliente y tus analisis funcionales vigentes dentro de la carpeta 02_FUENTES_DATOS."),
         ("Paso 4. Escribir esta UNICA FRASE en el chat de Antigravity (desencadena todo lo demas)",
          "Copia y pega exactamente esta orden en el chat de Antigravity:\n"
-         "\"Analiza los documentos de 02_FUENTES_DATOS siguiendo el ejemplo de 01_EJEMPLO_REAL_COMPLETO. Busca en local los parrafos relevantes para cada requisito, evalua cada uno citando archivo y seccion exacta, comprueba que no falta ninguno, genera el Excel final con formulas en 03_INFORMES_SALIDA y verifica que el archivo es valido.\""),
+         "\"Analiza los documentos de 02_FUENTES_DATOS siguiendo la metodologia de 00_METODOLOGIA_GAP.md, guarda el Excel final con formulas en 03_INFORMES_SALIDA y verifica que el archivo es valido.\"\n"
+         "(Si quieres cambiar cualquier criterio o columna, pide antes: 'Modifica 00_METODOLOGIA_GAP.md para...')"),
         ("Paso 5. [Automatico] Busqueda local y evaluacion GAP con citas literales",
          "No tienes que lanzar ningun comando. Antigravity busca en tu PC los parrafos que responden a cada requisito (sin copiar documentos enteros al chat) y evalua si esta cubierto, parcial o no cubierto citando archivo y seccion exacta."),
         ("Paso 6. [Automatico] Comprobacion de coherencia",
          "Antigravity comprueba automaticamente que no se ha quedado ningun requisito sin revisar y que no hay cifras inventadas."),
         ("Paso 7. [Automatico] Generacion del Excel con formulas reales",
-         "Antigravity construye la matriz Excel final con formulas reales (SUM y COUNTIF), igual que el ejemplo de 01_EJEMPLO_REAL_COMPLETO."),
+         "Antigravity construye la matriz Excel final con formulas reales (SUM y COUNTIF), siguiendo la estructura definida en 00_METODOLOGIA_GAP.md."),
         ("Paso 8. Verificacion automatica y donde recoger tu resultado",
          "Antigravity verifica automaticamente que el archivo no este vacio ni danado y te avisa cuando termina. Solo tienes que abrir la carpeta 03_INFORMES_SALIDA para recoger tu Excel final.")
     ]
