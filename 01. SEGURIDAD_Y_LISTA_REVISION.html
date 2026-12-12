@@ -3,65 +3,163 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>01. Lista de Revisión de Seguridad · Antigravity Empresa</title>
+  <title>Evaluador de Seguridad · Antigravity Empresa</title>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; padding: 32px 20px; line-height: 1.55; }
-    .wrap { max-width: 840px; margin: 0 auto; }
-    h1 { font-size: 1.6rem; margin-bottom: 8px; }
-    .sub { color: #94a3b8; margin-bottom: 20px; }
-    .box { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
-    .box h2 { font-size: 1.02rem; margin-bottom: 10px; }
-    .lvl1 { border-left: 4px solid #f97316; }
-    .lvl2 { border-left: 4px solid #eab308; }
-    .lvl3 { border-left: 4px solid #22c55e; }
-    .item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); cursor: pointer; }
-    .item:last-child { border-bottom: none; }
-    input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; accent-color: #22c55e; }
-    .done { text-decoration: line-through; color: #94a3b8; }
-    .status { font-weight: 700; color: #38bdf8; margin-top: 10px; }
-    a { color: #38bdf8; }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    a { color: #38bdf8; text-decoration: none; }
+    h1 { font-size: 1.65rem; margin: 10px 0 6px; }
+    .sub { color: #94a3b8; margin-bottom: 22px; font-size: 0.95rem; }
+    .result { border-radius: 14px; padding: 20px 22px; margin-bottom: 22px; border: 2px solid transparent; transition: all 0.2s ease; }
+    .res-high { background: rgba(239, 68, 68, 0.14); border-color: #ef4444; }
+    .res-med  { background: rgba(245, 158, 11, 0.14); border-color: #f59e0b; }
+    .res-ok   { background: rgba(34, 197, 94, 0.14); border-color: #22c55e; }
+    .res-badge { font-size: 0.85rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px; }
+    .res-high .res-badge { color: #fca5a5; }
+    .res-med  .res-badge { color: #fde68a; }
+    .res-ok   .res-badge { color: #86efac; }
+    .res-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; color: #fff; }
+    .res-desc { font-size: 0.95rem; color: #e2e8f0; }
+    .res-actions { margin-top: 10px; padding-left: 18px; color: #cbd5e1; font-size: 0.9rem; }
+    .res-actions li { margin-top: 4px; }
+    .card { background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+    .card h2 { font-size: 1.02rem; margin-bottom: 12px; color: #f8fafc; }
+    .opt { display: flex; gap: 12px; align-items: flex-start; padding: 9px 10px; border-radius: 8px; cursor: pointer; }
+    .opt:hover { background: rgba(255,255,255,0.04); }
+    input[type="radio"], input[type="checkbox"] { width: 19px; height: 19px; margin-top: 2px; accent-color: #38bdf8; }
+    .muted { color: #94a3b8; font-size: 0.88rem; }
+    .auto-box { background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.3); border-radius: 12px; padding: 14px 18px; font-size: 0.9rem; color: #cbd5e1; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <p><a href="index.html">← Volver al Portal Antigravity</a></p>
-    <h1>🛡️ 01. Lista de Revisión de Seguridad (Por Niveles)</h1>
-    <p class="sub">No todos los puntos son obligatorios a la vez: distingue qué es imprescindible, qué solo aplica si usas cuenta personal y qué ya viene automatizado en el Kit.</p>
+    <h1>🚦 Evaluador de Seguridad (Semáforo Pre-Arranque)</h1>
+    <p class="sub">Selecciona tu situación actual y el semáforo te dirá al instante tu <strong>nivel de riesgo</strong> y qué te falta para trabajar tranquilo.</p>
 
-    <div class="box lvl1">
-      <h2>🟠 NIVEL 1 — Imprescindibles (Riesgo legal / NDA si no se cumplen)</h2>
-      <label class="item"><input type="checkbox" class="req"><span><strong>1. Cuenta y Telemetría:</strong> Si entras con cuenta personal (<code>@gmail.com</code>), ve a Antigravity &rarr; <em>Settings &rarr; Account / Telemetry</em> y desactiva el envío de logs. (Si entras con Google Workspace/GCP corporativo, ya viene protegido por contrato).</span></label>
-      <label class="item"><input type="checkbox" class="req"><span><strong>2. GitLab de empresa SÍ / GitHub público NO:</strong> Puedes conectar tu carpeta al <strong>GitLab privado de tu empresa</strong> sin problema. Lo único prohibido es subir documentos de clientes a un GitHub público.</span></label>
+    <div id="resultBox" class="result res-high">
+      <div id="resBadge" class="res-badge">NIVEL DE SEGURIDAD: BAJO (EN PELIGRO)</div>
+      <div id="resTitle" class="res-title">🔴 RIESGO ALTO — No cargues todavía documentos reales de clientes</div>
+      <div id="resDesc" class="res-desc"></div>
+      <ul id="resActions" class="res-actions"></ul>
     </div>
 
-    <div class="box lvl2">
-      <h2>🟡 NIVEL 2 — Solo si usas cuenta personal con documentos confidenciales</h2>
-      <label class="item"><input type="checkbox"><span><strong>3. Anonimización automática (NO se hace a mano):</strong> Si usas <code>@gmail.com</code> y hay NDA estricto, escribe los nombres a ocultar en <code>99_AUXILIAR_SISTEMA/diccionario_anonimizar.txt</code> y pide a Antigravity: <em>«Ejecuta el anonimizador local sobre 01_FUENTES_DATOS/»</em>. Creará copias limpias sin tocar tus originales. (Si usas cuenta Workspace/GCP, puedes saltarte este paso).</span></label>
+    <div class="card">
+      <h2>1. ¿Con qué cuenta inicias sesión en Antigravity?</h2>
+      <label class="opt">
+        <input type="radio" name="cuenta" value="corp">
+        <span><strong>Cuenta corporativa (Google Workspace / Google Cloud GCP)</strong><br><span class="muted">Protegida por contrato empresarial: Google no usa tus datos para entrenar modelos.</span></span>
+      </label>
+      <label class="opt">
+        <input type="radio" name="cuenta" value="personal" checked>
+        <span><strong>Cuenta personal (<code>@gmail.com</code> o Google AI particular)</strong><br><span class="muted">Sin contrato empresarial; requiere apagar telemetría y revisar NDA.</span></span>
+      </label>
     </div>
 
-    <div class="box lvl3">
-      <h2>🟢 NIVEL 3 — Automático (Ya viene hecho en el Kit, no tienes que hacer nada)</h2>
-      <label class="item"><input type="checkbox" checked><span><strong>4. Bloqueo anti-subidas a Git:</strong> Aunque conectes la carpeta a GitLab, el Kit ya bloquea por defecto las carpetas de documentos de cliente (<code>01_FUENTES_DATOS/</code>) y de informes (<code>02_INFORMES_SALIDA/</code>) para que nunca se suban por error.</span></label>
-      <label class="item"><input type="checkbox" checked><span><strong>5. Lectura en tu propio ordenador:</strong> Antigravity lee tus Word y Excel mediante programas en tu PC en lugar de pegar documentos enteros al chat (más rápido y menos exposición).</span></label>
-      <label class="item"><input type="checkbox" checked><span><strong>6. Borradores verificados:</strong> Todo resultado sale primero en <code>02_INFORMES_SALIDA/</code> y se comprueba automáticamente que el Excel/PDF no esté vacío ni dañado antes de abrirlo.</span></label>
-      <label class="item"><input type="checkbox" checked><span><strong>7. Puente a Kiro listo:</strong> La estructura ya es compatible para migrar a Amazon Kiro en 5 minutos cuando llegue la licencia.</span></label>
+    <div class="card" id="cardTelemetria">
+      <h2>2. Si usas cuenta personal, ¿has apagado la telemetría en Antigravity?</h2>
+      <label class="opt">
+        <input type="checkbox" id="chkTelemetria">
+        <span><strong>Sí, telemetría desactivada</strong> en <em>Settings &rarr; Account / Telemetry</em>.</span>
+      </label>
     </div>
 
-    <div class="status" id="status">Marca los puntos del Nivel 1 para verificar tu arranque.</div>
+    <div class="card">
+      <h2>3. ¿Dónde vas a guardar o sincronizar tu carpeta de trabajo?</h2>
+      <label class="opt">
+        <input type="radio" name="repo" value="ok" checked>
+        <span><strong>En local en mi PC o en el GitLab privado de mi empresa</strong> <span class="muted">(Permitido ✅)</span></span>
+      </label>
+      <label class="opt">
+        <input type="radio" name="repo" value="github_pub">
+        <span><strong>En un repositorio público de GitHub</strong> <span class="muted">(Peligro de fuga de documentos ❌)</span></span>
+      </label>
+    </div>
+
+    <div class="card" id="cardNda">
+      <h2>4. ¿Tus documentos tienen confidencialidad estricta (NDA) o datos de clientes reales?</h2>
+      <label class="opt">
+        <input type="radio" name="nda" value="no">
+        <span><strong>No / Son pruebas o documentos sin datos sensibles</strong></span>
+      </label>
+      <label class="opt">
+        <input type="radio" name="nda" value="si_sin_anon" checked>
+        <span><strong>Sí, son documentos reales de cliente y NO los he anonimizado</strong></span>
+      </label>
+      <label class="opt">
+        <input type="radio" name="nda" value="si_anon">
+        <span><strong>Sí, pero he pasado el anonimizador automático del Kit</strong> (<code>99_AUXILIAR_SISTEMA/anonimizar_documentos.py</code>)</span>
+      </label>
+    </div>
+
+    <div class="auto-box">
+      <strong>✅ Protecciones ya activas automáticamente en el Kit (no tienes que hacer nada):</strong>
+      bloqueo anti-subidas a Git de <code>01_FUENTES_DATOS/</code> y <code>02_INFORMES_SALIDA/</code>, lectura local en tu PC con scripts y borradores verificados antes de entregar.
+    </div>
   </div>
+
   <script>
-    const reqs = [...document.querySelectorAll('.req')];
-    const all = [...document.querySelectorAll('input[type="checkbox"]')];
-    const status = document.getElementById('status');
-    function update() {
-      all.forEach(b => b.nextElementSibling.classList.toggle('done', b.checked));
-      const okReq = reqs.filter(b => b.checked).length;
-      status.textContent = okReq === reqs.length
-        ? '✅ Imprescindibles verificados (2 / 2). Listo para trabajar con seguridad.'
-        : `Imprescindibles verificados: ${okReq} / ${reqs.length}`;
+    const resultBox = document.getElementById('resultBox');
+    const resBadge = document.getElementById('resBadge');
+    const resTitle = document.getElementById('resTitle');
+    const resDesc = document.getElementById('resDesc');
+    const resActions = document.getElementById('resActions');
+    const chkTelemetria = document.getElementById('chkTelemetria');
+    const cardTelemetria = document.getElementById('cardTelemetria');
+
+    function evaluar() {
+      const cuenta = document.querySelector('input[name="cuenta"]:checked').value;
+      const repo = document.querySelector('input[name="repo"]:checked').value;
+      const nda = document.querySelector('input[name="nda"]:checked').value;
+      const telOff = chkTelemetria.checked;
+
+      cardTelemetria.style.opacity = cuenta === 'corp' ? '0.45' : '1';
+
+      let nivel = 'ok';
+      let badge = 'NIVEL DE SEGURIDAD: ALTO';
+      let title = '🟢 ENTORNO SEGURO — Puedes trabajar con tranquilidad';
+      let desc = 'Tu configuración protege correctamente la confidencialidad de los documentos.';
+      let acciones = [];
+
+      if (repo === 'github_pub') {
+        nivel = 'high';
+        badge = 'NIVEL DE SEGURIDAD: BAJO (EN PELIGRO)';
+        title = '🔴 RIESGO ALTO — Peligro de exposición pública';
+        desc = 'Nunca vincules carpetas con documentos de clientes a un repositorio público de GitHub.';
+        acciones.push('Desconecta GitHub público y trabaja en local en tu PC o en el GitLab privado de tu empresa.');
+      }
+
+      if (cuenta === 'personal' && !telOff) {
+        nivel = 'high';
+        badge = 'NIVEL DE SEGURIDAD: BAJO (EN PELIGRO)';
+        title = '🔴 RIESGO ALTO — No metas documentos reales todavía';
+        desc = 'Con cuenta personal y telemetría activada, Google puede registrar tus consultas y fragmentos de archivos.';
+        acciones.push('Ve a Antigravity → Settings → Account / Telemetry y desactiva el envío de logs.');
+      }
+
+      if (nivel !== 'high' && cuenta === 'personal' && nda === 'si_sin_anon') {
+        nivel = 'med';
+        badge = 'NIVEL DE SEGURIDAD: MEDIO (PRECAUCIÓN)';
+        title = '🟡 RIESGO MEDIO — Falta anonimizar antes de subir pliegos reales';
+        desc = 'Tienes la telemetría apagada, pero sigues con una cuenta personal sin contrato empresarial (DPA/NDA).';
+        acciones.push('Escribe los nombres del cliente en 99_AUXILIAR_SISTEMA/diccionario_anonimizar.txt y pide a Antigravity: «Ejecuta el anonimizador local sobre 01_FUENTES_DATOS/».');
+        acciones.push('O bien cambia a una cuenta Google Workspace / GCP corporativa.');
+      }
+
+      if (nivel === 'ok' && cuenta === 'corp' && nda === 'si_sin_anon') {
+        desc = 'Cuenta corporativa Workspace/GCP activa (sin entrenamiento de modelos). Recuerda únicamente verificar si tu cliente exige por contrato que nada salga de AWS/Microsoft.';
+      }
+
+      resultBox.className = 'result ' + (nivel === 'high' ? 'res-high' : nivel === 'med' ? 'res-med' : 'res-ok');
+      resBadge.textContent = badge;
+      resTitle.textContent = title;
+      resDesc.textContent = desc;
+      resActions.innerHTML = acciones.map(a => `<li>${a}</li>`).join('');
     }
-    all.forEach(b => b.addEventListener('change', update));
-    update();
+
+    document.querySelectorAll('input').forEach(el => el.addEventListener('change', evaluar));
+    evaluar();
   </script>
 </body>
 </html>
