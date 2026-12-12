@@ -1,1 +1,1 @@
-v1.2-empresa|2026-12-12|Core Vivo Antigravity + Anonimizador Local + Seguridad Clara
+v1.4-empresa|2026-12-12|Core Vivo Antigravity + Carpeta 04_COMANDOS Separada

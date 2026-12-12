@@ -266,12 +266,12 @@ def build_01_seguridad():
     )
     doc.section("2. Como anonimizar documentos grandes SIN hacerlo a mano")
     doc.box(
-        "Anonimizador automatico local incluido en el Kit (100% offline)",
+        "Anonimizador automatico local incluido en la carpeta 04_COMANDOS (100% offline)",
         [
-            "No tienes que abrir cientos de paginas a mano. El Kit incluye un programa que trabaja en tu propio PC sin conectarse a internet:",
-            "1. Escribe los nombres a ocultar en 99_AUXILIAR_SISTEMA/diccionario_anonimizar.txt (ej: EmpresaReal=Cliente_A).",
-            "2. Pide a Antigravity: 'Ejecuta el anonimizador local sobre 01_FUENTES_DATOS/' (o lanza python3 99_AUXILIAR_SISTEMA/anonimizar_documentos.py).",
-            "3. Se crearan copias limpias en 01_FUENTES_DATOS/03_ANONIMIZADOS/ sin tocar tus archivos originales."
+            "No tienes que abrir cientos de paginas a mano. En la carpeta 04_COMANDOS tienes un programa que trabaja en tu propio PC sin conectarse a internet:",
+            "1. Abre el fichero diccionario_anonimizar.txt (en 04_COMANDOS) y apunta los nombres a ocultar (ej: EmpresaReal=Cliente_A).",
+            "2. Pide a Antigravity en el chat: 'Ejecuta el anonimizador local sobre mis fuentes' (o lanza anonimizar_documentos.py desde 04_COMANDOS).",
+            "3. Se crearan copias limpias en la subcarpeta 03_ANONIMIZADOS sin tocar nunca tus documentos originales."
         ],
         bg="0.96 0.97 0.99", border="0.22 0.50 0.85"
     )
@@ -279,7 +279,7 @@ def build_01_seguridad():
     doc.box(
         "NIVEL 1 - IMPRESCINDIBLE (Riesgo legal / NDA si no se cumple)",
         [
-            "[ ] 1. Cuenta y Telemetria: si usas cuenta personal, ve a Antigravity -> Settings -> Account/Telemetry y desactiva el envio de logs. (Si no lo haces, Google puede registrar tus consultas).",
+            "[ ] 1. Cuenta y Telemetria: si usas cuenta personal, ve a Ajustes -> Account/Telemetry y desactiva el envio de logs. (Si no lo haces, Google puede registrar tus consultas).",
             "[ ] 2. GitLab de empresa SI / GitHub publico NO: puedes conectar tu carpeta al GitLab privado de tu empresa sin problema. Lo prohibido es subir documentos de clientes a un GitHub publico."
         ],
         bg="0.99 0.95 0.92", border="0.88 0.45 0.12", title_color="0.55 0.22 0.02"
@@ -287,16 +287,16 @@ def build_01_seguridad():
     doc.box(
         "NIVEL 2 - SOLO SI USAS CUENTA PERSONAL CON DATOS CONFIDENCIALES",
         [
-            "[ ] 3. Anonimizacion automatica: si trabajas con @gmail.com y un contrato NDA estricto, pasa antes el anonimizador local del punto 2. (Si usas cuenta Workspace/GCP o documentos sin NDA, puedes saltarte este paso)."
+            "[ ] 3. Anonimizacion automatica: si trabajas con @gmail.com y un contrato NDA estricto, pasa antes el anonimizador local de la carpeta 04_COMANDOS. (Si usas cuenta Workspace/GCP o documentos sin NDA, puedes saltarte este paso)."
         ],
         bg="0.99 0.98 0.90", border="0.85 0.65 0.10", title_color="0.45 0.30 0.02"
     )
     doc.box(
         "NIVEL 3 - AUTOMATICO (Ya viene configurado en el Kit, no tienes que hacer nada)",
         [
-            "[OK] 4. Bloqueo anti-subidas a Git: aunque conectes la carpeta a GitLab, el Kit ya bloquea 01_FUENTES_DATOS/ y 02_INFORMES_SALIDA/ para que nunca se suban archivos de clientes por accidente.",
-            "[OK] 5. Lectura en tu propio PC: Antigravity lee tus Word/Excel con scripts en tu ordenador en vez de copiar documentos enteros al chat (mas rapido y mucha menos exposicion).",
-            "[OK] 6. Borradores verificados: todo informe sale primero en 02_INFORMES_SALIDA/ y se comprueba automaticamente que el Excel/PDF no este vacio ni danado antes de abrirlo.",
+            "[OK] 4. Bloqueo anti-subidas a Git: aunque conectes la carpeta a GitLab, tus documentos de cliente e informes quedan bloqueados para que nunca se suban por accidente.",
+            "[OK] 5. Lectura en tu propio PC: Antigravity lee tus Word/Excel en tu ordenador en vez de copiar documentos enteros al chat (mas rapido y mucha menos exposicion).",
+            "[OK] 6. Borradores verificados: todo informe sale primero en 02_INFORMES_SALIDA y se comprueba automaticamente que no este vacio ni danado antes de abrirlo.",
             "[OK] 7. Puente a Kiro: la estructura ya es compatible para pasar a Amazon Kiro en 5 minutos cuando llegue la licencia."
         ],
         bg="0.91 0.98 0.94", border="0.13 0.77 0.37", title_color="0.02 0.30 0.14"
@@ -305,48 +305,48 @@ def build_01_seguridad():
 
 
 def build_02_gap():
-    doc = NativeDoc("02. PROCEDIMIENTO GAP DETERMINISTA - ANTIGRAVITY", "02. Guia Practica Paso a Paso con Rutas Exactas - v1.1")
+    doc = NativeDoc("02. PROCEDIMIENTO GAP DETERMINISTA - ANTIGRAVITY", "02. Guia Practica Paso a Paso - v1.4")
     doc.banner(
         "ORDEN 02 - GUIA DE USO DEL KIT",
         "Procedimiento de Gap Funcional Determinista",
-        "Cada paso asociado exactamente a su carpeta y fichero dentro del Kit ZIP."
+        "Como trabajar paso a paso de forma clara y reproducible (sin rutas complicadas)."
     )
     doc.box(
-        "Mapa rapido del Kit (que hay en cada carpeta al descomprimir el ZIP)",
+        "Mapa rapido del Kit (las 5 carpetas al descomprimir el ZIP)",
         [
-            "- 00_EMPIEZA_AQUI_LEEME.txt -> Resumen rapido de 10 lineas.",
-            "- 01_FUENTES_DATOS/ -> Aqui metes TUS documentos (01_REQUISITOS_CLIENTE/ y 02_ANALISIS_PRODUCTO/).",
-            "- 02_INFORMES_SALIDA/ -> Aqui se guardan TUS informes finales (Excel, PDF, HTML).",
-            "- 03_EJEMPLO_REAL_COMPLETO/ -> Ejemplo ADMS separado en 01_RESULTADOS_FINALES/ (para mirar) y 99_AUXILIAR_SCRIPTS_EJEMPLO/ (scripts).",
-            "- 99_AUXILIAR_SISTEMA/ -> Herramientas internas automaticas (NO hace falta que las abras ni las leas)."
+            "- 01_FUENTES_DATOS -> Aqui metes TUS documentos (Requisitos del cliente y Analisis vigentes).",
+            "- 02_INFORMES_SALIDA -> Aqui salen TUS informes finales (Excel, PDF y prototipos).",
+            "- 03_EJEMPLO_REAL_COMPLETO -> Ejemplo ADMS resuelto (resultados finales separados de los scripts).",
+            "- 04_COMANDOS -> Solo los comandos que puedes lanzar tu (anonimizar, actualizar, validar).",
+            "- 99_AUXILIAR_SISTEMA -> Ficheros internos del sistema (NO hace falta que los abras ni los toques)."
         ],
         bg="0.91 0.98 0.94", border="0.13 0.77 0.37", title_color="0.02 0.30 0.14"
     )
     doc.box(
         "Por que los documentos originales del ejemplo ADMS no estan dentro del ZIP",
         [
-            "Por confidencialidad del piloto privado, en 03_EJEMPLO_REAL_COMPLETO/ se entregan los resultados finales (Excel, PDF y HTML) y los scripts Python que los generan, pero NO los .docx privados originales del cliente. Para tus proyectos nuevos, tus documentos reales van siempre en 01_FUENTES_DATOS/."
+            "Por confidencialidad del piloto privado, en el ejemplo se incluyen los resultados finales (Excel, PDF y HTML) y los scripts que los generan, pero NO los Word privados originales del cliente. Tus documentos reales iran siempre en la carpeta 01_FUENTES_DATOS."
         ],
         bg="0.99 0.96 0.90", border="0.88 0.55 0.10", title_color="0.45 0.25 0.02"
     )
-    doc.section("Los 8 Pasos con la Ruta Exacta de Cada Fichero")
+    doc.section("Los 8 Pasos del Trabajo Diario (tu solo pides, Antigravity ejecuta)")
     pasos = [
-        ("Paso 1. Descomprimir y abrir la carpeta en Antigravity",
-         "Descarga 03. WORKSPACE-ANTIGRAVITY-EMPRESA-PLANTILLA.zip, descomprimelo en tu PC/Mac y abre esa carpeta desde Antigravity. Lee 00_EMPIEZA_AQUI_LEEME.txt."),
-        ("Paso 2. Pasar la Lista de Seguridad",
-         "Antes de cargar ficheros reales, verifica los 8 puntos de 01. SEGURIDAD_CONFIDENCIALIDAD_Y_LISTA_REVISION.pdf."),
-        ("Paso 3. Colocar tus fuentes reales",
-         "Copia los requisitos del cliente en 01_FUENTES_DATOS/01_REQUISITOS_CLIENTE/ y tus analisis vigentes en 01_FUENTES_DATOS/02_ANALISIS_PRODUCTO/."),
-        ("Paso 4. Indexacion local en disco (sin volcar todo al chat)",
-         "Pide a Antigravity que adapte el script de ejemplo 03_EJEMPLO_REAL_COMPLETO/99_AUXILIAR_SCRIPTS_EJEMPLO/generar_evidencias_adms.py a tus documentos de 01_FUENTES_DATOS/. Ese script extrae evidencias en local sin enviar los .docx enteros al chat."),
-        ("Paso 5. Evaluacion GAP con evidencia literal",
-         "Antigravity aplica el skill .agents/skills/analista-gap/SKILL.md y genera el JSON de veredictos citando archivo y seccion exacta (modelo: 03_EJEMPLO_REAL_COMPLETO/99_AUXILIAR_SCRIPTS_EJEMPLO/veredictos_gap.json)."),
-        ("Paso 6. Validacion automatica de coherencia",
-         "Se ejecuta el validador 03_EJEMPLO_REAL_COMPLETO/99_AUXILIAR_SCRIPTS_EJEMPLO/validar_veredictos_gap.py (adaptado a tu JSON) para comprobar que no faltan requisitos ni hay cifras inventadas."),
+        ("Paso 1. Descomprimir y abrir el Kit",
+         "Descarga el Kit ZIP del portal, descomprimelo en tu PC/Mac y abre esa carpeta en Antigravity. Lee el fichero 00_EMPIEZA_AQUI_LEEME.txt."),
+        ("Paso 2. Revisar tu nivel de Seguridad",
+         "Comprueba el Evaluador de Riesgo (Semaforo) en el portal antes de meter documentos reales de clientes."),
+        ("Paso 3. Depositar tus documentos",
+         "Copia los requisitos del cliente y tus analisis funcionales vigentes dentro de la carpeta 01_FUENTES_DATOS."),
+        ("Paso 4. Extraccion local de evidencias",
+         "Pide a Antigravity que extraiga las evidencias de tus documentos en local (usando como modelo el script de evidencias de la carpeta de ejemplo), sin pegar documentos enteros en el chat."),
+        ("Paso 5. Evaluacion GAP con citas literales",
+         "Antigravity evalua cada requisito citando archivo y seccion exacta en un fichero de veredictos (cero datos inventados)."),
+        ("Paso 6. Comprobacion automatica de coherencia",
+         "Antigravity pasa el validador automatico sobre los veredictos para asegurar que no falta ningun requisito ni hay cifras incoherentes."),
         ("Paso 7. Generacion del Excel con formulas reales",
-         "Usando como plantilla 03_EJEMPLO_REAL_COMPLETO/99_AUXILIAR_SCRIPTS_EJEMPLO/generar_paso1_excel.py, Antigravity genera tu Excel final en 02_INFORMES_SALIDA/ con formulas SUM y COUNTIF (como PASO_1_RESULTADO_GAP_ADMS.xlsx)."),
-        ("Paso 8. Validacion pre-entrega y borrador final",
-         "Antes de enviar nada al cliente, Antigravity ejecuta python3 99_AUXILIAR_SISTEMA/validar_entrega_antigravity.py sobre los ficheros de 02_INFORMES_SALIDA/ para garantizar que no estan vacios ni corruptos.")
+         "Se genera tu matriz Excel final en la carpeta 02_INFORMES_SALIDA con formulas reales de Excel (SUM y COUNTIF), siguiendo el mismo formato del ejemplo ADMS."),
+        ("Paso 8. Verificacion final antes de entregar",
+         "Antigravity lanza el validador de entregas (ubicado en 04_COMANDOS) para garantizar que el Excel, PDF o HTML final no esta vacio ni danado.")
     ]
     for t, desc in pasos:
         doc.box(t, [desc])
@@ -354,27 +354,32 @@ def build_02_gap():
 
 
 def build_04_arq():
-    doc = NativeDoc("04. ARQUITECTURA Y PUENTE A KIRO - ANTIGRAVITY", "04. Guia de Arquitectura y Migracion - v1.1")
+    doc = NativeDoc("04. ARQUITECTURA Y PUENTE A KIRO - ANTIGRAVITY", "04. Guia de Arquitectura y Migracion - v1.4")
     doc.banner(
         "ORDEN 04 - REFERENCIA Y TRANSICION A KIRO",
         "Gobernanza Corporativa y Puente a Amazon Kiro",
-        "Como se organiza el sistema por dentro y como migrar en 5 minutos cuando llegue Kiro."
+        "Como se organiza el Kit y como migrar en 5 minutos cuando llegue tu licencia de Kiro."
     )
     doc.section("1. Equivalencia directa: Antigravity hoy -> Kiro manana")
     doc.paragraph(
         "Todo lo que hagas con este Kit funciona igual cuando te activen Amazon Kiro:\n"
-        "- AGENTS.md y GEMINI.md: mismo archivo de reglas en raiz.\n"
-        "- .agents/skills/*/SKILL.md: equivalente directo de .kiro/steering/*.md.\n"
-        "- 01_FUENTES_DATOS/, 02_INFORMES_SALIDA/ y scripts Python: 100% reutilizables sin cambiar una linea."
+        "- Las reglas de gobernanza (AGENTS.md) se reutilizan directamente en Kiro.\n"
+        "- Las carpetas de fuentes, informes y scripts Python son 100% compatibles sin cambiar una linea."
     )
-    doc.section("2. Las 4 D y utilidades en 99_AUXILIAR_SISTEMA/")
+    doc.section("2. Separacion clara: 04_COMANDOS vs. 99_AUXILIAR_SISTEMA")
     doc.box(
-        "Que hace cada fichero tecnico en 99_AUXILIAR_SISTEMA/ (no necesitas tocarlos)",
+        "Carpeta 04_COMANDOS (lo unico que puedes lanzar tu si lo necesitas)",
         [
-            "- actualizar_core_antigravity.py: actualiza reglas y skills desde GitHub Pages cuando dices 'Actualiza mi Core'.",
-            "- validar_entrega_antigravity.py: comprueba que PDF, HTML, JSON y Excel generados sean validos.",
-            "- plantilla_matriz_gap_funcional.csv / estado_tareas.json / INDICE_PROYECTO.yaml: control interno del agente.",
-            "- desactivar_gobernanza.bat: desactiva temporalmente las reglas en 5 segundos (Rollback)."
+            "- anonimizar_documentos.py y diccionario_anonimizar.txt: oculta nombres sensibles en local.",
+            "- actualizar_core_antigravity.py (o el acceso directo .bat/.command): actualiza tus reglas sin tocar datos.",
+            "- validar_entrega_antigravity.py: comprueba que tus informes finales sean validos.",
+            "- desactivar_gobernanza.bat: desactiva temporalmente las reglas en 5 segundos."
+        ]
+    )
+    doc.box(
+        "Carpeta 99_AUXILIAR_SISTEMA (ficheros internos que NO necesitas abrir)",
+        [
+            "Guarda las plantillas CSV, el indice del proyecto, el estado de tareas y la configuracion interna que Antigravity lee automaticamente."
         ]
     )
     doc.save(os.path.join(OUT_DIR, "04. ARQUITECTURA_Y_PUENTE_A_KIRO.pdf"))

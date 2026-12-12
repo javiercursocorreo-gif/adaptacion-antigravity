@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Actualiza AGENTS.md, GEMINI.md y .agents/skills/ sin tocar 01_FUENTES_DATOS/ ni 02_INFORMES_SALIDA/."""
+"""Actualiza AGENTS.md, GEMINI.md y .agents/skills/ sin tocar tus documentos ni informes."""
 import argparse, os, urllib.request
 
 BASE_URL = "https://javiercursocorreo-gif.github.io/adaptacion-antigravity/core_vivo"
 THIS_DIR = os.path.dirname(os.path.abspath(__file__))
-BASE_DIR = os.path.dirname(THIS_DIR) if os.path.basename(THIS_DIR) == "99_AUXILIAR_SISTEMA" else THIS_DIR
+BASE_DIR = os.path.dirname(THIS_DIR) if os.path.basename(THIS_DIR) in ("04_COMANDOS", "99_AUXILIAR_SISTEMA") else THIS_DIR
+AUX_DIR = os.path.join(BASE_DIR, "99_AUXILIAR_SISTEMA")
 
 ARCHIVOS_CORE = [
     "AGENTS.md",
@@ -26,7 +27,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--forzar", action="store_true")
     args = parser.parse_args()
-    ver_file = os.path.join(THIS_DIR, "VERSION_CORE_ANTIGRAVITY.txt")
+    os.makedirs(AUX_DIR, exist_ok=True)
+    ver_file = os.path.join(AUX_DIR, "VERSION_CORE_ANTIGRAVITY.txt")
     local = open(ver_file, encoding="utf-8").read().strip() if os.path.exists(ver_file) else ""
     try:
         remota = descargar_texto(f"{BASE_URL}/VERSION_CORE_ANTIGRAVITY.txt").strip()

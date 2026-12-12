@@ -12,7 +12,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 2327 >>
+<< /Length 2566 >>
 stream
 0.06 0.09 0.16 rg
 44 721.89 507.28 74.00 re f
@@ -22,7 +22,7 @@ BT /F2 8.5 Tf 58 775.89 Td (ORDEN 04 - REFERENCIA Y TRANSICION A KIRO) Tj ET
 1 1 1 rg
 BT /F2 15 Tf 58 755.89 Td (Gobernanza Corporativa y Puente a Amazon Kiro) Tj ET
 0.78 0.84 0.92 rg
-BT /F1 9.5 Tf 58 737.89 Td (Como se organiza el sistema por dentro y como migrar en 5 minutos cuando llegue Kiro.) Tj ET
+BT /F1 9.5 Tf 58 737.89 Td (Como se organiza el Kit y como migrar en 5 minutos cuando llegue tu licencia de Kiro.) Tj ET
 0.92 0.96 0.99 rg
 44 681.89 507.28 22 re f
 0.08 0.38 0.68 rg
@@ -32,34 +32,40 @@ BT /F2 11 Tf 54 688.89 Td (1. Equivalencia directa: Antigravity hoy -> Kiro mana
 0.12 0.15 0.20 rg
 BT /F1 9.8 Tf 44 673.89 Td (Todo lo que hagas con este Kit funciona igual cuando te activen Amazon Kiro:) Tj ET
 0.12 0.15 0.20 rg
-BT /F1 9.8 Tf 44 660.39 Td (- AGENTS.md y GEMINI.md: mismo archivo de reglas en raiz.) Tj ET
+BT /F1 9.8 Tf 44 660.39 Td (- Las reglas de gobernanza \(AGENTS.md\) se reutilizan directamente en Kiro.) Tj ET
 0.12 0.15 0.20 rg
-BT /F1 9.8 Tf 44 646.89 Td (- .agents/skills/*/SKILL.md: equivalente directo de .kiro/steering/*.md.) Tj ET
-0.12 0.15 0.20 rg
-BT /F1 9.8 Tf 44 633.39 Td (- 01_FUENTES_DATOS/, 02_INFORMES_SALIDA/ y scripts Python: 100% reutilizables sin cambiar una linea.) Tj ET
+BT /F1 9.8 Tf 44 646.89 Td (- Las carpetas de fuentes, informes y scripts Python son 100% compatibles sin cambiar una linea.) Tj ET
 0.92 0.96 0.99 rg
-44 590.89 507.28 22 re f
+44 604.39 507.28 22 re f
 0.08 0.38 0.68 rg
-44 590.89 4 22 re f
+44 604.39 4 22 re f
 0.06 0.14 0.28 rg
-BT /F2 11 Tf 54 597.89 Td (2. Las 4 D y utilidades en 99_AUXILIAR_SISTEMA/) Tj ET
+BT /F2 11 Tf 54 611.39 Td (2. Separacion clara: 04_COMANDOS vs. 99_AUXILIAR_SISTEMA) Tj ET
 0.96 0.97 0.98 rg
-44 472.09 507.28 110.80 re f
+44 498.39 507.28 98.00 re f
 0.22 0.74 0.97 rg
-44 472.09 4 110.80 re f
+44 498.39 4 98.00 re f
 0.06 0.14 0.28 rg
-BT /F2 10 Tf 56 566.89 Td (Que hace cada fichero tecnico en 99_AUXILIAR_SISTEMA/ \(no necesitas tocarlos\)) Tj ET
+BT /F2 10 Tf 56 580.39 Td (Carpeta 04_COMANDOS \(lo unico que puedes lanzar tu si lo necesitas\)) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 551.89 Td (- actualizar_core_antigravity.py: actualiza reglas y skills desde GitHub Pages cuando dices 'Actualiza) Tj ET
-BT /F1 9.3 Tf 56 539.09 Td (mi Core'.) Tj ET
-BT /F1 9.3 Tf 56 526.29 Td (- validar_entrega_antigravity.py: comprueba que PDF, HTML, JSON y Excel generados sean validos.) Tj ET
-BT /F1 9.3 Tf 56 513.49 Td (- plantilla_matriz_gap_funcional.csv / estado_tareas.json / INDICE_PROYECTO.yaml: control interno del) Tj ET
-BT /F1 9.3 Tf 56 500.69 Td (agente.) Tj ET
-BT /F1 9.3 Tf 56 487.89 Td (- desactivar_gobernanza.bat: desactiva temporalmente las reglas en 5 segundos \(Rollback\).) Tj ET
+BT /F1 9.3 Tf 56 565.39 Td (- anonimizar_documentos.py y diccionario_anonimizar.txt: oculta nombres sensibles en local.) Tj ET
+BT /F1 9.3 Tf 56 552.59 Td (- actualizar_core_antigravity.py \(o el acceso directo .bat/.command\): actualiza tus reglas sin tocar) Tj ET
+BT /F1 9.3 Tf 56 539.79 Td (datos.) Tj ET
+BT /F1 9.3 Tf 56 526.99 Td (- validar_entrega_antigravity.py: comprueba que tus informes finales sean validos.) Tj ET
+BT /F1 9.3 Tf 56 514.19 Td (- desactivar_gobernanza.bat: desactiva temporalmente las reglas en 5 segundos.) Tj ET
+0.96 0.97 0.98 rg
+44 429.79 507.28 59.60 re f
+0.22 0.74 0.97 rg
+44 429.79 4 59.60 re f
+0.06 0.14 0.28 rg
+BT /F2 10 Tf 56 473.39 Td (Carpeta 99_AUXILIAR_SISTEMA \(ficheros internos que NO necesitas abrir\)) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.3 Tf 56 458.39 Td (Guarda las plantillas CSV, el indice del proyecto, el estado de tareas y la configuracion interna que) Tj ET
+BT /F1 9.3 Tf 56 445.59 Td (Antigravity lee automaticamente.) Tj ET
 0.75 0.78 0.82 RG 0.5 w
 44 34 m 551.28 34 l S
 0.40 0.45 0.52 rg
-BT /F1 8 Tf 44 22 Td (04. Guia de Arquitectura y Migracion - v1.1) Tj ET
+BT /F1 8 Tf 44 22 Td (04. Guia de Arquitectura y Migracion - v1.4) Tj ET
 BT /F1 8 Tf 493.28 22 Td (Pagina 1 de 1) Tj ET
 endstream
 endobj
@@ -74,9 +80,9 @@ xref
 0000000115 00000 n 
 0000000212 00000 n 
 0000000314 00000 n 
-0000002693 00000 n 
+0000002932 00000 n 
 trailer
 << /Size 7 /Root 1 0 R >>
 startxref
-2836
+3075
 %%EOF
