@@ -18,8 +18,11 @@
 - Anti-Deluge: Prioriza tablas ejecutivas, Excel con fórmulas y cuadros de mando HTML únicos.
 - Anti-Deception: Cero datos inventados. Toda cifra o porcentaje debe provenir de citas comprobables en las fuentes aportadas.
 
-## 4. REGLA «SOLO BORRADORES» Y VALIDACIÓN PRE-ENTREGA
-- Guarda siempre borradores en `03_INFORMES_SALIDA/` y valídalos con `04_COMANDOS/validar_entrega_antigravity.py`.
+## 4. REGLA «SOLO BORRADORES», VERSIONADO Y VARIOS LOTES/PROYECTOS
+- Guarda siempre borradores en `03_INFORMES_SALIDA/` con fecha o versión (`_v1`, `_v2`) y **nunca sobrescribas** un Excel anterior ya revisado.
+- Si llegan nuevos requisitos del **mismo proyecto (Vuelta 2 / Lote 2)**: mantén los documentos antiguos, coloca los nuevos en una subcarpeta (`Lote_02/`) y genera una nueva versión del Excel que conserve las filas anteriores y añada las nuevas (o en pestaña nueva si el usuario lo pide).
+- Si es un **proyecto o cliente distinto**: crea una subcarpeta propia dentro de `02_FUENTES_DATOS/` (ej. `Proyecto_B/`) para no mezclar nunca fuentes de clientes distintos.
+- Valida las entregas con `04_COMANDOS/validar_entrega_antigravity.py`.
 
 ## 5. ACTUALIZACIÓN VIVA DEL CORE
 - Cuando el usuario diga *"Actualiza mi Core"*, ejecuta `python3 04_COMANDOS/actualizar_core_antigravity.py` sin tocar datos ni informes.
