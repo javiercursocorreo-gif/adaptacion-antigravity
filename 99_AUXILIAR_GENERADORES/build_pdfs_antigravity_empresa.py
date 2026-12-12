@@ -332,7 +332,7 @@ def build_02_gap():
     doc.section("Los 8 Pasos del Trabajo Diario (tu solo pides, Antigravity ejecuta)")
     pasos = [
         ("Paso 1. Descomprimir y abrir el Kit",
-         "Descarga el Kit ZIP del portal, descomprimelo en tu PC/Mac y abre esa carpeta en Antigravity. Lee el fichero 00_EMPIEZA_AQUI_LEEME.txt."),
+         "Descarga el Kit ZIP del portal, descomprimelo en tu PC/Mac y abre esa carpeta directamente en Antigravity."),
         ("Paso 2. Revisar tu nivel de Seguridad",
          "Comprueba el Evaluador de Riesgo (Semaforo) en el portal antes de meter documentos reales de clientes."),
         ("Paso 3. Depositar tus documentos",

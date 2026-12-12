@@ -319,7 +319,6 @@ for root_dir in [CORE, STAGE]:
 open(os.path.join(CORE, "VERSION_CORE_ANTIGRAVITY.txt"), "w", encoding="utf-8").write(VERSION_TXT)
 open(os.path.join(CORE, "actualizar_core_antigravity.py"), "w", encoding="utf-8").write(ACTUALIZADOR_PY)
 
-open(os.path.join(STAGE, "00_EMPIEZA_AQUI_LEEME.txt"), "w", encoding="utf-8").write(LEEME_INICIO)
 open(os.path.join(STAGE, ".gitignore"), "w", encoding="utf-8").write(GITIGNORE_SAFE)
 
 # 01_FUENTES_DATOS
