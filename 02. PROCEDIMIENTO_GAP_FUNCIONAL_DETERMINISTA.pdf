@@ -12,7 +12,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 4548 >>
+<< /Length 4747 >>
 stream
 0.06 0.09 0.16 rg
 44 721.89 507.28 74.00 re f
@@ -24,86 +24,88 @@ BT /F2 15 Tf 58 755.89 Td (Procedimiento de Gap Funcional Determinista) Tj ET
 0.78 0.84 0.92 rg
 BT /F1 9.5 Tf 58 737.89 Td (Como trabajar paso a paso de forma clara y reproducible \(sin rutas complicadas\).) Tj ET
 0.91 0.98 0.94 rg
-44 609.89 507.28 98.00 re f
+44 597.09 507.28 110.80 re f
 0.13 0.77 0.37 rg
-44 609.89 4 98.00 re f
+44 597.09 4 110.80 re f
 0.02 0.30 0.14 rg
 BT /F2 10 Tf 56 691.89 Td (Mapa rapido del Kit \(las 5 carpetas al descomprimir el ZIP\)) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 676.89 Td (- 01_FUENTES_DATOS -> Aqui metes TUS documentos \(Requisitos del cliente y Analisis vigentes\).) Tj ET
-BT /F1 9.3 Tf 56 664.09 Td (- 02_INFORMES_SALIDA -> Aqui salen TUS informes finales \(Excel, PDF y prototipos\).) Tj ET
-BT /F1 9.3 Tf 56 651.29 Td (- 03_EJEMPLO_REAL_COMPLETO -> Ejemplo ADMS resuelto \(resultados finales separados de los scripts\).) Tj ET
-BT /F1 9.3 Tf 56 638.49 Td (- 04_COMANDOS -> Solo los comandos que puedes lanzar tu \(anonimizar, actualizar, validar\).) Tj ET
-BT /F1 9.3 Tf 56 625.69 Td (- 99_AUXILIAR_SISTEMA -> Ficheros internos del sistema \(NO hace falta que los abras ni los toques\).) Tj ET
+BT /F1 9.3 Tf 56 676.89 Td (- 01_EJEMPLO_REAL_COMPLETO -> Empieza mirando este ejemplo ADMS ya resuelto \(resultados finales) Tj ET
+BT /F1 9.3 Tf 56 664.09 Td (separados de los scripts\).) Tj ET
+BT /F1 9.3 Tf 56 651.29 Td (- 02_FUENTES_DATOS -> Aqui metes TUS documentos \(Requisitos del cliente y Analisis vigentes\).) Tj ET
+BT /F1 9.3 Tf 56 638.49 Td (- 03_INFORMES_SALIDA -> Aqui salen TUS informes finales \(Excel, PDF y prototipos\).) Tj ET
+BT /F1 9.3 Tf 56 625.69 Td (- 04_COMANDOS -> Solo los comandos que puedes lanzar tu \(anonimizar, actualizar, validar\).) Tj ET
+BT /F1 9.3 Tf 56 612.89 Td (- 99_AUXILIAR_SISTEMA -> Ficheros internos del sistema \(NO hace falta que los abras ni los toques\).) Tj ET
 0.99 0.96 0.90 rg
-44 528.49 507.28 72.40 re f
+44 515.69 507.28 72.40 re f
 0.88 0.55 0.10 rg
-44 528.49 4 72.40 re f
+44 515.69 4 72.40 re f
 0.45 0.25 0.02 rg
-BT /F2 10 Tf 56 584.89 Td (Por que los documentos originales del ejemplo ADMS no estan dentro del ZIP) Tj ET
+BT /F2 10 Tf 56 572.09 Td (Por que los documentos originales del ejemplo ADMS no estan dentro del ZIP) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 569.89 Td (Por confidencialidad del piloto privado, en el ejemplo se incluyen los resultados finales \(Excel, PDF y) Tj ET
-BT /F1 9.3 Tf 56 557.09 Td (HTML\) y los scripts que los generan, pero NO los Word privados originales del cliente. Tus documentos) Tj ET
-BT /F1 9.3 Tf 56 544.29 Td (reales iran siempre en la carpeta 01_FUENTES_DATOS.) Tj ET
+BT /F1 9.3 Tf 56 557.09 Td (Por confidencialidad del piloto privado, en 01_EJEMPLO_REAL_COMPLETO se incluyen los resultados finales) Tj ET
+BT /F1 9.3 Tf 56 544.29 Td (\(Excel, PDF y HTML\) y los scripts que los generan, pero NO los Word privados originales del cliente.) Tj ET
+BT /F1 9.3 Tf 56 531.49 Td (Tus documentos reales iran siempre en la carpeta 02_FUENTES_DATOS.) Tj ET
 0.92 0.96 0.99 rg
-44 493.49 507.28 22 re f
+44 480.69 507.28 22 re f
 0.08 0.38 0.68 rg
-44 493.49 4 22 re f
+44 480.69 4 22 re f
 0.06 0.14 0.28 rg
-BT /F2 11 Tf 54 500.49 Td (Los 8 Pasos del Trabajo Diario \(tu solo pides, Antigravity ejecuta\)) Tj ET
+BT /F2 11 Tf 54 487.69 Td (Los 8 Pasos del Trabajo Diario \(tu solo pides, Antigravity ejecuta\)) Tj ET
 0.96 0.97 0.98 rg
-44 425.89 507.28 59.60 re f
+44 413.09 507.28 59.60 re f
 0.22 0.74 0.97 rg
-44 425.89 4 59.60 re f
+44 413.09 4 59.60 re f
 0.06 0.14 0.28 rg
-BT /F2 10 Tf 56 469.49 Td (Paso 1. Descomprimir y abrir el Kit) Tj ET
+BT /F2 10 Tf 56 456.69 Td (Paso 1. Descomprimir y abrir el Kit) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 454.49 Td (Descarga el Kit ZIP del portal, descomprimelo en tu PC/Mac y abre esa carpeta directamente en) Tj ET
-BT /F1 9.3 Tf 56 441.69 Td (Antigravity.) Tj ET
+BT /F1 9.3 Tf 56 441.69 Td (Descarga el Kit ZIP del portal, descomprimelo en tu PC/Mac y abre esa carpeta directamente en) Tj ET
+BT /F1 9.3 Tf 56 428.89 Td (Antigravity.) Tj ET
 0.96 0.97 0.98 rg
-44 370.09 507.28 46.80 re f
+44 357.29 507.28 46.80 re f
 0.22 0.74 0.97 rg
-44 370.09 4 46.80 re f
+44 357.29 4 46.80 re f
 0.06 0.14 0.28 rg
-BT /F2 10 Tf 56 400.89 Td (Paso 2. Revisar tu nivel de Seguridad) Tj ET
+BT /F2 10 Tf 56 388.09 Td (Paso 2. Revisar tu nivel de Seguridad) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 385.89 Td (Comprueba el Evaluador de Riesgo \(Semaforo\) en el portal antes de meter documentos reales de clientes.) Tj ET
+BT /F1 9.3 Tf 56 373.09 Td (Comprueba el Evaluador de Riesgo \(Semaforo\) en el portal antes de meter documentos reales de clientes.) Tj ET
 0.96 0.97 0.98 rg
-44 301.49 507.28 59.60 re f
+44 288.69 507.28 59.60 re f
 0.22 0.74 0.97 rg
-44 301.49 4 59.60 re f
+44 288.69 4 59.60 re f
 0.06 0.14 0.28 rg
-BT /F2 10 Tf 56 345.09 Td (Paso 3. Depositar tus documentos) Tj ET
+BT /F2 10 Tf 56 332.29 Td (Paso 3. Depositar tus documentos) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 330.09 Td (Copia los requisitos del cliente y tus analisis funcionales vigentes dentro de la carpeta) Tj ET
-BT /F1 9.3 Tf 56 317.29 Td (01_FUENTES_DATOS.) Tj ET
+BT /F1 9.3 Tf 56 317.29 Td (Copia los requisitos del cliente y tus analisis funcionales vigentes dentro de la carpeta) Tj ET
+BT /F1 9.3 Tf 56 304.49 Td (02_FUENTES_DATOS.) Tj ET
 0.96 0.97 0.98 rg
-44 232.89 507.28 59.60 re f
+44 207.29 507.28 72.40 re f
 0.22 0.74 0.97 rg
-44 232.89 4 59.60 re f
+44 207.29 4 72.40 re f
 0.06 0.14 0.28 rg
-BT /F2 10 Tf 56 276.49 Td (Paso 4. Extraccion local de evidencias) Tj ET
+BT /F2 10 Tf 56 263.69 Td (Paso 4. Busqueda local de fragmentos relevantes) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 261.49 Td (Pide a Antigravity que extraiga las evidencias de tus documentos en local \(usando como modelo el script) Tj ET
-BT /F1 9.3 Tf 56 248.69 Td (de evidencias de la carpeta de ejemplo\), sin pegar documentos enteros en el chat.) Tj ET
+BT /F1 9.3 Tf 56 248.69 Td (En vez de copiar y pegar documentos enteros de cientos de paginas en el chat, pides a Antigravity que) Tj ET
+BT /F1 9.3 Tf 56 235.89 Td (ejecute una busqueda en tu propio ordenador para localizar solo los parrafos que responden a cada) Tj ET
+BT /F1 9.3 Tf 56 223.09 Td (requisito.) Tj ET
 0.96 0.97 0.98 rg
-44 164.29 507.28 59.60 re f
+44 138.69 507.28 59.60 re f
 0.22 0.74 0.97 rg
-44 164.29 4 59.60 re f
+44 138.69 4 59.60 re f
 0.06 0.14 0.28 rg
-BT /F2 10 Tf 56 207.89 Td (Paso 5. Evaluacion GAP con citas literales) Tj ET
+BT /F2 10 Tf 56 182.29 Td (Paso 5. Evaluacion GAP con citas literales) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 192.89 Td (Antigravity evalua cada requisito citando archivo y seccion exacta en un fichero de veredictos \(cero) Tj ET
-BT /F1 9.3 Tf 56 180.09 Td (datos inventados\).) Tj ET
+BT /F1 9.3 Tf 56 167.29 Td (Antigravity evalua cada requisito indicando si esta cubierto, parcial o no cubierto, adjuntando siempre) Tj ET
+BT /F1 9.3 Tf 56 154.49 Td (el archivo, la seccion y la cita exacta del texto \(cero datos inventados\).) Tj ET
 0.96 0.97 0.98 rg
-44 95.69 507.28 59.60 re f
+44 70.09 507.28 59.60 re f
 0.22 0.74 0.97 rg
-44 95.69 4 59.60 re f
+44 70.09 4 59.60 re f
 0.06 0.14 0.28 rg
-BT /F2 10 Tf 56 139.29 Td (Paso 6. Comprobacion automatica de coherencia) Tj ET
+BT /F2 10 Tf 56 113.69 Td (Paso 6. Comprobacion automatica de coherencia) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 124.29 Td (Antigravity pasa el validador automatico sobre los veredictos para asegurar que no falta ningun) Tj ET
-BT /F1 9.3 Tf 56 111.49 Td (requisito ni hay cifras incoherentes.) Tj ET
+BT /F1 9.3 Tf 56 98.69 Td (Antigravity pasa el validador automatico sobre los resultados para asegurar que no falta ningun) Tj ET
+BT /F1 9.3 Tf 56 85.89 Td (requisito ni hay cifras incoherentes.) Tj ET
 0.75 0.78 0.82 RG 0.5 w
 44 34 m 551.28 34 l S
 0.40 0.45 0.52 rg
@@ -128,7 +130,7 @@ BT /F2 8.5 Tf 44 823.89 Td (02. PROCEDIMIENTO GAP DETERMINISTA - ANTIGRAVITY) Tj
 0.06 0.14 0.28 rg
 BT /F2 10 Tf 56 773.89 Td (Paso 7. Generacion del Excel con formulas reales) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 758.89 Td (Se genera tu matriz Excel final en la carpeta 02_INFORMES_SALIDA con formulas reales de Excel \(SUM y) Tj ET
+BT /F1 9.3 Tf 56 758.89 Td (Se genera tu matriz Excel final en la carpeta 03_INFORMES_SALIDA con formulas reales de Excel \(SUM y) Tj ET
 BT /F1 9.3 Tf 56 746.09 Td (COUNTIF\), siguiendo el mismo formato del ejemplo ADMS.) Tj ET
 0.96 0.97 0.98 rg
 44 661.69 507.28 59.60 re f
@@ -157,11 +159,11 @@ xref
 0000000121 00000 n 
 0000000218 00000 n 
 0000000320 00000 n 
-0000004920 00000 n 
-0000005063 00000 n 
-0000006283 00000 n 
+0000005119 00000 n 
+0000005262 00000 n 
+0000006482 00000 n 
 trailer
 << /Size 9 /Root 1 0 R >>
 startxref
-6426
+6625
 %%EOF

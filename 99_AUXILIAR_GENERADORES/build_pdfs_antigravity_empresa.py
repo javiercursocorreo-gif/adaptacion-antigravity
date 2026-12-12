@@ -231,7 +231,7 @@ def build_00():
         [
             "1. Lee primero: 01. SEGURIDAD_CONFIDENCIALIDAD_Y_LISTA_REVISION.pdf (antes de abrir datos de clientes).",
             "2. Lee segundo: 02. PROCEDIMIENTO_GAP_FUNCIONAL_DETERMINISTA.pdf (como usar cada carpeta y script).",
-            "3. Descarga y descomprime: 03. WORKSPACE-ANTIGRAVITY-EMPRESA-PLANTILLA.zip.",
+            "3. Descarga y descomprime: WORKSPACE-ANTIGRAVITY-EMPRESA-2026-12-12.zip.",
             "4. Consulta cuando quieras: 04. ARQUITECTURA_Y_PUENTE_A_KIRO.pdf."
         ]
     )
@@ -295,8 +295,8 @@ def build_01_seguridad():
         "NIVEL 3 - AUTOMATICO (Ya viene configurado en el Kit, no tienes que hacer nada)",
         [
             "[OK] 4. Bloqueo anti-subidas a Git: aunque conectes la carpeta a GitLab, tus documentos de cliente e informes quedan bloqueados para que nunca se suban por accidente.",
-            "[OK] 5. Lectura en tu propio PC: Antigravity lee tus Word/Excel en tu ordenador en vez de copiar documentos enteros al chat (mas rapido y mucha menos exposicion).",
-            "[OK] 6. Borradores verificados: todo informe sale primero en 02_INFORMES_SALIDA y se comprueba automaticamente que no este vacio ni danado antes de abrirlo.",
+            "[OK] 5. Busqueda en tu propio ordenador: en vez de copiar y pegar un documento entero de 200 paginas en la ventana del chat, Antigravity usa un pequeno programa en tu PC que busca solo los parrafos relevantes (mas rapido y mucha menos exposicion).",
+            "[OK] 6. Borradores verificados: todo informe sale primero en la carpeta 03_INFORMES_SALIDA y se comprueba automaticamente que no este vacio ni danado antes de abrirlo.",
             "[OK] 7. Puente a Kiro: la estructura ya es compatible para pasar a Amazon Kiro en 5 minutos cuando llegue la licencia."
         ],
         bg="0.91 0.98 0.94", border="0.13 0.77 0.37", title_color="0.02 0.30 0.14"
@@ -314,9 +314,9 @@ def build_02_gap():
     doc.box(
         "Mapa rapido del Kit (las 5 carpetas al descomprimir el ZIP)",
         [
-            "- 01_FUENTES_DATOS -> Aqui metes TUS documentos (Requisitos del cliente y Analisis vigentes).",
-            "- 02_INFORMES_SALIDA -> Aqui salen TUS informes finales (Excel, PDF y prototipos).",
-            "- 03_EJEMPLO_REAL_COMPLETO -> Ejemplo ADMS resuelto (resultados finales separados de los scripts).",
+            "- 01_EJEMPLO_REAL_COMPLETO -> Empieza mirando este ejemplo ADMS ya resuelto (resultados finales separados de los scripts).",
+            "- 02_FUENTES_DATOS -> Aqui metes TUS documentos (Requisitos del cliente y Analisis vigentes).",
+            "- 03_INFORMES_SALIDA -> Aqui salen TUS informes finales (Excel, PDF y prototipos).",
             "- 04_COMANDOS -> Solo los comandos que puedes lanzar tu (anonimizar, actualizar, validar).",
             "- 99_AUXILIAR_SISTEMA -> Ficheros internos del sistema (NO hace falta que los abras ni los toques)."
         ],
@@ -325,7 +325,7 @@ def build_02_gap():
     doc.box(
         "Por que los documentos originales del ejemplo ADMS no estan dentro del ZIP",
         [
-            "Por confidencialidad del piloto privado, en el ejemplo se incluyen los resultados finales (Excel, PDF y HTML) y los scripts que los generan, pero NO los Word privados originales del cliente. Tus documentos reales iran siempre en la carpeta 01_FUENTES_DATOS."
+            "Por confidencialidad del piloto privado, en 01_EJEMPLO_REAL_COMPLETO se incluyen los resultados finales (Excel, PDF y HTML) y los scripts que los generan, pero NO los Word privados originales del cliente. Tus documentos reales iran siempre en la carpeta 02_FUENTES_DATOS."
         ],
         bg="0.99 0.96 0.90", border="0.88 0.55 0.10", title_color="0.45 0.25 0.02"
     )
@@ -336,15 +336,15 @@ def build_02_gap():
         ("Paso 2. Revisar tu nivel de Seguridad",
          "Comprueba el Evaluador de Riesgo (Semaforo) en el portal antes de meter documentos reales de clientes."),
         ("Paso 3. Depositar tus documentos",
-         "Copia los requisitos del cliente y tus analisis funcionales vigentes dentro de la carpeta 01_FUENTES_DATOS."),
-        ("Paso 4. Extraccion local de evidencias",
-         "Pide a Antigravity que extraiga las evidencias de tus documentos en local (usando como modelo el script de evidencias de la carpeta de ejemplo), sin pegar documentos enteros en el chat."),
+         "Copia los requisitos del cliente y tus analisis funcionales vigentes dentro de la carpeta 02_FUENTES_DATOS."),
+        ("Paso 4. Busqueda local de fragmentos relevantes",
+         "En vez de copiar y pegar documentos enteros de cientos de paginas en el chat, pides a Antigravity que ejecute una busqueda en tu propio ordenador para localizar solo los parrafos que responden a cada requisito."),
         ("Paso 5. Evaluacion GAP con citas literales",
-         "Antigravity evalua cada requisito citando archivo y seccion exacta en un fichero de veredictos (cero datos inventados)."),
+         "Antigravity evalua cada requisito indicando si esta cubierto, parcial o no cubierto, adjuntando siempre el archivo, la seccion y la cita exacta del texto (cero datos inventados)."),
         ("Paso 6. Comprobacion automatica de coherencia",
-         "Antigravity pasa el validador automatico sobre los veredictos para asegurar que no falta ningun requisito ni hay cifras incoherentes."),
+         "Antigravity pasa el validador automatico sobre los resultados para asegurar que no falta ningun requisito ni hay cifras incoherentes."),
         ("Paso 7. Generacion del Excel con formulas reales",
-         "Se genera tu matriz Excel final en la carpeta 02_INFORMES_SALIDA con formulas reales de Excel (SUM y COUNTIF), siguiendo el mismo formato del ejemplo ADMS."),
+         "Se genera tu matriz Excel final en la carpeta 03_INFORMES_SALIDA con formulas reales de Excel (SUM y COUNTIF), siguiendo el mismo formato del ejemplo ADMS."),
         ("Paso 8. Verificacion final antes de entregar",
          "Antigravity lanza el validador de entregas (ubicado en 04_COMANDOS) para garantizar que el Excel, PDF o HTML final no esta vacio ni danado.")
     ]

@@ -114,27 +114,28 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R  >>
 endobj
 7 0 obj
-<< /Length 1459 >>
+<< /Length 1590 >>
 stream
 0.06 0.09 0.16 rg
 0 813.89 595.28 28 re f
 0.70 0.85 0.98 rg
 BT /F2 8.5 Tf 44 823.89 Td (01. SEGURIDAD Y LISTA DE REVISION - ANTIGRAVITY) Tj ET
 0.91 0.98 0.94 rg
-44 653.49 507.28 136.40 re f
+44 640.69 507.28 149.20 re f
 0.13 0.77 0.37 rg
-44 653.49 4 136.40 re f
+44 640.69 4 149.20 re f
 0.02 0.30 0.14 rg
 BT /F2 10 Tf 56 773.89 Td (NIVEL 3 - AUTOMATICO \(Ya viene configurado en el Kit, no tienes que hacer nada\)) Tj ET
 0.15 0.18 0.24 rg
 BT /F1 9.3 Tf 56 758.89 Td ([OK] 4. Bloqueo anti-subidas a Git: aunque conectes la carpeta a GitLab, tus documentos de cliente e) Tj ET
 BT /F1 9.3 Tf 56 746.09 Td (informes quedan bloqueados para que nunca se suban por accidente.) Tj ET
-BT /F1 9.3 Tf 56 733.29 Td ([OK] 5. Lectura en tu propio PC: Antigravity lee tus Word/Excel en tu ordenador en vez de copiar) Tj ET
-BT /F1 9.3 Tf 56 720.49 Td (documentos enteros al chat \(mas rapido y mucha menos exposicion\).) Tj ET
-BT /F1 9.3 Tf 56 707.69 Td ([OK] 6. Borradores verificados: todo informe sale primero en 02_INFORMES_SALIDA y se comprueba) Tj ET
-BT /F1 9.3 Tf 56 694.89 Td (automaticamente que no este vacio ni danado antes de abrirlo.) Tj ET
-BT /F1 9.3 Tf 56 682.09 Td ([OK] 7. Puente a Kiro: la estructura ya es compatible para pasar a Amazon Kiro en 5 minutos cuando) Tj ET
-BT /F1 9.3 Tf 56 669.29 Td (llegue la licencia.) Tj ET
+BT /F1 9.3 Tf 56 733.29 Td ([OK] 5. Busqueda en tu propio ordenador: en vez de copiar y pegar un documento entero de 200 paginas en) Tj ET
+BT /F1 9.3 Tf 56 720.49 Td (la ventana del chat, Antigravity usa un pequeno programa en tu PC que busca solo los parrafos) Tj ET
+BT /F1 9.3 Tf 56 707.69 Td (relevantes \(mas rapido y mucha menos exposicion\).) Tj ET
+BT /F1 9.3 Tf 56 694.89 Td ([OK] 6. Borradores verificados: todo informe sale primero en la carpeta 03_INFORMES_SALIDA y se) Tj ET
+BT /F1 9.3 Tf 56 682.09 Td (comprueba automaticamente que no este vacio ni danado antes de abrirlo.) Tj ET
+BT /F1 9.3 Tf 56 669.29 Td ([OK] 7. Puente a Kiro: la estructura ya es compatible para pasar a Amazon Kiro en 5 minutos cuando) Tj ET
+BT /F1 9.3 Tf 56 656.49 Td (llegue la licencia.) Tj ET
 0.75 0.78 0.82 RG 0.5 w
 44 34 m 551.28 34 l S
 0.40 0.45 0.52 rg
@@ -155,9 +156,9 @@ xref
 0000000320 00000 n 
 0000005441 00000 n 
 0000005584 00000 n 
-0000007095 00000 n 
+0000007226 00000 n 
 trailer
 << /Size 9 /Root 1 0 R >>
 startxref
-7238
+7369
 %%EOF

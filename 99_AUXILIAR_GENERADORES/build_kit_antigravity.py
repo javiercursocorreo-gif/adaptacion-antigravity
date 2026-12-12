@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Construye core_vivo/ y 03. WORKSPACE-ANTIGRAVITY-EMPRESA-PLANTILLA.zip con 04_COMANDOS/ separado de 99_AUXILIAR_SISTEMA/."""
+"""Construye core_vivo/ y WORKSPACE-ANTIGRAVITY-EMPRESA-2026-12-12.zip con 01_EJEMPLO primero y 04_COMANDOS separado."""
+import glob
 import os
 import shutil
 import zipfile
+from datetime import date
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 PARENT = os.path.dirname(BASE) if os.path.basename(BASE) == "99_AUXILIAR_GENERADORES" else BASE
 CORE = os.path.join(PARENT, "core_vivo")
 STAGE = os.path.join(PARENT, ".tmp_stage_zip")
 KIRO_ZIP = os.path.join(os.path.dirname(PARENT), "00. ADAPTACION_EMPRESA_KIRO", "02. WORKSPACE-KIRO-GITLAB-PLANTILLA.zip")
+
+FECHA_TAG = "2026-12-12"
 
 if os.path.exists(STAGE):
     shutil.rmtree(STAGE)
@@ -21,52 +25,28 @@ if os.path.exists(TMP_KIRO):
 with zipfile.ZipFile(KIRO_ZIP, "r") as zf:
     zf.extractall(TMP_KIRO)
 
-LEEME_INICIO = """========================================================================
-KIT ANTIGRAVITY EMPRESA - POR DONDE EMPEZAR
-========================================================================
-
-1. LEE PRIMERO LA SEGURIDAD (en el Portal web):
-   Revisa la guia de seguridad antes de meter documentos reales.
-
-2. METE TUS DOCUMENTOS EN:
-   - 01_FUENTES_DATOS/ (Requisitos del cliente y analisis vigentes)
-
-3. AQUI SALDRAN TUS RESULTADOS:
-   - 02_INFORMES_SALIDA/
-
-4. MIRA EL EJEMPLO YA RESUELTO EN:
-   - 03_EJEMPLO_REAL_COMPLETO/
-
-5. COMANDOS QUE PUEDES LANZAR TU (anonimizar, actualizar, validar):
-   - 04_COMANDOS/
-
-6. NO NECESITAS TOCAR:
-   - 99_AUXILIAR_SISTEMA/ (ficheros internos de configuracion)
-========================================================================
-"""
-
 AGENTS_MD = """# REGLAS DE GOBERNANZA PARA CONSULTORÍA SENIOR (ANTIGRAVITY & GITLAB)
 
 ## 1. ESTRUCTURA DEL WORKSPACE
-- `01_FUENTES_DATOS/`: Documentos del cliente y análisis funcionales vigentes.
-- `02_INFORMES_SALIDA/`: Todos los borradores y entregas finales generadas.
-- `03_EJEMPLO_REAL_COMPLETO/`: Ejemplo piloto ADMS (`01_RESULTADOS_FINALES/` y `99_AUXILIAR_SCRIPTS_EJEMPLO/`).
+- `01_EJEMPLO_REAL_COMPLETO/`: Ejemplo piloto ADMS resuelto (`01_RESULTADOS_FINALES/` y `99_AUXILIAR_SCRIPTS_EJEMPLO/`).
+- `02_FUENTES_DATOS/`: Documentos del cliente y análisis funcionales vigentes.
+- `03_INFORMES_SALIDA/`: Todos los borradores y entregas finales generadas.
 - `04_COMANDOS/`: Scripts ejecutables para el consultor (`anonimizar_documentos.py`, `actualizar_core_antigravity.py`, `validar_entrega_antigravity.py`, `.bat`/`.command`).
 - `99_AUXILIAR_SISTEMA/`: Ficheros internos de soporte (plantillas, estado JSON, índice YAML).
 
 ## 2. SEGURIDAD Y CONFIDENCIALIDAD DE DOCUMENTOS
-- Nunca subas `01_FUENTES_DATOS/`, `02_INFORMES_SALIDA/` ni documentos de clientes a repositorios públicos. `.gitignore` los bloquea por defecto.
+- Nunca subas `02_FUENTES_DATOS/`, `03_INFORMES_SALIDA/` ni documentos de clientes a repositorios públicos. `.gitignore` los bloquea por defecto.
 - Si el usuario trabaja con cuenta personal, recuerda anonimizar usando `04_COMANDOS/anonimizar_documentos.py`.
-- Usa scripts Python locales para leer `.docx`/`.xlsx` en disco en lugar de volcar documentos enteros al chat.
+- Usa scripts Python locales para buscar en `.docx`/`.xlsx` en disco en lugar de copiar documentos enteros al chat.
 
 ## 3. MITIGACIÓN DE RIESGOS (LAS 4 D) Y DETERMINISMO
 - Anti-Duplicación: Reutiliza las plantillas y scripts del ejemplo.
 - Anti-Drift: Respeta el alcance pactado.
 - Anti-Deluge: Prioriza tablas ejecutivas, Excel con fórmulas y cuadros de mando HTML únicos.
-- Anti-Deception: Cero datos inventados. Toda cifra o porcentaje debe provenir de las fuentes aportadas.
+- Anti-Deception: Cero datos inventados. Toda cifra o porcentaje debe provenir de citas comprobables en las fuentes aportadas.
 
 ## 4. REGLA «SOLO BORRADORES» Y VALIDACIÓN PRE-ENTREGA
-- Guarda siempre borradores en `02_INFORMES_SALIDA/` y valídalos con `04_COMANDOS/validar_entrega_antigravity.py`.
+- Guarda siempre borradores en `03_INFORMES_SALIDA/` y valídalos con `04_COMANDOS/validar_entrega_antigravity.py`.
 
 ## 5. ACTUALIZACIÓN VIVA DEL CORE
 - Cuando el usuario diga *"Actualiza mi Core"*, ejecuta `python3 04_COMANDOS/actualizar_core_antigravity.py` sin tocar datos ni informes.
@@ -78,18 +58,18 @@ name: analista-gap
 description: Analiza requisitos de cliente frente a análisis funcionales vigentes de forma determinista y sin inventar cifras.
 ---
 # Skill: Analista GAP Determinista
-1. Lee los documentos de `01_FUENTES_DATOS/` usando scripts Python locales.
-2. Toma como referencia los scripts de ejemplo en `03_EJEMPLO_REAL_COMPLETO/`.
-3. Todo veredicto (`CUBIERTO`, `PARCIAL`, `NO CUBIERTO`) debe citar archivo, sección y evidencia literal verificable.
-4. Genera la salida consolidada en `02_INFORMES_SALIDA/` usando fórmulas Excel reales (`SUM`, `COUNTIF`).
+1. Lee los documentos de `02_FUENTES_DATOS/` usando scripts Python locales.
+2. Toma como referencia los scripts de ejemplo en `01_EJEMPLO_REAL_COMPLETO/`.
+3. Todo veredicto (`CUBIERTO`, `PARCIAL`, `NO CUBIERTO`) debe citar archivo, sección y fragmento literal comprobable.
+4. Genera la salida consolidada en `03_INFORMES_SALIDA/` usando fórmulas Excel reales (`SUM`, `COUNTIF`).
 """,
     "gobernanza": """---
 name: gobernanza
 description: Aplica las reglas de privacidad, Solo Borradores, 4 D y validación de entregables en consultoría.
 ---
 # Skill: Gobernanza Corporativa Antigravity
-1. Verifica que `01_FUENTES_DATOS/` y `02_INFORMES_SALIDA/` están excluidos en `.gitignore`.
-2. Todo entregable nuevo se guarda primero en `02_INFORMES_SALIDA/`.
+1. Verifica que `02_FUENTES_DATOS/` y `03_INFORMES_SALIDA/` están excluidos en `.gitignore`.
+2. Todo entregable nuevo se guarda primero en `03_INFORMES_SALIDA/`.
 3. Aplica las 4 D: cero duplicación, cero deriva de alcance, cero relleno, cero datos inventados.
 """,
     "verifica": """---
@@ -98,7 +78,7 @@ description: Audita afirmaciones factuales, porcentajes, cifras y compatibilidad
 ---
 # Skill: Verificación Factual
 1. Contrasta cada cifra, porcentaje, nombre de requisito o fecha contra las fuentes locales.
-2. Marca explícitamente como `[PENDIENTE DE VERIFICAR]` cualquier dato sin evidencia directa.
+2. Marca explícitamente como `[PENDIENTE DE VERIFICAR]` cualquier dato sin respaldo directo en el documento.
 """,
     "relevo": """---
 name: relevo
@@ -117,7 +97,7 @@ description: Somete una decisión estratégica, técnica o de arquitectura a rev
 """,
 }
 
-VERSION_TXT = "v1.4-empresa|2026-12-12|Core Vivo Antigravity + Carpeta 04_COMANDOS Separada\n"
+VERSION_TXT = f"v1.5-empresa|{FECHA_TAG}|Ejemplo Primero + ZIP con Fecha + Lenguaje Claro\n"
 
 ACTUALIZADOR_PY = '''#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
@@ -212,14 +192,14 @@ ANONIMIZADOR_PY = '''#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Anonimizador 100% local (sin internet ni tocar originales).
-Lee 01_FUENTES_DATOS/ y genera copias anonimizadas en 01_FUENTES_DATOS/03_ANONIMIZADOS/
+Lee 02_FUENTES_DATOS/ y genera copias anonimizadas en 02_FUENTES_DATOS/03_ANONIMIZADOS/
 usando las sustituciones de 04_COMANDOS/diccionario_anonimizar.txt.
 """
 import os, re, zipfile
 
 THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR = os.path.dirname(THIS_DIR) if os.path.basename(THIS_DIR) in ("04_COMANDOS", "99_AUXILIAR_SISTEMA") else THIS_DIR
-FUENTES = os.path.join(BASE_DIR, "01_FUENTES_DATOS")
+FUENTES = os.path.join(BASE_DIR, "02_FUENTES_DATOS")
 DEST = os.path.join(FUENTES, "03_ANONIMIZADOS")
 DICT_PATH = os.path.join(THIS_DIR, "diccionario_anonimizar.txt")
 
@@ -278,7 +258,7 @@ def main():
                 t = open(src, encoding="utf-8", errors="replace").read()
                 open(dst, "w", encoding="utf-8").write(aplicar_reglas(t, reglas))
                 total += 1
-    print(f"OK: {total} documentos anonimizados en local en 01_FUENTES_DATOS/03_ANONIMIZADOS/")
+    print(f"OK: {total} documentos anonimizados en local en 02_FUENTES_DATOS/03_ANONIMIZADOS/")
 
 if __name__ == "__main__":
     main()
@@ -293,13 +273,13 @@ DICCIONARIO_TXT = """# Escribe una linea por cada palabra/nombre a ocultar antes
 """
 
 GITIGNORE_SAFE = """# BLINDAJE DE CONFIDENCIALIDAD (NUNCA SUBIR DATOS DE CLIENTE A GIT REMOTO)
-01_FUENTES_DATOS/
-02_INFORMES_SALIDA/
+02_FUENTES_DATOS/
+03_INFORMES_SALIDA/
 *.docx
 *.xlsx
 *.pdf
-!03_EJEMPLO_REAL_COMPLETO/01_RESULTADOS_FINALES/*.xlsx
-!03_EJEMPLO_REAL_COMPLETO/01_RESULTADOS_FINALES/*.pdf
+!01_EJEMPLO_REAL_COMPLETO/01_RESULTADOS_FINALES/*.xlsx
+!01_EJEMPLO_REAL_COMPLETO/01_RESULTADOS_FINALES/*.pdf
 .DS_Store
 __pycache__/
 *.pyc
@@ -318,25 +298,11 @@ for root_dir in [CORE, STAGE]:
 
 open(os.path.join(CORE, "VERSION_CORE_ANTIGRAVITY.txt"), "w", encoding="utf-8").write(VERSION_TXT)
 open(os.path.join(CORE, "actualizar_core_antigravity.py"), "w", encoding="utf-8").write(ACTUALIZADOR_PY)
-
 open(os.path.join(STAGE, ".gitignore"), "w", encoding="utf-8").write(GITIGNORE_SAFE)
 
-# 01_FUENTES_DATOS
-f1 = os.path.join(STAGE, "01_FUENTES_DATOS", "01_REQUISITOS_CLIENTE")
-f2 = os.path.join(STAGE, "01_FUENTES_DATOS", "02_ANALISIS_PRODUCTO")
-os.makedirs(f1, exist_ok=True)
-os.makedirs(f2, exist_ok=True)
-open(os.path.join(f1, "PON_AQUI_REQUISITOS_CLIENTE.txt"), "w", encoding="utf-8").write("Copia aqui los documentos (.docx, .xlsx, .pdf) con los requisitos del cliente.\n")
-open(os.path.join(f2, "PON_AQUI_ANALISIS_VIGENTES.txt"), "w", encoding="utf-8").write("Copia aqui los analisis funcionales vigentes de tu producto.\n")
-
-# 02_INFORMES_SALIDA
-inf = os.path.join(STAGE, "02_INFORMES_SALIDA")
-os.makedirs(inf, exist_ok=True)
-open(os.path.join(inf, "AQUI_SALEN_LOS_INFORMES.txt"), "w", encoding="utf-8").write("Aqui se guardaran automaticamente tus Excel, PDF y prototipos generados.\n")
-
-# 03_EJEMPLO_REAL_COMPLETO
-ej_res = os.path.join(STAGE, "03_EJEMPLO_REAL_COMPLETO", "01_RESULTADOS_FINALES")
-ej_aux = os.path.join(STAGE, "03_EJEMPLO_REAL_COMPLETO", "99_AUXILIAR_SCRIPTS_EJEMPLO")
+# 01_EJEMPLO_REAL_COMPLETO (PRIMERO!)
+ej_res = os.path.join(STAGE, "01_EJEMPLO_REAL_COMPLETO", "01_RESULTADOS_FINALES")
+ej_aux = os.path.join(STAGE, "01_EJEMPLO_REAL_COMPLETO", "99_AUXILIAR_SCRIPTS_EJEMPLO")
 os.makedirs(ej_res, exist_ok=True)
 os.makedirs(ej_aux, exist_ok=True)
 ej_src = os.path.join(TMP_KIRO, "ejemplo_comparativa_requisitos")
@@ -347,7 +313,20 @@ shutil.copy2(os.path.join(ej_src, "PASO_3_PROTOTIPO_OMS_CALL_CENTER.html"), os.p
 for fn in ["generar_evidencias_adms.py", "validar_veredictos_gap.py", "generar_paso1_excel.py", "generar_paso2_pdf_docx.py", "veredictos_gap.json"]:
     shutil.copy2(os.path.join(ej_src, fn), os.path.join(ej_aux, fn))
 
-# 04_COMANDOS (SOLO comandos ejecutables para el consultor)
+# 02_FUENTES_DATOS
+f1 = os.path.join(STAGE, "02_FUENTES_DATOS", "01_REQUISITOS_CLIENTE")
+f2 = os.path.join(STAGE, "02_FUENTES_DATOS", "02_ANALISIS_PRODUCTO")
+os.makedirs(f1, exist_ok=True)
+os.makedirs(f2, exist_ok=True)
+open(os.path.join(f1, "PON_AQUI_REQUISITOS_CLIENTE.txt"), "w", encoding="utf-8").write("Copia aqui los documentos (.docx, .xlsx, .pdf) con los requisitos del cliente.\n")
+open(os.path.join(f2, "PON_AQUI_ANALISIS_VIGENTES.txt"), "w", encoding="utf-8").write("Copia aqui los analisis funcionales vigentes de tu producto.\n")
+
+# 03_INFORMES_SALIDA
+inf = os.path.join(STAGE, "03_INFORMES_SALIDA")
+os.makedirs(inf, exist_ok=True)
+open(os.path.join(inf, "AQUI_SALEN_LOS_INFORMES.txt"), "w", encoding="utf-8").write("Aqui se guardaran automaticamente tus Excel, PDF y prototipos generados.\n")
+
+# 04_COMANDOS
 cmd_dir = os.path.join(STAGE, "04_COMANDOS")
 os.makedirs(cmd_dir, exist_ok=True)
 open(os.path.join(cmd_dir, "anonimizar_documentos.py"), "w", encoding="utf-8").write(ANONIMIZADOR_PY)
@@ -358,7 +337,7 @@ open(os.path.join(cmd_dir, "activar_actualizacion_diaria.bat"), "w", encoding="u
 open(os.path.join(cmd_dir, "activar_actualizacion_diaria_mac.command"), "w", encoding="utf-8").write("#!/bin/bash\ncd \"$(dirname \"$0\")/..\"\npython3 04_COMANDOS/actualizar_core_antigravity.py\necho \"Pulsa Enter para cerrar...\"\nread\n")
 open(os.path.join(cmd_dir, "desactivar_gobernanza.bat"), "w", encoding="utf-8").write("@echo off\nif exist AGENTS.md ren AGENTS.md AGENTS.md.disabled\nif exist GEMINI.md ren GEMINI.md GEMINI.md.disabled\necho Gobernanza desactivada.\npause\n")
 
-# 99_AUXILIAR_SISTEMA (SOLO ficheros auxiliares internos)
+# 99_AUXILIAR_SISTEMA
 aux = os.path.join(STAGE, "99_AUXILIAR_SISTEMA")
 os.makedirs(aux, exist_ok=True)
 for fn in ["INDICE_PROYECTO.yaml", "estado_tareas.json", "plantilla_matriz_gap_funcional.csv", ".gitlab-ci.yml"]:
@@ -366,7 +345,11 @@ for fn in ["INDICE_PROYECTO.yaml", "estado_tareas.json", "plantilla_matriz_gap_f
 open(os.path.join(aux, "VERSION_CORE_ANTIGRAVITY.txt"), "w", encoding="utf-8").write(VERSION_TXT)
 shutil.copytree(os.path.join(TMP_KIRO, ".vscode"), os.path.join(STAGE, ".vscode"), dirs_exist_ok=True)
 
-zip_path = os.path.join(PARENT, "03. WORKSPACE-ANTIGRAVITY-EMPRESA-PLANTILLA.zip")
+# Eliminar ZIPs antiguos
+for old in glob.glob(os.path.join(PARENT, "*WORKSPACE-ANTIGRAVITY-EMPRESA*.zip")):
+    os.remove(old)
+
+zip_path = os.path.join(PARENT, f"WORKSPACE-ANTIGRAVITY-EMPRESA-{FECHA_TAG}.zip")
 with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
     for folder, _, files in os.walk(STAGE):
         for fn in files:
@@ -376,4 +359,4 @@ with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
 
 shutil.rmtree(STAGE)
 shutil.rmtree(TMP_KIRO)
-print("ZIP SEPARADO OK:", zip_path, os.path.getsize(zip_path), "bytes")
+print("ZIP FECHADO OK:", zip_path, os.path.getsize(zip_path), "bytes")
