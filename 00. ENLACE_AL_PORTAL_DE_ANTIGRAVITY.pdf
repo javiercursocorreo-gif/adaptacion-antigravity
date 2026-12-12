@@ -12,59 +12,53 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 2218 >>
+<< /Length 1737 >>
 stream
 0.06 0.09 0.16 rg
 44 721.89 507.28 74.00 re f
 0.22 0.74 0.97 rg
 44 791.89 507.28 4 re f
-BT /F2 8.5 Tf 58 775.89 Td (ENTORNO CORPORATIVO - ANTIGRAVITY & GITLAB) Tj ET
+BT /F2 8.5 Tf 58 775.89 Td (ORDEN 00 - ACCESO PERMANENTE) Tj ET
 1 1 1 rg
-BT /F2 15 Tf 58 755.89 Td (Acceso Directo al Portal de Entregables) Tj ET
+BT /F2 15 Tf 58 755.89 Td (Portal Oficial Antigravity para Empresa) Tj ET
 0.78 0.84 0.92 rg
-BT /F1 9.5 Tf 58 737.89 Td (Kit determinista, guia de seguridad de documentos y actualizacion automatica.) Tj ET
+BT /F1 9.5 Tf 58 737.89 Td (Guarda este PDF para acceder siempre a la ultima version de los documentos y del Kit.) Tj ET
 0.92 0.96 0.99 rg
 44 681.89 507.28 22 re f
 0.08 0.38 0.68 rg
 44 681.89 4 22 re f
 0.06 0.14 0.28 rg
-BT /F2 11 Tf 54 688.89 Td (1. URL Oficial del Portal \(Guardar en Favoritos\)) Tj ET
-0.12 0.15 0.20 rg
-BT /F1 9.8 Tf 44 673.89 Td (Haz clic en el boton inferior para abrir el portal corporativo de Antigravity en GitHub Pages:) Tj ET
+BT /F2 11 Tf 54 688.89 Td (URL Oficial del Portal) Tj ET
 0.08 0.45 0.78 rg
-44 627.39 507.28 30.00 re f
+44 643.89 507.28 30.00 re f
 1 1 1 rg
-BT /F2 10.2 Tf 58 637.39 Td (ABRIR PORTAL OFICIAL ANTIGRAVITY: https://javiercursocorreo-gif.github.io/adaptacion-antigravity/) Tj ET
+BT /F2 10.2 Tf 58 653.89 Td (ABRIR PORTAL: https://javiercursocorreo-gif.github.io/adaptacion-antigravity/) Tj ET
 0.92 0.96 0.99 rg
-44 591.39 507.28 22 re f
+44 607.89 507.28 22 re f
 0.08 0.38 0.68 rg
-44 591.39 4 22 re f
+44 607.89 4 22 re f
 0.06 0.14 0.28 rg
-BT /F2 11 Tf 54 598.39 Td (2. Que encontraras en el Portal) Tj ET
+BT /F2 11 Tf 54 614.89 Td (Orden Recomendado de Lectura) Tj ET
 0.96 0.97 0.98 rg
-44 445.39 507.28 138.00 re f
+44 514.69 507.28 85.20 re f
 0.22 0.74 0.97 rg
-44 445.39 4 138.00 re f
+44 514.69 4 85.20 re f
 0.06 0.14 0.28 rg
-BT /F2 10 Tf 56 567.39 Td (Contenido incluido en esta entrega) Tj ET
+BT /F2 10 Tf 56 583.89 Td (Sigue esta secuencia exacta \(de arriba a abajo\)) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.4 Tf 56 551.39 Td (01. Procedimiento de Gap Funcional Determinista \(PDF 2 pags\): Flujo en 8 pasos con Python local y) Tj ET
-BT /F1 9.4 Tf 56 538.39 Td (Excel.) Tj ET
-BT /F1 9.4 Tf 56 525.39 Td (02. Kit Inicial ZIP \(02. WORKSPACE-ANTIGRAVITY-EMPRESA-PLANTILLA.zip\): Reglas AGENTS.md, skills en) Tj ET
-BT /F1 9.4 Tf 56 512.39 Td (.agents/skills/, .gitignore anti-fugas y ejemplo completo ADMS.) Tj ET
-BT /F1 9.4 Tf 56 499.39 Td (03. Guia de Seguridad, Confidencialidad y Lista de Revision \(PDF\): Criterios para trabajar sin riesgos) Tj ET
-BT /F1 9.4 Tf 56 486.39 Td (NDA.) Tj ET
-BT /F1 9.4 Tf 56 473.39 Td (04. Guia de Arquitectura y Puente a Kiro \(PDF/HTML\): Como migrar en 5 minutos cuando llegue la) Tj ET
-BT /F1 9.4 Tf 56 460.39 Td (licencia de Kiro.) Tj ET
+BT /F1 9.3 Tf 56 568.89 Td (1. Lee primero: 01. SEGURIDAD_CONFIDENCIALIDAD_Y_LISTA_REVISION.pdf \(antes de abrir datos de clientes\).) Tj ET
+BT /F1 9.3 Tf 56 556.09 Td (2. Lee segundo: 02. PROCEDIMIENTO_GAP_FUNCIONAL_DETERMINISTA.pdf \(como usar cada carpeta y script\).) Tj ET
+BT /F1 9.3 Tf 56 543.29 Td (3. Descarga y descomprime: 03. WORKSPACE-ANTIGRAVITY-EMPRESA-PLANTILLA.zip.) Tj ET
+BT /F1 9.3 Tf 56 530.49 Td (4. Consulta cuando quieras: 04. ARQUITECTURA_Y_PUENTE_A_KIRO.pdf.) Tj ET
 0.75 0.78 0.82 RG 0.5 w
 44 34 m 551.28 34 l S
 0.40 0.45 0.52 rg
-BT /F1 8 Tf 44 22 Td (Portal Oficial Antigravity Empresa - v1.0) Tj ET
+BT /F1 8 Tf 44 22 Td (00. Enlace al Portal Antigravity - v1.1) Tj ET
 BT /F1 8 Tf 493.28 22 Td (Pagina 1 de 1) Tj ET
 endstream
 endobj
 6 0 obj
-<< /Type /Annot /Subtype /Link /Rect [44.00 627.39 551.28 657.39] /Border [0 0 0] /A << /S /URI /URI (https://javiercursocorreo-gif.github.io/adaptacion-antigravity/) >> >>
+<< /Type /Annot /Subtype /Link /Rect [44.00 643.89 551.28 673.89] /Border [0 0 0] /A << /S /URI /URI (https://javiercursocorreo-gif.github.io/adaptacion-antigravity/) >> >>
 endobj
 7 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R /Annots [6 0 R] >>
@@ -77,10 +71,10 @@ xref
 0000000115 00000 n 
 0000000212 00000 n 
 0000000314 00000 n 
-0000002584 00000 n 
-0000002772 00000 n 
+0000002103 00000 n 
+0000002291 00000 n 
 trailer
 << /Size 8 /Root 1 0 R >>
 startxref
-2930
+2449
 %%EOF

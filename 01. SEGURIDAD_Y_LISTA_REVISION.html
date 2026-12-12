@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lista de Revisión de Seguridad · Antigravity Empresa</title>
+  <title>01. Lista de Revisión de Seguridad · Antigravity Empresa</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f172a; color: #f8fafc; padding: 32px 20px; line-height: 1.55; }
     .wrap { max-width: 820px; margin: 0 auto; }
@@ -21,16 +21,16 @@
 <body>
   <div class="wrap">
     <p><a href="index.html">← Volver al Portal Antigravity</a></p>
-    <h1>🛡️ Lista de Revisión de Seguridad (Pre-Arranque)</h1>
-    <p class="sub">Marca los 8 puntos antes de abrir documentos reales de clientes en Antigravity.</p>
+    <h1>🛡️ 01. Lista de Revisión de Seguridad (Pre-Arranque)</h1>
+    <p class="sub">Marca los 8 puntos antes de meter documentos reales de clientes en <code>01_FUENTES_DATOS/</code>.</p>
     <div class="box" id="list">
-      <label class="item"><input type="checkbox"><span><strong>1. Tipo de cuenta verificado:</strong> Sesión iniciada con Google Workspace/GCP corporativo (preferido) o, si es personal, con autorización y anonimización previa.</span></label>
+      <label class="item"><input type="checkbox"><span><strong>1. Cuenta verificada:</strong> Sesión iniciada con Google Workspace/GCP corporativo (preferido) o, si es personal, con autorización y anonimización previa.</span></label>
       <label class="item"><input type="checkbox"><span><strong>2. Telemetría desactivada:</strong> En Antigravity &rarr; <em>Settings &rarr; Account / Telemetry</em> desactivado el envío de interacciones/logs para mejora de modelos.</span></label>
       <label class="item"><input type="checkbox"><span><strong>3. Documentos anonimizados (si cuenta personal):</strong> Nombres de cliente, personas, importes sensibles y PII sustituidos por etiquetas (<code>Cliente_A</code>, <code>Proyecto_X</code>).</span></label>
-      <label class="item"><input type="checkbox"><span><strong>4. <code>.gitignore</code> blindado activo:</strong> Comprobado que <code>fuentes_datos/</code>, <code>informes/</code>, <code>*.docx</code>, <code>*.xlsx</code> y <code>*.pdf</code> están excluidos de Git remoto.</span></label>
+      <label class="item"><input type="checkbox"><span><strong>4. <code>.gitignore</code> blindado activo:</strong> Comprobado que <code>01_FUENTES_DATOS/</code>, <code>02_INFORMES_SALIDA/</code>, <code>*.docx</code>, <code>*.xlsx</code> y <code>*.pdf</code> están excluidos de Git remoto.</span></label>
       <label class="item"><input type="checkbox"><span><strong>5. Trabajo 100% en local o GitLab privado:</strong> La carpeta no está conectada a ningún repositorio GitHub público.</span></label>
       <label class="item"><input type="checkbox"><span><strong>6. Procesamiento pesado en Python local:</strong> Los pliegos se indexan y leen con scripts Python en disco, sin pegar documentos enteros en el chat.</span></label>
-      <label class="item"><input type="checkbox"><span><strong>7. Regla «Solo Borradores»:</strong> Toda salida se genera en <code>informes/</code> y pasa <code>validar_entrega_antigravity.py</code> antes de entregarse.</span></label>
+      <label class="item"><input type="checkbox"><span><strong>7. Regla «Solo Borradores»:</strong> Toda salida se guarda en <code>02_INFORMES_SALIDA/</code> y pasa <code>99_AUXILIAR_SISTEMA/validar_entrega_antigravity.py</code> antes de entregarse.</span></label>
       <label class="item"><input type="checkbox"><span><strong>8. Puente limpio a Kiro:</strong> Se respeta la estructura de carpetas para migrar a Amazon Kiro en 5 minutos cuando llegue la licencia.</span></label>
       <div class="status" id="status">Progreso: 0 / 8 verificados</div>
     </div>

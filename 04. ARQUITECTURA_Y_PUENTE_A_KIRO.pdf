@@ -1,0 +1,82 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 2327 >>
+stream
+0.06 0.09 0.16 rg
+44 721.89 507.28 74.00 re f
+0.22 0.74 0.97 rg
+44 791.89 507.28 4 re f
+BT /F2 8.5 Tf 58 775.89 Td (ORDEN 04 - REFERENCIA Y TRANSICION A KIRO) Tj ET
+1 1 1 rg
+BT /F2 15 Tf 58 755.89 Td (Gobernanza Corporativa y Puente a Amazon Kiro) Tj ET
+0.78 0.84 0.92 rg
+BT /F1 9.5 Tf 58 737.89 Td (Como se organiza el sistema por dentro y como migrar en 5 minutos cuando llegue Kiro.) Tj ET
+0.92 0.96 0.99 rg
+44 681.89 507.28 22 re f
+0.08 0.38 0.68 rg
+44 681.89 4 22 re f
+0.06 0.14 0.28 rg
+BT /F2 11 Tf 54 688.89 Td (1. Equivalencia directa: Antigravity hoy -> Kiro manana) Tj ET
+0.12 0.15 0.20 rg
+BT /F1 9.8 Tf 44 673.89 Td (Todo lo que hagas con este Kit funciona igual cuando te activen Amazon Kiro:) Tj ET
+0.12 0.15 0.20 rg
+BT /F1 9.8 Tf 44 660.39 Td (- AGENTS.md y GEMINI.md: mismo archivo de reglas en raiz.) Tj ET
+0.12 0.15 0.20 rg
+BT /F1 9.8 Tf 44 646.89 Td (- .agents/skills/*/SKILL.md: equivalente directo de .kiro/steering/*.md.) Tj ET
+0.12 0.15 0.20 rg
+BT /F1 9.8 Tf 44 633.39 Td (- 01_FUENTES_DATOS/, 02_INFORMES_SALIDA/ y scripts Python: 100% reutilizables sin cambiar una linea.) Tj ET
+0.92 0.96 0.99 rg
+44 590.89 507.28 22 re f
+0.08 0.38 0.68 rg
+44 590.89 4 22 re f
+0.06 0.14 0.28 rg
+BT /F2 11 Tf 54 597.89 Td (2. Las 4 D y utilidades en 99_AUXILIAR_SISTEMA/) Tj ET
+0.96 0.97 0.98 rg
+44 472.09 507.28 110.80 re f
+0.22 0.74 0.97 rg
+44 472.09 4 110.80 re f
+0.06 0.14 0.28 rg
+BT /F2 10 Tf 56 566.89 Td (Que hace cada fichero tecnico en 99_AUXILIAR_SISTEMA/ \(no necesitas tocarlos\)) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.3 Tf 56 551.89 Td (- actualizar_core_antigravity.py: actualiza reglas y skills desde GitHub Pages cuando dices 'Actualiza) Tj ET
+BT /F1 9.3 Tf 56 539.09 Td (mi Core'.) Tj ET
+BT /F1 9.3 Tf 56 526.29 Td (- validar_entrega_antigravity.py: comprueba que PDF, HTML, JSON y Excel generados sean validos.) Tj ET
+BT /F1 9.3 Tf 56 513.49 Td (- plantilla_matriz_gap_funcional.csv / estado_tareas.json / INDICE_PROYECTO.yaml: control interno del) Tj ET
+BT /F1 9.3 Tf 56 500.69 Td (agente.) Tj ET
+BT /F1 9.3 Tf 56 487.89 Td (- desactivar_gobernanza.bat: desactiva temporalmente las reglas en 5 segundos \(Rollback\).) Tj ET
+0.75 0.78 0.82 RG 0.5 w
+44 34 m 551.28 34 l S
+0.40 0.45 0.52 rg
+BT /F1 8 Tf 44 22 Td (04. Guia de Arquitectura y Migracion - v1.1) Tj ET
+BT /F1 8 Tf 493.28 22 Td (Pagina 1 de 1) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R  >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000314 00000 n 
+0000002693 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2836
+%%EOF

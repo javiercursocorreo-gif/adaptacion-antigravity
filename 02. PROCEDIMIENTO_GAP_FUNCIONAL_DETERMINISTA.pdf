@@ -1,0 +1,173 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 4613 >>
+stream
+0.06 0.09 0.16 rg
+44 721.89 507.28 74.00 re f
+0.22 0.74 0.97 rg
+44 791.89 507.28 4 re f
+BT /F2 8.5 Tf 58 775.89 Td (ORDEN 02 - GUIA DE USO DEL KIT) Tj ET
+1 1 1 rg
+BT /F2 15 Tf 58 755.89 Td (Procedimiento de Gap Funcional Determinista) Tj ET
+0.78 0.84 0.92 rg
+BT /F1 9.5 Tf 58 737.89 Td (Cada paso asociado exactamente a su carpeta y fichero dentro del Kit ZIP.) Tj ET
+0.91 0.98 0.94 rg
+44 597.09 507.28 110.80 re f
+0.13 0.77 0.37 rg
+44 597.09 4 110.80 re f
+0.02 0.30 0.14 rg
+BT /F2 10 Tf 56 691.89 Td (Mapa rapido del Kit \(que hay en cada carpeta al descomprimir el ZIP\)) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.3 Tf 56 676.89 Td (- 00_EMPIEZA_AQUI_LEEME.txt -> Resumen rapido de 10 lineas.) Tj ET
+BT /F1 9.3 Tf 56 664.09 Td (- 01_FUENTES_DATOS/ -> Aqui metes TUS documentos \(01_REQUISITOS_CLIENTE/ y 02_ANALISIS_PRODUCTO/\).) Tj ET
+BT /F1 9.3 Tf 56 651.29 Td (- 02_INFORMES_SALIDA/ -> Aqui se guardan TUS informes finales \(Excel, PDF, HTML\).) Tj ET
+BT /F1 9.3 Tf 56 638.49 Td (- 03_EJEMPLO_REAL_COMPLETO/ -> Ejemplo ADMS separado en 01_RESULTADOS_FINALES/ \(para mirar\) y) Tj ET
+BT /F1 9.3 Tf 56 625.69 Td (99_AUXILIAR_SCRIPTS_EJEMPLO/ \(scripts\).) Tj ET
+BT /F1 9.3 Tf 56 612.89 Td (- 99_AUXILIAR_SISTEMA/ -> Herramientas internas automaticas \(NO hace falta que las abras ni las leas\).) Tj ET
+0.99 0.96 0.90 rg
+44 515.69 507.28 72.40 re f
+0.88 0.55 0.10 rg
+44 515.69 4 72.40 re f
+0.45 0.25 0.02 rg
+BT /F2 10 Tf 56 572.09 Td (Por que los documentos originales del ejemplo ADMS no estan dentro del ZIP) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.3 Tf 56 557.09 Td (Por confidencialidad del piloto privado, en 03_EJEMPLO_REAL_COMPLETO/ se entregan los resultados) Tj ET
+BT /F1 9.3 Tf 56 544.29 Td (finales \(Excel, PDF y HTML\) y los scripts Python que los generan, pero NO los .docx privados originales) Tj ET
+BT /F1 9.3 Tf 56 531.49 Td (del cliente. Para tus proyectos nuevos, tus documentos reales van siempre en 01_FUENTES_DATOS/.) Tj ET
+0.92 0.96 0.99 rg
+44 480.69 507.28 22 re f
+0.08 0.38 0.68 rg
+44 480.69 4 22 re f
+0.06 0.14 0.28 rg
+BT /F2 11 Tf 54 487.69 Td (Los 8 Pasos con la Ruta Exacta de Cada Fichero) Tj ET
+0.96 0.97 0.98 rg
+44 413.09 507.28 59.60 re f
+0.22 0.74 0.97 rg
+44 413.09 4 59.60 re f
+0.06 0.14 0.28 rg
+BT /F2 10 Tf 56 456.69 Td (Paso 1. Descomprimir y abrir la carpeta en Antigravity) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.3 Tf 56 441.69 Td (Descarga 03. WORKSPACE-ANTIGRAVITY-EMPRESA-PLANTILLA.zip, descomprimelo en tu PC/Mac y abre esa carpeta) Tj ET
+BT /F1 9.3 Tf 56 428.89 Td (desde Antigravity. Lee 00_EMPIEZA_AQUI_LEEME.txt.) Tj ET
+0.96 0.97 0.98 rg
+44 344.49 507.28 59.60 re f
+0.22 0.74 0.97 rg
+44 344.49 4 59.60 re f
+0.06 0.14 0.28 rg
+BT /F2 10 Tf 56 388.09 Td (Paso 2. Pasar la Lista de Seguridad) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.3 Tf 56 373.09 Td (Antes de cargar ficheros reales, verifica los 8 puntos de 01.) Tj ET
+BT /F1 9.3 Tf 56 360.29 Td (SEGURIDAD_CONFIDENCIALIDAD_Y_LISTA_REVISION.pdf.) Tj ET
+0.96 0.97 0.98 rg
+44 275.89 507.28 59.60 re f
+0.22 0.74 0.97 rg
+44 275.89 4 59.60 re f
+0.06 0.14 0.28 rg
+BT /F2 10 Tf 56 319.49 Td (Paso 3. Colocar tus fuentes reales) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.3 Tf 56 304.49 Td (Copia los requisitos del cliente en 01_FUENTES_DATOS/01_REQUISITOS_CLIENTE/ y tus analisis vigentes en) Tj ET
+BT /F1 9.3 Tf 56 291.69 Td (01_FUENTES_DATOS/02_ANALISIS_PRODUCTO/.) Tj ET
+0.96 0.97 0.98 rg
+44 194.49 507.28 72.40 re f
+0.22 0.74 0.97 rg
+44 194.49 4 72.40 re f
+0.06 0.14 0.28 rg
+BT /F2 10 Tf 56 250.89 Td (Paso 4. Indexacion local en disco \(sin volcar todo al chat\)) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.3 Tf 56 235.89 Td (Pide a Antigravity que adapte el script de ejemplo) Tj ET
+BT /F1 9.3 Tf 56 223.09 Td (03_EJEMPLO_REAL_COMPLETO/99_AUXILIAR_SCRIPTS_EJEMPLO/generar_evidencias_adms.py a tus documentos de) Tj ET
+BT /F1 9.3 Tf 56 210.29 Td (01_FUENTES_DATOS/. Ese script extrae evidencias en local sin enviar los .docx enteros al chat.) Tj ET
+0.96 0.97 0.98 rg
+44 113.09 507.28 72.40 re f
+0.22 0.74 0.97 rg
+44 113.09 4 72.40 re f
+0.06 0.14 0.28 rg
+BT /F2 10 Tf 56 169.49 Td (Paso 5. Evaluacion GAP con evidencia literal) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.3 Tf 56 154.49 Td (Antigravity aplica el skill .agents/skills/analista-gap/SKILL.md y genera el JSON de veredictos citando) Tj ET
+BT /F1 9.3 Tf 56 141.69 Td (archivo y seccion exacta \(modelo:) Tj ET
+BT /F1 9.3 Tf 56 128.89 Td (03_EJEMPLO_REAL_COMPLETO/99_AUXILIAR_SCRIPTS_EJEMPLO/veredictos_gap.json\).) Tj ET
+0.75 0.78 0.82 RG 0.5 w
+44 34 m 551.28 34 l S
+0.40 0.45 0.52 rg
+BT /F1 8 Tf 44 22 Td (02. Guia Practica Paso a Paso con Rutas Exactas - v1.1) Tj ET
+BT /F1 8 Tf 493.28 22 Td (Pagina 1 de 2) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R  >>
+endobj
+7 0 obj
+<< /Length 1850 >>
+stream
+0.06 0.09 0.16 rg
+0 813.89 595.28 28 re f
+0.70 0.85 0.98 rg
+BT /F2 8.5 Tf 44 823.89 Td (02. PROCEDIMIENTO GAP DETERMINISTA - ANTIGRAVITY) Tj ET
+0.96 0.97 0.98 rg
+44 730.29 507.28 59.60 re f
+0.22 0.74 0.97 rg
+44 730.29 4 59.60 re f
+0.06 0.14 0.28 rg
+BT /F2 10 Tf 56 773.89 Td (Paso 6. Validacion automatica de coherencia) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.3 Tf 56 758.89 Td (Se ejecuta el validador 03_EJEMPLO_REAL_COMPLETO/99_AUXILIAR_SCRIPTS_EJEMPLO/validar_veredictos_gap.py) Tj ET
+BT /F1 9.3 Tf 56 746.09 Td (\(adaptado a tu JSON\) para comprobar que no faltan requisitos ni hay cifras inventadas.) Tj ET
+0.96 0.97 0.98 rg
+44 648.89 507.28 72.40 re f
+0.22 0.74 0.97 rg
+44 648.89 4 72.40 re f
+0.06 0.14 0.28 rg
+BT /F2 10 Tf 56 705.29 Td (Paso 7. Generacion del Excel con formulas reales) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.3 Tf 56 690.29 Td (Usando como plantilla 03_EJEMPLO_REAL_COMPLETO/99_AUXILIAR_SCRIPTS_EJEMPLO/generar_paso1_excel.py,) Tj ET
+BT /F1 9.3 Tf 56 677.49 Td (Antigravity genera tu Excel final en 02_INFORMES_SALIDA/ con formulas SUM y COUNTIF \(como) Tj ET
+BT /F1 9.3 Tf 56 664.69 Td (PASO_1_RESULTADO_GAP_ADMS.xlsx\).) Tj ET
+0.96 0.97 0.98 rg
+44 567.49 507.28 72.40 re f
+0.22 0.74 0.97 rg
+44 567.49 4 72.40 re f
+0.06 0.14 0.28 rg
+BT /F2 10 Tf 56 623.89 Td (Paso 8. Validacion pre-entrega y borrador final) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.3 Tf 56 608.89 Td (Antes de enviar nada al cliente, Antigravity ejecuta python3) Tj ET
+BT /F1 9.3 Tf 56 596.09 Td (99_AUXILIAR_SISTEMA/validar_entrega_antigravity.py sobre los ficheros de 02_INFORMES_SALIDA/ para) Tj ET
+BT /F1 9.3 Tf 56 583.29 Td (garantizar que no estan vacios ni corruptos.) Tj ET
+0.75 0.78 0.82 RG 0.5 w
+44 34 m 551.28 34 l S
+0.40 0.45 0.52 rg
+BT /F1 8 Tf 44 22 Td (02. Guia Practica Paso a Paso con Rutas Exactas - v1.1) Tj ET
+BT /F1 8 Tf 493.28 22 Td (Pagina 2 de 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R  >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000004985 00000 n 
+0000005128 00000 n 
+0000007030 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R >>
+startxref
+7173
+%%EOF

@@ -1,17 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""
-Actualizador del Core Vivo para Antigravity Empresa (3 Capas: Automática, Chat y Manual).
-Actualiza únicamente AGENTS.md, GEMINI.md y .agents/skills/ desde GitHub Pages,
-sin tocar jamás fuentes_datos/, informes/ ni plantilla_matriz_gap_funcional.csv.
-Uso: python3 actualizar_core_antigravity.py [--forzar]
-"""
-import argparse
-import os
-import urllib.request
+"""Actualiza AGENTS.md, GEMINI.md y .agents/skills/ sin tocar 01_FUENTES_DATOS/ ni 02_INFORMES_SALIDA/."""
+import argparse, os, urllib.request
 
 BASE_URL = "https://javiercursocorreo-gif.github.io/adaptacion-antigravity/core_vivo"
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(THIS_DIR) if os.path.basename(THIS_DIR) == "99_AUXILIAR_SISTEMA" else THIS_DIR
 
 ARCHIVOS_CORE = [
     "AGENTS.md",
@@ -23,56 +17,33 @@ ARCHIVOS_CORE = [
     ".agents/skills/relevo/SKILL.md",
 ]
 
-
 def descargar_texto(url):
     req = urllib.request.Request(url, headers={"Cache-Control": "no-cache"})
     with urllib.request.urlopen(req, timeout=15) as resp:
         return resp.read().decode("utf-8")
 
-
-def leer_version_local():
-    p = os.path.join(BASE_DIR, "VERSION_CORE_ANTIGRAVITY.txt")
-    if not os.path.exists(p):
-        return ""
-    with open(p, "r", encoding="utf-8") as f:
-        return f.read().strip()
-
-
 def main():
-    parser = argparse.ArgumentParser(description="Actualiza el Core Vivo de Antigravity")
-    parser.add_argument("--forzar", action="store_true", help="Fuerza la descarga aunque la versión coincida")
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--forzar", action="store_true")
     args = parser.parse_args()
-
+    ver_file = os.path.join(THIS_DIR, "VERSION_CORE_ANTIGRAVITY.txt")
+    local = open(ver_file, encoding="utf-8").read().strip() if os.path.exists(ver_file) else ""
     try:
         remota = descargar_texto(f"{BASE_URL}/VERSION_CORE_ANTIGRAVITY.txt").strip()
     except Exception as exc:
         print(f"[AVISO] No se pudo consultar GitHub Pages: {exc}")
         return
-
-    local = leer_version_local()
     if not args.forzar and remota == local:
-        print(f"[OK] Tu Core Antigravity ya está en la última versión ({remota.split('|')[0]}).")
+        print(f"[OK] Core Antigravity ya actualizado ({remota.split('|')[0]}).")
         return
-
-    print(f"[ACTUALIZANDO] Nueva versión disponible: {remota}")
-    actualizados = 0
     for rel in ARCHIVOS_CORE:
-        destino = os.path.join(BASE_DIR, rel)
-        os.makedirs(os.path.dirname(destino), exist_ok=True)
-        try:
-            contenido = descargar_texto(f"{BASE_URL}/{rel}")
-            with open(destino, "w", encoding="utf-8") as f:
-                f.write(contenido)
-            actualizados += 1
-            print(f"  + Actualizado: {rel}")
-        except Exception as exc:
-            print(f"  ! Error descargando {rel}: {exc}")
-
-    with open(os.path.join(BASE_DIR, "VERSION_CORE_ANTIGRAVITY.txt"), "w", encoding="utf-8") as f:
+        dest = os.path.join(BASE_DIR, rel)
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with open(dest, "w", encoding="utf-8") as f:
+            f.write(descargar_texto(f"{BASE_URL}/{rel}"))
+    with open(ver_file, "w", encoding="utf-8") as f:
         f.write(remota + "\n")
-
-    print(f"[LISTO] {actualizados} ficheros del Core actualizados sin tocar tus datos.")
-
+    print("[LISTO] Core actualizado sin tocar tus datos ni informes.")
 
 if __name__ == "__main__":
     main()
