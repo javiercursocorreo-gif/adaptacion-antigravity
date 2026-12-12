@@ -314,22 +314,22 @@ def build_02_gap():
     doc.box(
         "Mapa rapido del Kit (las 5 carpetas al descomprimir el ZIP)",
         [
-            "- 01_EJEMPLO_REAL_COMPLETO -> Empieza mirando este ejemplo ADMS ya resuelto (resultados finales separados de los scripts).",
+            "- 01_EJEMPLO_REAL_COMPLETO -> Solo los resultados finales del ejemplo ADMS (Excel, PDF y prototipo HTML).",
             "- 02_FUENTES_DATOS -> Aqui metes TUS documentos (Requisitos del cliente y Analisis vigentes).",
             "- 03_INFORMES_SALIDA -> Aqui salen TUS informes finales (Excel, PDF y prototipos).",
             "- 04_COMANDOS -> Solo los comandos que puedes lanzar tu (anonimizar, actualizar, validar).",
-            "- 99_AUXILIAR_SISTEMA -> Ficheros internos del sistema (NO hace falta que los abras ni los toques)."
+            "- 99_AUXILIAR_SISTEMA -> Motor de scripts comun a todos tus proyectos y ficheros internos (NO hace falta abrirla)."
         ],
         bg="0.91 0.98 0.94", border="0.13 0.77 0.37", title_color="0.02 0.30 0.14"
     )
     doc.box(
         "Por que los documentos originales del ejemplo ADMS no estan dentro del ZIP",
         [
-            "Por confidencialidad del piloto privado, en 01_EJEMPLO_REAL_COMPLETO se incluyen los resultados finales (Excel, PDF y HTML) y los scripts que los generan, pero NO los Word privados originales del cliente. Tus documentos reales iran siempre en la carpeta 02_FUENTES_DATOS."
+            "Por confidencialidad del piloto privado, en 01_EJEMPLO_REAL_COMPLETO se incluyen solo los resultados finales (Excel, PDF y HTML), pero NO los Word privados originales del cliente. Tus documentos reales iran siempre en la carpeta 02_FUENTES_DATOS."
         ],
         bg="0.99 0.96 0.90", border="0.88 0.55 0.10", title_color="0.45 0.25 0.02"
     )
-    doc.section("Los 8 Pasos del Trabajo Diario (tu solo pides, Antigravity ejecuta)")
+    doc.section("Los 8 Pasos del Trabajo Diario (tu solo das UNA orden y recoges el resultado)")
     pasos = [
         ("Paso 1. Descomprimir y abrir el Kit",
          "Descarga el Kit ZIP del portal, descomprimelo en tu PC/Mac y abre esa carpeta directamente en Antigravity."),
@@ -337,16 +337,17 @@ def build_02_gap():
          "Comprueba el Evaluador de Riesgo (Semaforo) en el portal antes de meter documentos reales de clientes."),
         ("Paso 3. Depositar tus documentos",
          "Copia los requisitos del cliente y tus analisis funcionales vigentes dentro de la carpeta 02_FUENTES_DATOS."),
-        ("Paso 4. Busqueda local de fragmentos relevantes",
-         "En vez de copiar y pegar documentos enteros de cientos de paginas en el chat, pides a Antigravity que ejecute una busqueda en tu propio ordenador para localizar solo los parrafos que responden a cada requisito."),
-        ("Paso 5. Evaluacion GAP con citas literales",
-         "Antigravity evalua cada requisito indicando si esta cubierto, parcial o no cubierto, adjuntando siempre el archivo, la seccion y la cita exacta del texto (cero datos inventados)."),
-        ("Paso 6. Comprobacion automatica de coherencia",
-         "Antigravity pasa el validador automatico sobre los resultados para asegurar que no falta ningun requisito ni hay cifras incoherentes."),
-        ("Paso 7. Generacion del Excel con formulas reales",
-         "Se genera tu matriz Excel final en la carpeta 03_INFORMES_SALIDA con formulas reales de Excel (SUM y COUNTIF), siguiendo el mismo formato del ejemplo ADMS."),
-        ("Paso 8. Verificacion final antes de entregar",
-         "Antigravity lanza el validador de entregas (ubicado en 04_COMANDOS) para garantizar que el Excel, PDF o HTML final no esta vacio ni danado.")
+        ("Paso 4. Escribir esta UNICA FRASE en el chat de Antigravity (desencadena todo lo demas)",
+         "Copia y pega exactamente esta orden en el chat de Antigravity:\n"
+         "\"Analiza los documentos de 02_FUENTES_DATOS siguiendo el ejemplo de 01_EJEMPLO_REAL_COMPLETO. Busca en local los parrafos relevantes para cada requisito, evalua cada uno citando archivo y seccion exacta, comprueba que no falta ninguno, genera el Excel final con formulas en 03_INFORMES_SALIDA y verifica que el archivo es valido.\""),
+        ("Paso 5. [Automatico] Busqueda local y evaluacion GAP con citas literales",
+         "No tienes que lanzar ningun comando. Antigravity busca en tu PC los parrafos que responden a cada requisito (sin copiar documentos enteros al chat) y evalua si esta cubierto, parcial o no cubierto citando archivo y seccion exacta."),
+        ("Paso 6. [Automatico] Comprobacion de coherencia",
+         "Antigravity comprueba automaticamente que no se ha quedado ningun requisito sin revisar y que no hay cifras inventadas."),
+        ("Paso 7. [Automatico] Generacion del Excel con formulas reales",
+         "Antigravity construye la matriz Excel final con formulas reales (SUM y COUNTIF), igual que el ejemplo de 01_EJEMPLO_REAL_COMPLETO."),
+        ("Paso 8. Verificacion automatica y donde recoger tu resultado",
+         "Antigravity verifica automaticamente que el archivo no este vacio ni danado y te avisa cuando termina. Solo tienes que abrir la carpeta 03_INFORMES_SALIDA para recoger tu Excel final.")
     ]
     for t, desc in pasos:
         doc.box(t, [desc])
@@ -377,9 +378,9 @@ def build_04_arq():
         ]
     )
     doc.box(
-        "Carpeta 99_AUXILIAR_SISTEMA (ficheros internos que NO necesitas abrir)",
+        "Carpeta 99_AUXILIAR_SISTEMA (motor comun y ficheros internos que NO necesitas abrir)",
         [
-            "Guarda las plantillas CSV, el indice del proyecto, el estado de tareas y la configuracion interna que Antigravity lee automaticamente."
+            "Guarda el motor de scripts Python comun que Antigravity reutiliza en todos tus analisis GAP (carpeta motor_gap), junto con las plantillas CSV, el indice del proyecto y la configuracion interna."
         ]
     )
     doc.save(os.path.join(OUT_DIR, "04. ARQUITECTURA_Y_PUENTE_A_KIRO.pdf"))

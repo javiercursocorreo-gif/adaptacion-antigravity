@@ -28,11 +28,11 @@ with zipfile.ZipFile(KIRO_ZIP, "r") as zf:
 AGENTS_MD = """# REGLAS DE GOBERNANZA PARA CONSULTORÍA SENIOR (ANTIGRAVITY & GITLAB)
 
 ## 1. ESTRUCTURA DEL WORKSPACE
-- `01_EJEMPLO_REAL_COMPLETO/`: Ejemplo piloto ADMS resuelto (`01_RESULTADOS_FINALES/` y `99_AUXILIAR_SCRIPTS_EJEMPLO/`).
+- `01_EJEMPLO_REAL_COMPLETO/`: Solo los resultados finales del ejemplo ADMS (Excel, PDF y prototipo HTML) para consultar como referencia visual.
 - `02_FUENTES_DATOS/`: Documentos del cliente y análisis funcionales vigentes.
 - `03_INFORMES_SALIDA/`: Todos los borradores y entregas finales generadas.
 - `04_COMANDOS/`: Scripts ejecutables para el consultor (`anonimizar_documentos.py`, `actualizar_core_antigravity.py`, `validar_entrega_antigravity.py`, `.bat`/`.command`).
-- `99_AUXILIAR_SISTEMA/`: Ficheros internos de soporte (plantillas, estado JSON, índice YAML).
+- `99_AUXILIAR_SISTEMA/`: Motor común de scripts Python (`motor_gap/`) y ficheros internos de soporte (plantillas, estado JSON, índice YAML) reutilizados en todos los proyectos.
 
 ## 2. SEGURIDAD Y CONFIDENCIALIDAD DE DOCUMENTOS
 - Nunca subas `02_FUENTES_DATOS/`, `03_INFORMES_SALIDA/` ni documentos de clientes a repositorios públicos. `.gitignore` los bloquea por defecto.
@@ -59,7 +59,7 @@ description: Analiza requisitos de cliente frente a análisis funcionales vigent
 ---
 # Skill: Analista GAP Determinista
 1. Lee los documentos de `02_FUENTES_DATOS/` usando scripts Python locales.
-2. Toma como referencia los scripts de ejemplo en `01_EJEMPLO_REAL_COMPLETO/`.
+2. Usa y adapta los scripts comunes de `99_AUXILIAR_SISTEMA/motor_gap/` para todos los proyectos nuevos.
 3. Todo veredicto (`CUBIERTO`, `PARCIAL`, `NO CUBIERTO`) debe citar archivo, sección y fragmento literal comprobable.
 4. Genera la salida consolidada en `03_INFORMES_SALIDA/` usando fórmulas Excel reales (`SUM`, `COUNTIF`).
 """,
@@ -278,8 +278,8 @@ GITIGNORE_SAFE = """# BLINDAJE DE CONFIDENCIALIDAD (NUNCA SUBIR DATOS DE CLIENTE
 *.docx
 *.xlsx
 *.pdf
-!01_EJEMPLO_REAL_COMPLETO/01_RESULTADOS_FINALES/*.xlsx
-!01_EJEMPLO_REAL_COMPLETO/01_RESULTADOS_FINALES/*.pdf
+!01_EJEMPLO_REAL_COMPLETO/*.xlsx
+!01_EJEMPLO_REAL_COMPLETO/*.pdf
 .DS_Store
 __pycache__/
 *.pyc
@@ -300,18 +300,14 @@ open(os.path.join(CORE, "VERSION_CORE_ANTIGRAVITY.txt"), "w", encoding="utf-8").
 open(os.path.join(CORE, "actualizar_core_antigravity.py"), "w", encoding="utf-8").write(ACTUALIZADOR_PY)
 open(os.path.join(STAGE, ".gitignore"), "w", encoding="utf-8").write(GITIGNORE_SAFE)
 
-# 01_EJEMPLO_REAL_COMPLETO (PRIMERO!)
-ej_res = os.path.join(STAGE, "01_EJEMPLO_REAL_COMPLETO", "01_RESULTADOS_FINALES")
-ej_aux = os.path.join(STAGE, "01_EJEMPLO_REAL_COMPLETO", "99_AUXILIAR_SCRIPTS_EJEMPLO")
+# 01_EJEMPLO_REAL_COMPLETO (SOLO resultados finales, cero scripts tecnicos)
+ej_res = os.path.join(STAGE, "01_EJEMPLO_REAL_COMPLETO")
 os.makedirs(ej_res, exist_ok=True)
-os.makedirs(ej_aux, exist_ok=True)
 ej_src = os.path.join(TMP_KIRO, "ejemplo_comparativa_requisitos")
 shutil.copy2(os.path.join(ej_src, "LEEME_EJEMPLO_GAP.txt"), os.path.join(ej_res, "00_LEEME_EJEMPLO_GAP.txt"))
 shutil.copy2(os.path.join(ej_src, "RESULTADO_ANTIGRAVITY_GAP_ADMS.xlsx"), os.path.join(ej_res, "PASO_1_RESULTADO_GAP_ADMS.xlsx"))
 shutil.copy2(os.path.join(ej_src, "PASO_2_DISENO_FUNCIONAL_Y_TEST_CASES.pdf"), os.path.join(ej_res, "PASO_2_DISENO_FUNCIONAL_Y_TEST_CASES.pdf"))
 shutil.copy2(os.path.join(ej_src, "PASO_3_PROTOTIPO_OMS_CALL_CENTER.html"), os.path.join(ej_res, "PASO_3_PROTOTIPO_OMS_CALL_CENTER.html"))
-for fn in ["generar_evidencias_adms.py", "validar_veredictos_gap.py", "generar_paso1_excel.py", "generar_paso2_pdf_docx.py", "veredictos_gap.json"]:
-    shutil.copy2(os.path.join(ej_src, fn), os.path.join(ej_aux, fn))
 
 # 02_FUENTES_DATOS
 f1 = os.path.join(STAGE, "02_FUENTES_DATOS", "01_REQUISITOS_CLIENTE")
@@ -337,9 +333,12 @@ open(os.path.join(cmd_dir, "activar_actualizacion_diaria.bat"), "w", encoding="u
 open(os.path.join(cmd_dir, "activar_actualizacion_diaria_mac.command"), "w", encoding="utf-8").write("#!/bin/bash\ncd \"$(dirname \"$0\")/..\"\npython3 04_COMANDOS/actualizar_core_antigravity.py\necho \"Pulsa Enter para cerrar...\"\nread\n")
 open(os.path.join(cmd_dir, "desactivar_gobernanza.bat"), "w", encoding="utf-8").write("@echo off\nif exist AGENTS.md ren AGENTS.md AGENTS.md.disabled\nif exist GEMINI.md ren GEMINI.md GEMINI.md.disabled\necho Gobernanza desactivada.\npause\n")
 
-# 99_AUXILIAR_SISTEMA
+# 99_AUXILIAR_SISTEMA (motor GAP comun a todos los proyectos + ficheros internos)
 aux = os.path.join(STAGE, "99_AUXILIAR_SISTEMA")
-os.makedirs(aux, exist_ok=True)
+motor_gap = os.path.join(aux, "motor_gap")
+os.makedirs(motor_gap, exist_ok=True)
+for fn in ["generar_evidencias_adms.py", "validar_veredictos_gap.py", "generar_paso1_excel.py", "generar_paso2_pdf_docx.py", "veredictos_gap.json"]:
+    shutil.copy2(os.path.join(ej_src, fn), os.path.join(motor_gap, fn))
 for fn in ["INDICE_PROYECTO.yaml", "estado_tareas.json", "plantilla_matriz_gap_funcional.csv", ".gitlab-ci.yml"]:
     shutil.copy2(os.path.join(TMP_KIRO, fn), os.path.join(aux, fn))
 open(os.path.join(aux, "VERSION_CORE_ANTIGRAVITY.txt"), "w", encoding="utf-8").write(VERSION_TXT)
