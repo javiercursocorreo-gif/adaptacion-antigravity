@@ -1,7 +1,12 @@
 # HISTORIAL DE VERSIONES — ANTIGRAVITY EMPRESA & GITLAB
 
+## v1.2 (12/12/2026) — Seguridad por Niveles, Lenguaje Claro y Anonimizador Local
+- Reestructurada `01. SEGURIDAD_CONFIDENCIALIDAD_Y_LISTA_REVISION.pdf` y `01. SEGURIDAD_Y_LISTA_REVISION.html` en 3 niveles claros (Imprescindibles, Condicionales y Automáticos), aclarando que **SÍ** se puede conectar al GitLab privado de empresa y traduciendo todos los puntos a lenguaje no técnico.
+- Añadido anonimizador automático 100% local (`99_AUXILIAR_SISTEMA/anonimizar_documentos.py` + `diccionario_anonimizar.txt`) para `.docx`, `.txt`, `.md` y `.csv`.
+
+## v1.1 (12/12/2026) — Reorganización por Carpetas y Rutas Exactas
+- Ordenación estricta del Portal (`00` a `04`) y del Kit ZIP (`00_EMPIEZA_AQUI_LEEME.txt`, `01_FUENTES_DATOS/`, `02_INFORMES_SALIDA/`, `03_EJEMPLO_REAL_COMPLETO/`, `99_AUXILIAR_SISTEMA/`).
+- Añadida fecha de actualización visible en los botones del portal.
+
 ## v1.0 (12/12/2026) — Lanzamiento Corporativo Determinista + Seguridad Documental
 - Creación de `00. ADAPTACION_EMPRESA_ANTIGRAVITY/` como portal independiente para arrancar con Google Antigravity mientras llega la licencia de Amazon Kiro.
-- Integración completa del motor determinista (`ejemplo_comparativa_requisitos/`, `validar_veredictos_gap.py`, `validar_entrega_antigravity.py`, `plantilla_matriz_gap_funcional.csv`).
-- Generación de `03. SEGURIDAD_CONFIDENCIALIDAD_Y_LISTA_REVISION_ANTIGRAVITY.pdf` y checklist interactivo `03. SEGURIDAD_Y_LISTA_REVISION.html` con análisis de cuenta personal vs. Google Workspace/GCP, telemetría, NDA, anonimización y `.gitignore` anti-fugas.
-- Creación de `02. WORKSPACE-ANTIGRAVITY-EMPRESA-PLANTILLA.zip` con `AGENTS.md`, `GEMINI.md`, `.agents/skills/` y `core_vivo/actualizar_core_antigravity.py`.

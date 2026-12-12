@@ -119,7 +119,7 @@ description: Somete una decisión estratégica, técnica o de arquitectura a rev
 """,
 }
 
-VERSION_TXT = "v1.1-empresa|2026-12-12|Core Vivo Antigravity Ordenado por Carpetas\n"
+VERSION_TXT = "v1.2-empresa|2026-12-12|Core Vivo Antigravity + Anonimizador Local + Seguridad Clara\n"
 
 ACTUALIZADOR_PY = '''#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
@@ -276,9 +276,96 @@ for fn in ["INDICE_PROYECTO.yaml", "estado_tareas.json", "plantilla_matriz_gap_f
     shutil.copy2(os.path.join(TMP_KIRO, fn), os.path.join(aux, fn))
 shutil.copytree(os.path.join(TMP_KIRO, ".vscode"), os.path.join(STAGE, ".vscode"), dirs_exist_ok=True)
 
+ANONIMIZADOR_PY = '''#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Anonimizador 100% local (sin salir a internet ni tocar originales).
+Lee 01_FUENTES_DATOS/ y genera copias anonimizadas en 01_FUENTES_DATOS/03_ANONIMIZADOS/
+usando las sustituciones de 99_AUXILIAR_SISTEMA/diccionario_anonimizar.txt.
+Soporta .docx, .txt, .md y .csv.
+"""
+import os, re, zipfile
+
+THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(THIS_DIR) if os.path.basename(THIS_DIR) == "99_AUXILIAR_SISTEMA" else THIS_DIR
+FUENTES = os.path.join(BASE_DIR, "01_FUENTES_DATOS")
+DEST = os.path.join(FUENTES, "03_ANONIMIZADOS")
+DICT_PATH = os.path.join(THIS_DIR, "diccionario_anonimizar.txt")
+
+def cargar_reglas():
+    reglas = []
+    if not os.path.exists(DICT_PATH):
+        return reglas
+    for ln in open(DICT_PATH, encoding="utf-8"):
+        ln = ln.strip()
+        if not ln or ln.startswith("#") or "=" not in ln:
+            continue
+        orig, rep = ln.split("=", 1)
+        if orig.strip():
+            reglas.append((orig.strip(), rep.strip()))
+    reglas.sort(key=lambda x: len(x[0]), reverse=True)
+    return reglas
+
+def aplicar_reglas(texto, reglas):
+    for orig, rep in reglas:
+        texto = re.sub(re.escape(orig), rep, texto, flags=re.IGNORECASE)
+    return texto
+
+def anonimizar_docx(src, dst, reglas):
+    with zipfile.ZipFile(src, "r") as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            data = zin.read(item.filename)
+            if item.filename.startswith("word/") and item.filename.endswith(".xml"):
+                txt = data.decode("utf-8", errors="replace")
+                txt = aplicar_reglas(txt, reglas)
+                data = txt.encode("utf-8")
+            zout.writestr(item, data)
+
+def main():
+    reglas = cargar_reglas()
+    if not reglas:
+        print("Añade tus sustituciones en 99_AUXILIAR_SISTEMA/diccionario_anonimizar.txt (ej: EmpresaReal=Cliente_A)")
+        return
+    os.makedirs(DEST, exist_ok=True)
+    total = 0
+    for sub in ["01_REQUISITOS_CLIENTE", "02_ANALISIS_PRODUCTO"]:
+        src_dir = os.path.join(FUENTES, sub)
+        if not os.path.exists(src_dir):
+            continue
+        out_sub = os.path.join(DEST, sub)
+        os.makedirs(out_sub, exist_ok=True)
+        for fn in os.listdir(src_dir):
+            if fn.startswith("PON_AQUI") or fn.startswith("."):
+                continue
+            src = os.path.join(src_dir, fn)
+            dst = os.path.join(out_sub, fn)
+            ext = os.path.splitext(fn)[1].lower()
+            if ext == ".docx":
+                anonimizar_docx(src, dst, reglas)
+                total += 1
+            elif ext in (".txt", ".md", ".csv"):
+                t = open(src, encoding="utf-8", errors="replace").read()
+                open(dst, "w", encoding="utf-8").write(aplicar_reglas(t, reglas))
+                total += 1
+    print(f"OK: {total} documentos anonimizados en local en 01_FUENTES_DATOS/03_ANONIMIZADOS/")
+
+if __name__ == "__main__":
+    main()
+'''
+
+DICCIONARIO_TXT = """# Escribe una linea por cada palabra/nombre a ocultar antes de usar Antigravity:
+# Formato: PalabraReal=EtiquetaSegura
+# Ejemplo:
+# Iberdrola=Cliente_A
+# Juan Perez=Responsable_1
+# Contrato-2026-99=Contrato_X
+"""
+
 open(os.path.join(aux, "VERSION_CORE_ANTIGRAVITY.txt"), "w", encoding="utf-8").write(VERSION_TXT)
 open(os.path.join(aux, "actualizar_core_antigravity.py"), "w", encoding="utf-8").write(ACTUALIZADOR_PY)
 open(os.path.join(aux, "validar_entrega_antigravity.py"), "w", encoding="utf-8").write(VALIDADOR_PY)
+open(os.path.join(aux, "anonimizar_documentos.py"), "w", encoding="utf-8").write(ANONIMIZADOR_PY)
+open(os.path.join(aux, "diccionario_anonimizar.txt"), "w", encoding="utf-8").write(DICCIONARIO_TXT)
 open(os.path.join(aux, "activar_actualizacion_diaria.bat"), "w", encoding="utf-8").write("@echo off\npython 99_AUXILIAR_SISTEMA\\actualizar_core_antigravity.py\npause\n")
 open(os.path.join(aux, "activar_actualizacion_diaria_mac.command"), "w", encoding="utf-8").write("#!/bin/bash\ncd \"$(dirname \"$0\")/..\"\npython3 99_AUXILIAR_SISTEMA/actualizar_core_antigravity.py\necho \"Pulsa Enter para cerrar...\"\nread\n")
 open(os.path.join(aux, "desactivar_gobernanza.bat"), "w", encoding="utf-8").write("@echo off\nif exist AGENTS.md ren AGENTS.md AGENTS.md.disabled\nif exist GEMINI.md ren GEMINI.md GEMINI.md.disabled\necho Gobernanza desactivada.\npause\n")

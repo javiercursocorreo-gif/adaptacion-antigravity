@@ -239,50 +239,68 @@ def build_00():
 
 
 def build_01_seguridad():
-    doc = NativeDoc("01. SEGURIDAD Y LISTA DE REVISION - ANTIGRAVITY", "01. Lectura Obligatoria Antes de Empezar - v1.1")
+    doc = NativeDoc("01. SEGURIDAD Y LISTA DE REVISION - ANTIGRAVITY", "01. Lectura Obligatoria Antes de Empezar - v1.2")
     doc.banner(
         "ORDEN 01 - LECTURA OBLIGATORIA",
         "Seguridad de Documentos y Lista de Revision",
-        "Que riesgos existen segun el tipo de cuenta en Antigravity y checklist previo de 8 puntos."
+        "Que riesgos existen, que es obligatorio vs. opcional y como anonimizar en 1 clic sin hacerlo a mano."
     )
     doc.section("1. Donde viajan los datos y que cambia segun tu cuenta")
     doc.paragraph(
-        "Antigravity no ejecuta el modelo de IA en local en tu portatil: cuando el agente lee un requisito, un fragmento de codigo o un Excel, ese contenido se envia a los servidores de Google para ser procesado."
+        "Antigravity no ejecuta la IA dentro de tu portatil: cuando lee un documento, ese fragmento viaja a los servidores de Google. La proteccion depende de la cuenta con la que inicies sesion:"
     )
     doc.box(
-        "[!] RIESGO ALTO - Cuenta Personal (@gmail.com o suscripcion Google AI particular)",
+        "[!] Cuenta Personal (@gmail.com o suscripcion Google AI particular)",
         [
-            "- Bajo terminos de consumo, tus interacciones, prompts y fragmentos leidos pueden registrarse y usarse para mejorar productos/modelos salvo que desactives la telemetria.",
-            "- NO cuenta con contrato empresarial (DPA / RGPD corporativo).",
-            "- Regla practica: si usas cuenta personal, NO metas documentos con nombres reales de clientes ni datos personales (PII). Anonimiza antes."
+            "- Riesgo: bajo terminos de consumo, tus consultas y fragmentos leidos pueden usarse para mejorar modelos salvo que apagues la telemetria, y NO tienes contrato empresarial (DPA/RGPD).",
+            "- Que hacer: desactiva la telemetria y anonimiza automaticamente los nombres sensibles antes de trabajar."
         ],
         bg="0.99 0.93 0.93", border="0.86 0.15 0.15", title_color="0.55 0.08 0.08"
     )
     doc.box(
-        "[OK] PROTECCION EMPRESARIAL - Google Workspace Corporativo / Google Cloud (GCP)",
+        "[OK] Cuenta Google Workspace Corporativa / Google Cloud (GCP)",
         [
-            "- Rigen los Google Cloud Terms of Service: tus prompts, codigo y documentos NO se usan para entrenar modelos de Google.",
-            "- La telemetria de mejora viene desactivada por defecto bajo contrato empresarial."
+            "- Rigen los Google Cloud Terms of Service: tus documentos NO se usan para entrenar modelos y la telemetria viene desactivada por defecto. Puedes trabajar sin anonimizar (salvo restriccion NDA del cliente)."
         ],
         bg="0.91 0.98 0.94", border="0.13 0.77 0.37", title_color="0.02 0.30 0.14"
     )
-    doc.section("2. Riesgos adicionales en Consultoria (NDA y Git)")
-    doc.paragraph(
-        "1) Perimetro de TI: si el contrato del cliente prohibe sacar documentacion fuera de entornos aprobados (Copilot o Kiro corporativo), usar Antigravity con cuenta personal puede incumplir el NDA.\n"
-        "2) Repositorios remotos: nunca subas 01_FUENTES_DATOS/ ni 02_INFORMES_SALIDA/ a GitHub. El Kit lleva un .gitignore que los bloquea por defecto."
+    doc.section("2. Como anonimizar documentos grandes SIN hacerlo a mano")
+    doc.box(
+        "Anonimizador automatico local incluido en el Kit (100% offline)",
+        [
+            "No tienes que abrir cientos de paginas a mano. El Kit incluye un programa que trabaja en tu propio PC sin conectarse a internet:",
+            "1. Escribe los nombres a ocultar en 99_AUXILIAR_SISTEMA/diccionario_anonimizar.txt (ej: EmpresaReal=Cliente_A).",
+            "2. Pide a Antigravity: 'Ejecuta el anonimizador local sobre 01_FUENTES_DATOS/' (o lanza python3 99_AUXILIAR_SISTEMA/anonimizar_documentos.py).",
+            "3. Se crearan copias limpias en 01_FUENTES_DATOS/03_ANONIMIZADOS/ sin tocar tus archivos originales."
+        ],
+        bg="0.96 0.97 0.99", border="0.22 0.50 0.85"
     )
-    doc.section("3. Lista de Revision Previa (Marcar antes de trabajar)")
-    checklist = [
-        "[ ] 1. Cuenta verificada: sesion con Google Workspace/GCP corporativo (preferido) o cuenta personal con anonimizacion.",
-        "[ ] 2. Telemetria desactivada: en Antigravity -> Settings -> Account / Telemetry desactivado el envio de logs.",
-        "[ ] 3. Documentos anonimizados (si cuenta personal): sustituidos nombres reales, personas e importes por Cliente_A / Proyecto_X.",
-        "[ ] 4. .gitignore activo: comprobado que 01_FUENTES_DATOS/ y 02_INFORMES_SALIDA/ estan excluidos de Git remoto.",
-        "[ ] 5. Trabajo en local o GitLab privado: la carpeta NO esta conectada a ningun GitHub publico.",
-        "[ ] 6. Proceso en Python local: los pliegos se indexan en disco con scripts Python sin pegarlos enteros al chat.",
-        "[ ] 7. Regla Solo Borradores: toda salida nueva se guarda en 02_INFORMES_SALIDA/ antes de enviarla.",
-        "[ ] 8. Puente a Kiro listo: estructura intacta para migrar a Amazon Kiro en 5 minutos cuando llegue la licencia."
-    ]
-    doc.box("Checklist Pre-Arranque del Consultor (8 Puntos)", checklist, bg="0.96 0.97 0.99", border="0.22 0.50 0.85")
+    doc.section("3. Lista de Revision por Niveles (Que pasa si no cumples un punto?)")
+    doc.box(
+        "NIVEL 1 - IMPRESCINDIBLE (Riesgo legal / NDA si no se cumple)",
+        [
+            "[ ] 1. Cuenta y Telemetria: si usas cuenta personal, ve a Antigravity -> Settings -> Account/Telemetry y desactiva el envio de logs. (Si no lo haces, Google puede registrar tus consultas).",
+            "[ ] 2. GitLab de empresa SI / GitHub publico NO: puedes conectar tu carpeta al GitLab privado de tu empresa sin problema. Lo prohibido es subir documentos de clientes a un GitHub publico."
+        ],
+        bg="0.99 0.95 0.92", border="0.88 0.45 0.12", title_color="0.55 0.22 0.02"
+    )
+    doc.box(
+        "NIVEL 2 - SOLO SI USAS CUENTA PERSONAL CON DATOS CONFIDENCIALES",
+        [
+            "[ ] 3. Anonimizacion automatica: si trabajas con @gmail.com y un contrato NDA estricto, pasa antes el anonimizador local del punto 2. (Si usas cuenta Workspace/GCP o documentos sin NDA, puedes saltarte este paso)."
+        ],
+        bg="0.99 0.98 0.90", border="0.85 0.65 0.10", title_color="0.45 0.30 0.02"
+    )
+    doc.box(
+        "NIVEL 3 - AUTOMATICO (Ya viene configurado en el Kit, no tienes que hacer nada)",
+        [
+            "[OK] 4. Bloqueo anti-subidas a Git: aunque conectes la carpeta a GitLab, el Kit ya bloquea 01_FUENTES_DATOS/ y 02_INFORMES_SALIDA/ para que nunca se suban archivos de clientes por accidente.",
+            "[OK] 5. Lectura en tu propio PC: Antigravity lee tus Word/Excel con scripts en tu ordenador en vez de copiar documentos enteros al chat (mas rapido y mucha menos exposicion).",
+            "[OK] 6. Borradores verificados: todo informe sale primero en 02_INFORMES_SALIDA/ y se comprueba automaticamente que el Excel/PDF no este vacio ni danado antes de abrirlo.",
+            "[OK] 7. Puente a Kiro: la estructura ya es compatible para pasar a Amazon Kiro en 5 minutos cuando llegue la licencia."
+        ],
+        bg="0.91 0.98 0.94", border="0.13 0.77 0.37", title_color="0.02 0.30 0.14"
+    )
     doc.save(os.path.join(OUT_DIR, "01. SEGURIDAD_CONFIDENCIALIDAD_Y_LISTA_REVISION.pdf"))
 
 

@@ -3,7 +3,7 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [6 0 R] /Count 1 >>
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
@@ -12,7 +12,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 4933 >>
+<< /Length 4889 >>
 stream
 0.06 0.09 0.16 rg
 44 721.89 507.28 74.00 re f
@@ -22,7 +22,7 @@ BT /F2 8.5 Tf 58 775.89 Td (ORDEN 01 - LECTURA OBLIGATORIA) Tj ET
 1 1 1 rg
 BT /F2 15 Tf 58 755.89 Td (Seguridad de Documentos y Lista de Revision) Tj ET
 0.78 0.84 0.92 rg
-BT /F1 9.5 Tf 58 737.89 Td (Que riesgos existen segun el tipo de cuenta en Antigravity y checklist previo de 8 puntos.) Tj ET
+BT /F1 9.5 Tf 58 737.89 Td (Que riesgos existen, que es obligatorio vs. opcional y como anonimizar en 1 clic sin hacerlo a mano.) Tj ET
 0.92 0.96 0.99 rg
 44 681.89 507.28 22 re f
 0.08 0.38 0.68 rg
@@ -30,93 +30,132 @@ BT /F1 9.5 Tf 58 737.89 Td (Que riesgos existen segun el tipo de cuenta en Antig
 0.06 0.14 0.28 rg
 BT /F2 11 Tf 54 688.89 Td (1. Donde viajan los datos y que cambia segun tu cuenta) Tj ET
 0.12 0.15 0.20 rg
-BT /F1 9.8 Tf 44 673.89 Td (Antigravity no ejecuta el modelo de IA en local en tu portatil: cuando el agente lee un requisito, un) Tj ET
+BT /F1 9.8 Tf 44 673.89 Td (Antigravity no ejecuta la IA dentro de tu portatil: cuando lee un documento, ese fragmento viaja a los) Tj ET
 0.12 0.15 0.20 rg
-BT /F1 9.8 Tf 44 660.39 Td (fragmento de codigo o un Excel, ese contenido se envia a los servidores de Google para ser procesado.) Tj ET
+BT /F1 9.8 Tf 44 660.39 Td (servidores de Google. La proteccion depende de la cuenta con la que inicies sesion:) Tj ET
 0.99 0.93 0.93 rg
-44 545.89 507.28 98.00 re f
+44 558.69 507.28 85.20 re f
 0.86 0.15 0.15 rg
-44 545.89 4 98.00 re f
+44 558.69 4 85.20 re f
 0.55 0.08 0.08 rg
-BT /F2 10 Tf 56 627.89 Td ([!] RIESGO ALTO - Cuenta Personal \(@gmail.com o suscripcion Google AI particular\)) Tj ET
+BT /F2 10 Tf 56 627.89 Td ([!] Cuenta Personal \(@gmail.com o suscripcion Google AI particular\)) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 612.89 Td (- Bajo terminos de consumo, tus interacciones, prompts y fragmentos leidos pueden registrarse y usarse) Tj ET
-BT /F1 9.3 Tf 56 600.09 Td (para mejorar productos/modelos salvo que desactives la telemetria.) Tj ET
-BT /F1 9.3 Tf 56 587.29 Td (- NO cuenta con contrato empresarial \(DPA / RGPD corporativo\).) Tj ET
-BT /F1 9.3 Tf 56 574.49 Td (- Regla practica: si usas cuenta personal, NO metas documentos con nombres reales de clientes ni datos) Tj ET
-BT /F1 9.3 Tf 56 561.69 Td (personales \(PII\). Anonimiza antes.) Tj ET
+BT /F1 9.3 Tf 56 612.89 Td (- Riesgo: bajo terminos de consumo, tus consultas y fragmentos leidos pueden usarse para mejorar) Tj ET
+BT /F1 9.3 Tf 56 600.09 Td (modelos salvo que apagues la telemetria, y NO tienes contrato empresarial \(DPA/RGPD\).) Tj ET
+BT /F1 9.3 Tf 56 587.29 Td (- Que hacer: desactiva la telemetria y anonimiza automaticamente los nombres sensibles antes de) Tj ET
+BT /F1 9.3 Tf 56 574.49 Td (trabajar.) Tj ET
 0.91 0.98 0.94 rg
-44 464.49 507.28 72.40 re f
+44 477.29 507.28 72.40 re f
 0.13 0.77 0.37 rg
-44 464.49 4 72.40 re f
+44 477.29 4 72.40 re f
 0.02 0.30 0.14 rg
-BT /F2 10 Tf 56 520.89 Td ([OK] PROTECCION EMPRESARIAL - Google Workspace Corporativo / Google Cloud \(GCP\)) Tj ET
+BT /F2 10 Tf 56 533.69 Td ([OK] Cuenta Google Workspace Corporativa / Google Cloud \(GCP\)) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 505.89 Td (- Rigen los Google Cloud Terms of Service: tus prompts, codigo y documentos NO se usan para entrenar) Tj ET
-BT /F1 9.3 Tf 56 493.09 Td (modelos de Google.) Tj ET
-BT /F1 9.3 Tf 56 480.29 Td (- La telemetria de mejora viene desactivada por defecto bajo contrato empresarial.) Tj ET
+BT /F1 9.3 Tf 56 518.69 Td (- Rigen los Google Cloud Terms of Service: tus documentos NO se usan para entrenar modelos y la) Tj ET
+BT /F1 9.3 Tf 56 505.89 Td (telemetria viene desactivada por defecto. Puedes trabajar sin anonimizar \(salvo restriccion NDA del) Tj ET
+BT /F1 9.3 Tf 56 493.09 Td (cliente\).) Tj ET
 0.92 0.96 0.99 rg
-44 429.49 507.28 22 re f
+44 442.29 507.28 22 re f
 0.08 0.38 0.68 rg
-44 429.49 4 22 re f
+44 442.29 4 22 re f
 0.06 0.14 0.28 rg
-BT /F2 11 Tf 54 436.49 Td (2. Riesgos adicionales en Consultoria \(NDA y Git\)) Tj ET
-0.12 0.15 0.20 rg
-BT /F1 9.8 Tf 44 421.49 Td (1\) Perimetro de TI: si el contrato del cliente prohibe sacar documentacion fuera de entornos aprobados) Tj ET
-0.12 0.15 0.20 rg
-BT /F1 9.8 Tf 44 407.99 Td (\(Copilot o Kiro corporativo\), usar Antigravity con cuenta personal puede incumplir el NDA.) Tj ET
-0.12 0.15 0.20 rg
-BT /F1 9.8 Tf 44 394.49 Td (2\) Repositorios remotos: nunca subas 01_FUENTES_DATOS/ ni 02_INFORMES_SALIDA/ a GitHub. El Kit lleva un) Tj ET
-0.12 0.15 0.20 rg
-BT /F1 9.8 Tf 44 380.99 Td (.gitignore que los bloquea por defecto.) Tj ET
-0.92 0.96 0.99 rg
-44 338.49 507.28 22 re f
-0.08 0.38 0.68 rg
-44 338.49 4 22 re f
-0.06 0.14 0.28 rg
-BT /F2 11 Tf 54 345.49 Td (3. Lista de Revision Previa \(Marcar antes de trabajar\)) Tj ET
+BT /F2 11 Tf 54 449.29 Td (2. Como anonimizar documentos grandes SIN hacerlo a mano) Tj ET
 0.96 0.97 0.99 rg
-44 117.29 507.28 213.20 re f
+44 310.69 507.28 123.60 re f
 0.22 0.50 0.85 rg
-44 117.29 4 213.20 re f
+44 310.69 4 123.60 re f
 0.06 0.14 0.28 rg
-BT /F2 10 Tf 56 314.49 Td (Checklist Pre-Arranque del Consultor \(8 Puntos\)) Tj ET
+BT /F2 10 Tf 56 418.29 Td (Anonimizador automatico local incluido en el Kit \(100% offline\)) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 299.49 Td ([ ] 1. Cuenta verificada: sesion con Google Workspace/GCP corporativo \(preferido\) o cuenta personal con) Tj ET
-BT /F1 9.3 Tf 56 286.69 Td (anonimizacion.) Tj ET
-BT /F1 9.3 Tf 56 273.89 Td ([ ] 2. Telemetria desactivada: en Antigravity -> Settings -> Account / Telemetry desactivado el envio) Tj ET
-BT /F1 9.3 Tf 56 261.09 Td (de logs.) Tj ET
-BT /F1 9.3 Tf 56 248.29 Td ([ ] 3. Documentos anonimizados \(si cuenta personal\): sustituidos nombres reales, personas e importes) Tj ET
-BT /F1 9.3 Tf 56 235.49 Td (por Cliente_A / Proyecto_X.) Tj ET
-BT /F1 9.3 Tf 56 222.69 Td ([ ] 4. .gitignore activo: comprobado que 01_FUENTES_DATOS/ y 02_INFORMES_SALIDA/ estan excluidos de Git) Tj ET
-BT /F1 9.3 Tf 56 209.89 Td (remoto.) Tj ET
-BT /F1 9.3 Tf 56 197.09 Td ([ ] 5. Trabajo en local o GitLab privado: la carpeta NO esta conectada a ningun GitHub publico.) Tj ET
-BT /F1 9.3 Tf 56 184.29 Td ([ ] 6. Proceso en Python local: los pliegos se indexan en disco con scripts Python sin pegarlos enteros) Tj ET
-BT /F1 9.3 Tf 56 171.49 Td (al chat.) Tj ET
-BT /F1 9.3 Tf 56 158.69 Td ([ ] 7. Regla Solo Borradores: toda salida nueva se guarda en 02_INFORMES_SALIDA/ antes de enviarla.) Tj ET
-BT /F1 9.3 Tf 56 145.89 Td ([ ] 8. Puente a Kiro listo: estructura intacta para migrar a Amazon Kiro en 5 minutos cuando llegue la) Tj ET
-BT /F1 9.3 Tf 56 133.09 Td (licencia.) Tj ET
+BT /F1 9.3 Tf 56 403.29 Td (No tienes que abrir cientos de paginas a mano. El Kit incluye un programa que trabaja en tu propio PC) Tj ET
+BT /F1 9.3 Tf 56 390.49 Td (sin conectarse a internet:) Tj ET
+BT /F1 9.3 Tf 56 377.69 Td (1. Escribe los nombres a ocultar en 99_AUXILIAR_SISTEMA/diccionario_anonimizar.txt \(ej:) Tj ET
+BT /F1 9.3 Tf 56 364.89 Td (EmpresaReal=Cliente_A\).) Tj ET
+BT /F1 9.3 Tf 56 352.09 Td (2. Pide a Antigravity: 'Ejecuta el anonimizador local sobre 01_FUENTES_DATOS/' \(o lanza python3) Tj ET
+BT /F1 9.3 Tf 56 339.29 Td (99_AUXILIAR_SISTEMA/anonimizar_documentos.py\).) Tj ET
+BT /F1 9.3 Tf 56 326.49 Td (3. Se crearan copias limpias en 01_FUENTES_DATOS/03_ANONIMIZADOS/ sin tocar tus archivos originales.) Tj ET
+0.92 0.96 0.99 rg
+44 275.69 507.28 22 re f
+0.08 0.38 0.68 rg
+44 275.69 4 22 re f
+0.06 0.14 0.28 rg
+BT /F2 11 Tf 54 282.69 Td (3. Lista de Revision por Niveles \(Que pasa si no cumples un punto?\)) Tj ET
+0.99 0.95 0.92 rg
+44 182.49 507.28 85.20 re f
+0.88 0.45 0.12 rg
+44 182.49 4 85.20 re f
+0.55 0.22 0.02 rg
+BT /F2 10 Tf 56 251.69 Td (NIVEL 1 - IMPRESCINDIBLE \(Riesgo legal / NDA si no se cumple\)) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.3 Tf 56 236.69 Td ([ ] 1. Cuenta y Telemetria: si usas cuenta personal, ve a Antigravity -> Settings -> Account/Telemetry) Tj ET
+BT /F1 9.3 Tf 56 223.89 Td (y desactiva el envio de logs. \(Si no lo haces, Google puede registrar tus consultas\).) Tj ET
+BT /F1 9.3 Tf 56 211.09 Td ([ ] 2. GitLab de empresa SI / GitHub publico NO: puedes conectar tu carpeta al GitLab privado de tu) Tj ET
+BT /F1 9.3 Tf 56 198.29 Td (empresa sin problema. Lo prohibido es subir documentos de clientes a un GitHub publico.) Tj ET
+0.99 0.98 0.90 rg
+44 101.09 507.28 72.40 re f
+0.85 0.65 0.10 rg
+44 101.09 4 72.40 re f
+0.45 0.30 0.02 rg
+BT /F2 10 Tf 56 157.49 Td (NIVEL 2 - SOLO SI USAS CUENTA PERSONAL CON DATOS CONFIDENCIALES) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.3 Tf 56 142.49 Td ([ ] 3. Anonimizacion automatica: si trabajas con @gmail.com y un contrato NDA estricto, pasa antes el) Tj ET
+BT /F1 9.3 Tf 56 129.69 Td (anonimizador local del punto 2. \(Si usas cuenta Workspace/GCP o documentos sin NDA, puedes saltarte) Tj ET
+BT /F1 9.3 Tf 56 116.89 Td (este paso\).) Tj ET
 0.75 0.78 0.82 RG 0.5 w
 44 34 m 551.28 34 l S
 0.40 0.45 0.52 rg
-BT /F1 8 Tf 44 22 Td (01. Lectura Obligatoria Antes de Empezar - v1.1) Tj ET
-BT /F1 8 Tf 493.28 22 Td (Pagina 1 de 1) Tj ET
+BT /F1 8 Tf 44 22 Td (01. Lectura Obligatoria Antes de Empezar - v1.2) Tj ET
+BT /F1 8 Tf 493.28 22 Td (Pagina 1 de 2) Tj ET
 endstream
 endobj
 6 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R  >>
 endobj
+7 0 obj
+<< /Length 1509 >>
+stream
+0.06 0.09 0.16 rg
+0 813.89 595.28 28 re f
+0.70 0.85 0.98 rg
+BT /F2 8.5 Tf 44 823.89 Td (01. SEGURIDAD Y LISTA DE REVISION - ANTIGRAVITY) Tj ET
+0.91 0.98 0.94 rg
+44 653.49 507.28 136.40 re f
+0.13 0.77 0.37 rg
+44 653.49 4 136.40 re f
+0.02 0.30 0.14 rg
+BT /F2 10 Tf 56 773.89 Td (NIVEL 3 - AUTOMATICO \(Ya viene configurado en el Kit, no tienes que hacer nada\)) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.3 Tf 56 758.89 Td ([OK] 4. Bloqueo anti-subidas a Git: aunque conectes la carpeta a GitLab, el Kit ya bloquea) Tj ET
+BT /F1 9.3 Tf 56 746.09 Td (01_FUENTES_DATOS/ y 02_INFORMES_SALIDA/ para que nunca se suban archivos de clientes por accidente.) Tj ET
+BT /F1 9.3 Tf 56 733.29 Td ([OK] 5. Lectura en tu propio PC: Antigravity lee tus Word/Excel con scripts en tu ordenador en vez de) Tj ET
+BT /F1 9.3 Tf 56 720.49 Td (copiar documentos enteros al chat \(mas rapido y mucha menos exposicion\).) Tj ET
+BT /F1 9.3 Tf 56 707.69 Td ([OK] 6. Borradores verificados: todo informe sale primero en 02_INFORMES_SALIDA/ y se comprueba) Tj ET
+BT /F1 9.3 Tf 56 694.89 Td (automaticamente que el Excel/PDF no este vacio ni danado antes de abrirlo.) Tj ET
+BT /F1 9.3 Tf 56 682.09 Td ([OK] 7. Puente a Kiro: la estructura ya es compatible para pasar a Amazon Kiro en 5 minutos cuando) Tj ET
+BT /F1 9.3 Tf 56 669.29 Td (llegue la licencia.) Tj ET
+0.75 0.78 0.82 RG 0.5 w
+44 34 m 551.28 34 l S
+0.40 0.45 0.52 rg
+BT /F1 8 Tf 44 22 Td (01. Lectura Obligatoria Antes de Empezar - v1.2) Tj ET
+BT /F1 8 Tf 493.28 22 Td (Pagina 2 de 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R  >>
+endobj
 xref
-0 7
+0 9
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
-0000000115 00000 n 
-0000000212 00000 n 
-0000000314 00000 n 
-0000005299 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000005261 00000 n 
+0000005404 00000 n 
+0000006965 00000 n 
 trailer
-<< /Size 7 /Root 1 0 R >>
+<< /Size 9 /Root 1 0 R >>
 startxref
-5442
+7108
 %%EOF
