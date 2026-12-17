@@ -61,7 +61,7 @@
       <h2>2. Si usas cuenta personal, ¿has apagado la telemetría en Antigravity?</h2>
       <label class="opt">
         <input type="checkbox" id="chkTelemetria">
-        <span><strong>Sí, telemetría en <code>off</code></strong> (rueda dentada abajo a la izquierda &rarr; <em>Settings &rarr; Application &rarr; Telemetry &rarr; Telemetry Level: <code>off</code></em> y reiniciar Antigravity).</span>
+        <span><strong>Sí, telemetría en <code>off</code></strong> (rueda dentada abajo a la izquierda &rarr; <em>Settings &rarr; Application &rarr; Telemetry</em>: desmarcar <code>Feedback: Enabled</code>, cambiar <code>Telemetry Level</code> a <code>off</code>, desmarcar <code>Edit Stats: Enabled</code> y comprobar <code>Input Latency: 0</code>; reiniciar Antigravity).</span>
       </label>
     </div>
 
@@ -135,7 +135,7 @@
         badge = 'NIVEL DE SEGURIDAD: BAJO (EN PELIGRO)';
         title = '🔴 RIESGO ALTO — No metas documentos reales todavía';
         desc = 'Con cuenta personal y telemetría activada, Google puede registrar tus consultas y fragmentos de archivos.';
-        acciones.push('Pincha en la rueda dentada (abajo a la izquierda) → Settings → Application → Telemetry → cambia Telemetry Level de "all" a "off" (y desmarca Feedback: Enabled). Reinicia Antigravity.');
+        acciones.push('Pincha en la rueda dentada (abajo a la izquierda) → Settings → Application → Telemetry: 1) desmarca Feedback: Enabled; 2) cambia Telemetry Level de "all" a "off"; 3) desmarca Edit Stats: Enabled (y deja Details/Show Decorations/Show Status Bar sin marcar, Input Latency en 0). Reinicia Antigravity.');
       }
 
       if (nivel !== 'high' && cuenta === 'personal' && nda === 'si_sin_anon') {

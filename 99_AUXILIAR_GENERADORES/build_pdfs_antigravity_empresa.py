@@ -239,9 +239,9 @@ def build_00():
 
 
 def build_01_seguridad():
-    doc = NativeDoc("01. SEGURIDAD Y LISTA DE REVISION - ANTIGRAVITY", "01. Lectura Obligatoria Antes de Empezar - v1.2")
+    doc = NativeDoc("01. SEGURIDAD Y LISTA DE REVISION - ANTIGRAVITY", "01. Lectura Obligatoria Antes de Empezar - v1.7 (Act. 17/12/2026)")
     doc.banner(
-        "ORDEN 01 - LECTURA OBLIGATORIA",
+        "ORDEN 01 - LECTURA OBLIGATORIA · ACT. 17/12/2026",
         "Seguridad de Documentos y Lista de Revision",
         "Que riesgos existen, que es obligatorio vs. opcional y como anonimizar en 1 clic sin hacerlo a mano."
     )
@@ -279,7 +279,7 @@ def build_01_seguridad():
     doc.box(
         "NIVEL 1 - IMPRESCINDIBLE (Riesgo legal / NDA si no se cumple)",
         [
-            "[ ] 1. Cuenta y Telemetria: si usas cuenta personal, pincha en la rueda dentada (abajo a la izquierda) -> Settings -> Application -> Telemetry -> cambia Telemetry Level de 'all' a 'off' (y desmarca Feedback: Enabled). Reinicia Antigravity.",
+            "[ ] 1. Cuenta y Telemetria: si usas cuenta personal, pincha en la rueda dentada (abajo a la izquierda) -> Settings -> Application -> Telemetry y deja todo asi: (a) desmarca 'Feedback: Enabled'; (b) cambia el desplegable 'Telemetry Level' de 'all' a 'off'; (c) desmarca 'Edit Stats: Enabled' (y deja sin marcar Details, Show Decorations y Show Status Bar, con Input Latency en 0). Reinicia Antigravity.",
             "[ ] 2. GitLab de empresa SI / GitHub publico NO: puedes conectar tu carpeta al GitLab privado de tu empresa sin problema. Lo prohibido es subir documentos de clientes a un GitHub publico."
         ],
         bg="0.99 0.95 0.92", border="0.88 0.45 0.12", title_color="0.55 0.22 0.02"

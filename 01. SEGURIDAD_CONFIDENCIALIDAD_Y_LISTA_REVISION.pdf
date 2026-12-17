@@ -12,13 +12,13 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 5069 >>
+<< /Length 5314 >>
 stream
 0.06 0.09 0.16 rg
 44 721.89 507.28 74.00 re f
 0.22 0.74 0.97 rg
 44 791.89 507.28 4 re f
-BT /F2 8.5 Tf 58 775.89 Td (ORDEN 01 - LECTURA OBLIGATORIA) Tj ET
+BT /F2 8.5 Tf 58 775.89 Td (ORDEN 01 - LECTURA OBLIGATORIA \267 ACT. 17/12/2026) Tj ET
 1 1 1 rg
 BT /F2 15 Tf 58 755.89 Td (Seguridad de Documentos y Lista de Revision) Tj ET
 0.78 0.84 0.92 rg
@@ -82,31 +82,32 @@ BT /F1 9.3 Tf 56 313.69 Td (originales.) Tj ET
 0.06 0.14 0.28 rg
 BT /F2 11 Tf 54 269.89 Td (3. Lista de Revision por Niveles \(Que pasa si no cumples un punto?\)) Tj ET
 0.99 0.95 0.92 rg
-44 156.89 507.28 98.00 re f
+44 144.09 507.28 110.80 re f
 0.88 0.45 0.12 rg
-44 156.89 4 98.00 re f
+44 144.09 4 110.80 re f
 0.55 0.22 0.02 rg
 BT /F2 10 Tf 56 238.89 Td (NIVEL 1 - IMPRESCINDIBLE \(Riesgo legal / NDA si no se cumple\)) Tj ET
 0.15 0.18 0.24 rg
 BT /F1 9.3 Tf 56 223.89 Td ([ ] 1. Cuenta y Telemetria: si usas cuenta personal, pincha en la rueda dentada \(abajo a la izquierda\)) Tj ET
-BT /F1 9.3 Tf 56 211.09 Td (-> Settings -> Application -> Telemetry -> cambia Telemetry Level de 'all' a 'off' \(y desmarca) Tj ET
-BT /F1 9.3 Tf 56 198.29 Td (Feedback: Enabled\). Reinicia Antigravity.) Tj ET
-BT /F1 9.3 Tf 56 185.49 Td ([ ] 2. GitLab de empresa SI / GitHub publico NO: puedes conectar tu carpeta al GitLab privado de tu) Tj ET
-BT /F1 9.3 Tf 56 172.69 Td (empresa sin problema. Lo prohibido es subir documentos de clientes a un GitHub publico.) Tj ET
+BT /F1 9.3 Tf 56 211.09 Td (-> Settings -> Application -> Telemetry y deja todo asi: \(a\) desmarca 'Feedback: Enabled'; \(b\) cambia) Tj ET
+BT /F1 9.3 Tf 56 198.29 Td (el desplegable 'Telemetry Level' de 'all' a 'off'; \(c\) desmarca 'Edit Stats: Enabled' \(y deja sin) Tj ET
+BT /F1 9.3 Tf 56 185.49 Td (marcar Details, Show Decorations y Show Status Bar, con Input Latency en 0\). Reinicia Antigravity.) Tj ET
+BT /F1 9.3 Tf 56 172.69 Td ([ ] 2. GitLab de empresa SI / GitHub publico NO: puedes conectar tu carpeta al GitLab privado de tu) Tj ET
+BT /F1 9.3 Tf 56 159.89 Td (empresa sin problema. Lo prohibido es subir documentos de clientes a un GitHub publico.) Tj ET
 0.99 0.98 0.90 rg
-44 75.49 507.28 72.40 re f
+44 62.69 507.28 72.40 re f
 0.85 0.65 0.10 rg
-44 75.49 4 72.40 re f
+44 62.69 4 72.40 re f
 0.45 0.30 0.02 rg
-BT /F2 10 Tf 56 131.89 Td (NIVEL 2 - SOLO SI USAS CUENTA PERSONAL CON DATOS CONFIDENCIALES) Tj ET
+BT /F2 10 Tf 56 119.09 Td (NIVEL 2 - SOLO SI USAS CUENTA PERSONAL CON DATOS CONFIDENCIALES) Tj ET
 0.15 0.18 0.24 rg
-BT /F1 9.3 Tf 56 116.89 Td ([ ] 3. Anonimizacion automatica: si trabajas con @gmail.com y un contrato NDA estricto, pasa antes el) Tj ET
-BT /F1 9.3 Tf 56 104.09 Td (anonimizador local de la carpeta 04_COMANDOS. \(Si usas cuenta Workspace/GCP o documentos sin NDA,) Tj ET
-BT /F1 9.3 Tf 56 91.29 Td (puedes saltarte este paso\).) Tj ET
+BT /F1 9.3 Tf 56 104.09 Td ([ ] 3. Anonimizacion automatica: si trabajas con @gmail.com y un contrato NDA estricto, pasa antes el) Tj ET
+BT /F1 9.3 Tf 56 91.29 Td (anonimizador local de la carpeta 04_COMANDOS. \(Si usas cuenta Workspace/GCP o documentos sin NDA,) Tj ET
+BT /F1 9.3 Tf 56 78.49 Td (puedes saltarte este paso\).) Tj ET
 0.75 0.78 0.82 RG 0.5 w
 44 34 m 551.28 34 l S
 0.40 0.45 0.52 rg
-BT /F1 8 Tf 44 22 Td (01. Lectura Obligatoria Antes de Empezar - v1.2) Tj ET
+BT /F1 8 Tf 44 22 Td (01. Lectura Obligatoria Antes de Empezar - v1.7 \(Act. 17/12/2026\)) Tj ET
 BT /F1 8 Tf 493.28 22 Td (Pagina 1 de 2) Tj ET
 endstream
 endobj
@@ -114,7 +115,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R  >>
 endobj
 7 0 obj
-<< /Length 1590 >>
+<< /Length 1610 >>
 stream
 0.06 0.09 0.16 rg
 0 813.89 595.28 28 re f
@@ -139,7 +140,7 @@ BT /F1 9.3 Tf 56 656.49 Td (llegue la licencia.) Tj ET
 0.75 0.78 0.82 RG 0.5 w
 44 34 m 551.28 34 l S
 0.40 0.45 0.52 rg
-BT /F1 8 Tf 44 22 Td (01. Lectura Obligatoria Antes de Empezar - v1.2) Tj ET
+BT /F1 8 Tf 44 22 Td (01. Lectura Obligatoria Antes de Empezar - v1.7 \(Act. 17/12/2026\)) Tj ET
 BT /F1 8 Tf 493.28 22 Td (Pagina 2 de 2) Tj ET
 endstream
 endobj
@@ -154,11 +155,11 @@ xref
 0000000121 00000 n 
 0000000218 00000 n 
 0000000320 00000 n 
-0000005441 00000 n 
-0000005584 00000 n 
-0000007226 00000 n 
+0000005686 00000 n 
+0000005829 00000 n 
+0000007491 00000 n 
 trailer
 << /Size 9 /Root 1 0 R >>
 startxref
-7369
+7634
 %%EOF
