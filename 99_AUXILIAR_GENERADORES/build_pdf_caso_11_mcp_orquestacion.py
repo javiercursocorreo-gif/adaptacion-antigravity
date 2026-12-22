@@ -17,7 +17,7 @@ def build():
         OUT, pagesize=A4,
         leftMargin=14 * mm, rightMargin=14 * mm,
         topMargin=12 * mm, bottomMargin=12 * mm,
-        title="Caso de Uso 11 - MCP y Orquestacion Multi-Agente en Empresa",
+        title="Caso de Uso 11 - MCP y Orquestación Multi-Agente en Empresa",
     )
     sk = ParagraphStyle("K", fontName="Helvetica-Bold", fontSize=8.3, textColor=colors.HexColor("#bae6fd"), leading=10.5)
     sh = ParagraphStyle("H", fontName="Helvetica-Bold", fontSize=15.0, textColor=colors.white, leading=18.5, spaceAfter=3)
@@ -55,10 +55,10 @@ def build():
     hero = Table([[[
         Paragraph("ANTIGRAVITY PARA EMPRESA · CASO DE USO 11 · ACT. 22/12/2026 (CORE SIN CAMBIOS)", sk),
         Spacer(1, 2),
-        Paragraph("MCP y Orquestacion Multi-Agente (Bucles y Equipos)", sh),
+        Paragraph("MCP y Orquestación Multi-Agente (Bucles y Equipos)", sh),
         Paragraph(
-            "Resumen practico del curso gratuito de Google Cloud Tech (21 videos / 2 h 17 min) "
-            "aplicado al trabajo real de consultoria, sin tocar tu Kit ZIP ni tus reglas de gobernanza.",
+            "Resumen práctico del curso gratuito de Google Cloud Tech (21 vídeos / 2 h 17 min) "
+            "aplicado al trabajo real de consultoría, sin tocar tu Kit ZIP ni tus reglas de gobernanza.",
             sp,
         ),
     ]]], colWidths=[182 * mm])
@@ -73,54 +73,54 @@ def build():
     story = [
         hero,
         Spacer(1, 7),
-        sec_bar("1. Que aporta de nuevo frente a lo que ya tenemos en el Kit"),
+        sec_bar("1. Qué aporta de nuevo frente a lo que ya tenemos en el Kit"),
         Spacer(1, 4),
         Paragraph(
-            "La mayor parte del curso de Google Cloud Tech (introduccion a agentes, prompts y continuidad) ya esta "
+            "La mayor parte del curso de Google Cloud Tech (introducción a agentes, prompts y continuidad) ya está "
             "superada en este portal con <b>02. GAP Determinista</b>, <b>06. Roast Room</b>, <b>07. Verifica</b> y "
-            "<b>09. Relevo</b>. Sin embargo, si aporta <b>dos piezas utiles de referencia</b> para entornos corporativos "
-            "(y un tercer apoyo rapido en AI Studio):",
+            "<b>09. Relevo</b>. Sin embargo, sí aporta <b>dos piezas útiles de referencia</b> para entornos corporativos "
+            "(y un tercer apoyo rápido en AI Studio):",
             sb,
         ),
         box([
-            Paragraph("<b>A) MCP (Model Context Protocol) — Conexion controlada a fuentes reales:</b> Permite conectar Antigravity a herramientas de empresa (GitLab, Jira, Confluence, bases de datos o carpetas aprobadas) mediante un estandar unico y con permisos de solo lectura cuando proceda, evitando copiar y pegar ficheros a mano.", sl),
-            Paragraph("<b>B) Equipos con bucles y grafos (Patron Scout -&gt; Maker -&gt; Checker):</b> Formaliza como encadenar varios agentes: uno recopila evidencia, otro redacta el entregable y un tercero valida criterios; si falla una comprobacion, vuelve atras en bucle hasta cumplir el estandar o parar tras N intentos.", sl),
-            Paragraph("<b>C) AI Studio sin codigo (3 videos) — Maqueta rapida previa:</b> Util solo para validar un concepto o prototipo visual en 5 minutos antes de construirlo en local dentro de tu Kit de Empresa.", sl),
+            Paragraph("<b>A) MCP (Model Context Protocol) — Conexión controlada a fuentes reales:</b> Permite conectar Antigravity a herramientas de empresa (GitLab, Jira, Confluence, bases de datos o carpetas aprobadas) mediante un estándar único y con permisos de solo lectura cuando proceda, evitando copiar y pegar ficheros a mano.", sl),
+            Paragraph("<b>B) Equipos con bucles y grafos (Patrón Scout -&gt; Maker -&gt; Checker):</b> Formaliza cómo encadenar varios agentes: uno recopila evidencia, otro redacta el entregable y un tercero valida criterios; si falla una comprobación, vuelve atrás en bucle hasta cumplir el estándar o parar tras N intentos.", sl),
+            Paragraph("<b>C) AI Studio sin código (3 vídeos) — Maqueta rápida previa:</b> Útil solo para validar un concepto o prototipo visual en 5 minutos antes de construirlo en local dentro de tu Kit de Empresa.", sl),
         ]),
         Spacer(1, 7),
-        sec_bar("2. Cuando usarlo (y cuando NO hace falta)", bg="#ecfdf5", accent="#059669"),
+        sec_bar("2. Cuándo usarlo (y cuándo NO hace falta)", bg="#ecfdf5", accent="#059669"),
         Spacer(1, 4),
         box([
-            Paragraph("<b>Usar MCP</b> solo cuando el cliente/TI apruebe explicitamente la conexion (revisar antes <i>01. Seguridad y Lista de Revision NDA</i>) y necesites consultar siempre la misma fuente viva (tickets, docs, repos).", sl),
-            Paragraph("<b>Usar equipos / bucles multi-agente</b> en GAPs grandes o entregas criticas (varios documentos o modulos independientes) donde un solo turno pierde detalle.", sl),
+            Paragraph("<b>Usar MCP</b> solo cuando el cliente/TI apruebe explícitamente la conexión (revisar antes <i>01. Seguridad y Lista de Revisión NDA</i>) y necesites consultar siempre la misma fuente viva (tickets, docs, repos).", sl),
+            Paragraph("<b>Usar equipos / bucles multi-agente</b> en GAPs grandes o entregas críticas (varios documentos o módulos independientes) donde un solo turno pierde detalle.", sl),
             Paragraph("<b>NO hace falta</b> para tareas simples de 1 documento, ni para sustituir tu Core determinista: en esos casos basta un solo chat o una Skill directa.", sl),
         ], bg="#f0fdf4", border="#86efac"),
         Spacer(1, 7),
-        sec_bar("3. Prompt listo para disenar un flujo multi-agente seguro"),
+        sec_bar("3. Prompt listo para diseñar un flujo multi-agente seguro"),
         Spacer(1, 4),
         box([
             Paragraph("Copiar en Antigravity cuando quieras estructurar un encargo complejo:", spt),
             Paragraph(
-                "<i>Antes de ejecutar nada, disenanos un flujo corto de 3 roles para este encargo en "
-                "02_FUENTES_DATOS/: 1) Scout (extrae solo hechos verificables con ruta/pagina), "
+                "<i>Antes de ejecutar nada, diséñanos un flujo corto de 3 roles para este encargo en "
+                "02_FUENTES_DATOS/: 1) Scout (extrae solo hechos verificables con ruta/página), "
                 "2) Maker (genera el borrador en 03_INFORMES_SALIDA/) y 3) Checker (comprueba que cada cifra "
                 "y requisito tiene fuente; si falta algo, devuelve lista concreta para corregir en 1 sola vuelta). "
-                "Indica tambien si algun servidor MCP aprobado por TI evitaria trabajo manual.</i>",
+                "Indica también si algún servidor MCP aprobado por TI evitaría trabajo manual.</i>",
                 spb,
             ),
         ], bg="#f0f9ff", border="#7dd3fc"),
         Spacer(1, 7),
         box([
             Paragraph(
-                "<b>Nota de seguridad y continuidad:</b> Este documento es una guia de caso de uso adicional. "
+                "<b>Nota de seguridad y continuidad:</b> Este documento es una guía de caso de uso adicional. "
                 "<b>No modifica el Kit ZIP (12/12/2026) ni las reglas de gobernanza.</b> Antes de activar cualquier "
-                "servidor MCP corporativo, confirmar permisos de solo lectura y politicas NDA con TI.",
+                "servidor MCP corporativo, confirmar permisos de solo lectura y políticas NDA con TI.",
                 ParagraphStyle("Warn", fontName="Helvetica", fontSize=8.6, textColor=colors.HexColor("#78350f"), leading=12.0),
             ),
         ], bg="#fffbeb", border="#f59e0b"),
         Spacer(1, 6),
         Paragraph(
-            "Referencia del curso completo (Google Cloud Tech, 21 videos / 2 h 17 min): "
+            "Referencia del curso completo (Google Cloud Tech, 21 vídeos / 2 h 17 min): "
             "https://youtube.com/shorts/50vySx_Suks  |  Equivalencia futura en Amazon Kiro: MCP nativo + .kiro/steering/.",
             sf,
         ),
