@@ -2,7 +2,7 @@
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
 from reportlab.lib.units import mm
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
 from reportlab.lib.styles import ParagraphStyle
 
 BASE = (
@@ -17,7 +17,7 @@ def build():
         OUT, pagesize=A4,
         leftMargin=14 * mm, rightMargin=14 * mm,
         topMargin=12 * mm, bottomMargin=12 * mm,
-        title="Caso de Uso 11 - MCP y Orquestación Multi-Agente en Empresa",
+        title="Caso de Uso 11 - MCP (GitLab / Jira) y Orquestación Multi-Agente",
     )
     sk = ParagraphStyle("K", fontName="Helvetica-Bold", fontSize=8.3, textColor=colors.HexColor("#bae6fd"), leading=10.5)
     sh = ParagraphStyle("H", fontName="Helvetica-Bold", fontSize=15.0, textColor=colors.white, leading=18.5, spaceAfter=3)
@@ -52,26 +52,30 @@ def build():
         ]))
         return t
 
-    hero = Table([[[
-        Paragraph("ANTIGRAVITY PARA EMPRESA · CASO DE USO 11 · ACT. 22/12/2026 (CORE SIN CAMBIOS)", sk),
-        Spacer(1, 2),
-        Paragraph("MCP y Orquestación Multi-Agente (Bucles y Equipos)", sh),
-        Paragraph(
+    def hero_block(kicker, title, subtitle):
+        h = Table([[[
+            Paragraph(kicker, sk),
+            Spacer(1, 2),
+            Paragraph(title, sh),
+            Paragraph(subtitle, sp),
+        ]]], colWidths=[182 * mm])
+        h.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#0f172a")),
+            ("TOPPADDING", (0, 0), (-1, -1), 11),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 11),
+            ("LEFTPADDING", (0, 0), (-1, -1), 14),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 14),
+        ]))
+        return h
+
+    # ==================== PÁGINA 1 ====================
+    story = [
+        hero_block(
+            "ANTIGRAVITY PARA EMPRESA · CASO DE USO 11 · PÁG. 1/2 · ACT. 22/12/2026",
+            "MCP y Orquestación Multi-Agente (Bucles y Equipos)",
             "Resumen práctico del curso gratuito de Google Cloud Tech (21 vídeos / 2 h 17 min) "
             "aplicado al trabajo real de consultoría, sin tocar tu Kit ZIP ni tus reglas de gobernanza.",
-            sp,
         ),
-    ]]], colWidths=[182 * mm])
-    hero.setStyle(TableStyle([
-        ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#0f172a")),
-        ("TOPPADDING", (0, 0), (-1, -1), 12),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 12),
-        ("LEFTPADDING", (0, 0), (-1, -1), 14),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 14),
-    ]))
-
-    story = [
-        hero,
         Spacer(1, 7),
         sec_bar("1. Qué aporta de nuevo frente a lo que ya tenemos en el Kit"),
         Spacer(1, 4),
@@ -113,8 +117,8 @@ def build():
         box([
             Paragraph(
                 "<b>Nota de seguridad y continuidad:</b> Este documento es una guía de caso de uso adicional. "
-                "<b>No modifica el Kit ZIP (12/12/2026) ni las reglas de gobernanza.</b> Antes de activar cualquier "
-                "servidor MCP corporativo, confirmar permisos de solo lectura y políticas NDA con TI.",
+                "<b>No modifica el Kit ZIP (12/12/2026) ni las reglas de gobernanza.</b> Ver página 2 para el detalle "
+                "específico de <b>GitLab MCP</b> y <b>Jira MCP</b>.",
                 ParagraphStyle("Warn", fontName="Helvetica", fontSize=8.6, textColor=colors.HexColor("#78350f"), leading=12.0),
             ),
         ], bg="#fffbeb", border="#f59e0b"),
@@ -122,6 +126,66 @@ def build():
         Paragraph(
             "Referencia del curso completo (Google Cloud Tech, 21 vídeos / 2 h 17 min): "
             "https://youtube.com/shorts/50vySx_Suks  |  Equivalencia futura en Amazon Kiro: MCP nativo + .kiro/steering/.",
+            sf,
+        ),
+
+        # ==================== PÁGINA 2 ====================
+        PageBreak(),
+        hero_block(
+            "ANTIGRAVITY PARA EMPRESA · CASO DE USO 11 · PÁG. 2/2 · DETALLE CORPORATIVO",
+            "Integración MCP con GitLab y Jira (NO es automática)",
+            "Cómo pedir permiso a TI, qué puede consultar cada conector en solo lectura y qué límites "
+            "mantener para trabajar seguro bajo NDA.",
+        ),
+        Spacer(1, 7),
+        sec_bar("4. Aclaración clave: ni GitLab ni Jira se conectan solos"),
+        Spacer(1, 4),
+        Paragraph(
+            "Por seguridad corporativa, <b>no existe conexión automática</b> con Antigravity (ni con Amazon Kiro). "
+            "Se necesita: 1) autorización de TI/Seguridad, 2) un servidor MCP aprobado para cada herramienta y "
+            "3) un token personal revocable con <b>permisos mínimos de solo lectura</b>.",
+            sb,
+        ),
+        Spacer(1, 5),
+        sec_bar("5. GitLab MCP — Qué aporta y permisos recomendados", bg="#fff7ed", accent="#ea580c"),
+        Spacer(1, 4),
+        box([
+            Paragraph("<b>Qué puede consultar (solo lectura):</b> issues, Merge Requests (MR), comentarios de revisión, diffs de código, ramas y estado de pipelines CI/CD del proyecto asignado.", sl),
+            Paragraph("<b>Para qué sirve en consultoría:</b> revisar requisitos técnicos vs. código real, resumir MRs grandes y verificar qué cambios impactan en un GAP sin descargar archivos manualmente.", sl),
+            Paragraph("<b>Permiso mínimo recomendado:</b> token de acceso personal/proyecto con alcance <b>read_api</b> (y <b>read_repository</b> si procede). <b>Prohibido</b> habilitar push, merge o cierre automático de issues sin aprobación humana.", sl),
+        ], bg="#fff7ed", border="#fdba74"),
+        Spacer(1, 7),
+        sec_bar("6. Jira MCP — Qué aporta y permisos recomendados", bg="#eef2ff", accent="#4f46e5"),
+        Spacer(1, 4),
+        box([
+            Paragraph("<b>Qué puede consultar (solo lectura):</b> épicas, historias de usuario, criterios de aceptación, bugs, sprints y comentarios del proyecto concreto.", sl),
+            Paragraph("<b>Para qué sirve en consultoría:</b> cruzar cada historia de Jira contra la especificación funcional o informe GAP, detectar criterios incompletos y preparar listas de preguntas para el cliente.", sl),
+            Paragraph("<b>Permiso mínimo recomendado:</b> cuenta o token de <b>solo lectura</b> restringido a un único proyecto de Jira. <b>Prohibido</b> crear, editar, transicionar o cerrar tickets de forma automática.", sl),
+        ], bg="#eef2ff", border="#a5b4fc"),
+        Spacer(1, 7),
+        sec_bar("7. Checklist de 5 puntos para solicitarlo a TI / Seguridad", bg="#ecfdf5", accent="#059669"),
+        Spacer(1, 4),
+        box([
+            Paragraph("1) <b>Solo lectura al inicio:</b> empezar únicamente con lectura (read_api / viewer), nunca escritura.", sl),
+            Paragraph("2) <b>Alcance mínimo:</b> limitar el token a un único repositorio de GitLab y un único proyecto de Jira.", sl),
+            Paragraph("3) <b>Caducidad corta y revocable:</b> token con expiración (ej. 30–90 días) guardado en variables locales/gestor seguro, jamás dentro del código ni en Git.", sl),
+            Paragraph("4) <b>Lista blanca de servidores MCP:</b> confirmar con TI qué servidor oficial/corporativo está permitido instalar (GitLab / Atlassian Jira).", sl),
+            Paragraph("5) <b>Validación NDA y telemetría:</b> verificar con <i>01. Seguridad y Lista de Revisión NDA</i> que los datos leídos pueden procesarse con la licencia activa (cuenta corporativa/GCP vs. personal).", sl),
+        ], bg="#f0fdf4", border="#86efac"),
+        Spacer(1, 7),
+        box([
+            Paragraph(
+                "<b>Prompt rápido (cuando TI ya los haya conectado):</b> "
+                "<i>«Consulta en solo lectura la épica [ID] en Jira y el MR [ID] en GitLab. Contrasta sus criterios de "
+                "aceptación y devuelve una tabla con: Requisito | Estado | Evidencia exacta | Hueco detectado. No "
+                "modifiques ningún ticket ni rama.»</i>",
+                spb,
+            ),
+        ], bg="#f0f9ff", border="#7dd3fc"),
+        Spacer(1, 6),
+        Paragraph(
+            "Nota: En un futuro cambio a Amazon Kiro, el mismo principio se reutiliza con MCP nativo en solo lectura y "
+            "las reglas de .kiro/steering/ (cero cambios en el método GAP).",
             sf,
         ),
     ]
