@@ -1,1 +1,1 @@
-v1.5-empresa|2026-12-12|Ejemplo Primero + ZIP con Fecha + Lenguaje Claro
+v1.6-empresa|2026-12-23|Unificación, Helium, Escritura Segura, Privacidad MCP y Casos 01-09

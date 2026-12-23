@@ -1,5 +1,11 @@
 # HISTORIAL DE VERSIONES — ANTIGRAVITY EMPRESA & GITLAB
 
+## v1.6-empresa / Portal v2.1 (23/12/2026) — Sincronización Core + Escritura Segura + Privacidad MCP
+- Actualizados `core_vivo/AGENTS.md`, `GEMINI.md` y `VERSION_CORE_ANTIGRAVITY.txt` a **`v1.6-empresa`**.
+- Incorporadas las reglas de **unificación y cero solapes**, **aviso inteligente de modelo** (`Helium / Hydrogen` vs. `Neon / Orchestrator`), **cero instalaciones innecesarias**, **escritura segura de archivos** (Windows/Mac y nube) y **carpeta limpia (*Zero-Noise*)**.
+- Reforzada la sección de seguridad con **no activar *Turbo / Always proceed***, **no modificar `mcp_config.json` sin permiso de TI** y **permisos mínimos de solo lectura (`read_api`)** para MCP GitLab/Jira.
+- Sincronizada la referencia a los **9 casos de uso** del portal (`01–09`, incluyendo MCP GitLab/Jira, Multi-Agente y Gemini Live Duplex 1) y regenerado `WORKSPACE-ANTIGRAVITY-EMPRESA-2026-12-23.zip`.
+
 ## v1.2 (12/12/2026) — Seguridad por Niveles, Lenguaje Claro y Anonimizador Local
 - Reestructurada `01. SEGURIDAD_CONFIDENCIALIDAD_Y_LISTA_REVISION.pdf` y `01. SEGURIDAD_Y_LISTA_REVISION.html` en 3 niveles claros (Imprescindibles, Condicionales y Automáticos), aclarando que **SÍ** se puede conectar al GitLab privado de empresa y traduciendo todos los puntos a lenguaje no técnico.
 - Añadido anonimizador automático 100% local (`99_AUXILIAR_SISTEMA/anonimizar_documentos.py` + `diccionario_anonimizar.txt`) para `.docx`, `.txt`, `.md` y `.csv`.

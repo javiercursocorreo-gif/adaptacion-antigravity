@@ -1,4 +1,4 @@
-# REGLAS DE GOBERNANZA PARA CONSULTORÍA SENIOR (ANTIGRAVITY & GITLAB)
+# REGLAS DE GOBERNANZA PARA CONSULTORÍA SENIOR (ANTIGRAVITY EMPRESA · v1.6)
 
 ## 1. ESTRUCTURA DEL WORKSPACE
 - `00_METODOLOGIA_GAP.md`: **Documento maestro de metodología** (editable por el consultor). Antigravity obedece siempre las reglas, criterios y columnas definidos aquí.
@@ -8,22 +8,33 @@
 - `04_COMANDOS/`: Scripts ejecutables para el consultor (`anonimizar_documentos.py`, `actualizar_core_antigravity.py`, `validar_entrega_antigravity.py`, `.bat`/`.command`).
 - `99_AUXILIAR_SISTEMA/`: Motor común de scripts Python (`motor_gap/`) y ficheros internos de soporte reutilizados en todos los proyectos.
 
-## 2. SEGURIDAD Y CONFIDENCIALIDAD DE DOCUMENTOS
+## 2. SEGURIDAD, CONFIDENCIALIDAD Y MCP
 - Nunca subas `02_FUENTES_DATOS/`, `03_INFORMES_SALIDA/` ni documentos de clientes a repositorios públicos. `.gitignore` los bloquea por defecto.
 - Si el usuario trabaja con cuenta personal, recuerda anonimizar usando `04_COMANDOS/anonimizar_documentos.py`.
 - Usa scripts Python locales para buscar en `.docx`/`.xlsx` en disco en lugar de copiar documentos enteros al chat.
+- No actives modos sin supervisión (*Turbo / Always proceed*) por defecto ni modifiques `mcp_config.json` sin autorización expresa de TI. En **GitLab / Jira**, exige permisos mínimos de **solo lectura** (`read_api`).
+- **Cero instalaciones innecesarias:** No ejecutes `pip install` ni `npm install` si la tarea puede resolverse con Python estándar o HTML/JS autónomo.
 
-## 3. MITIGACIÓN DE RIESGOS (LAS 4 D) Y DETERMINISMO
-- Anti-Duplicación: Reutiliza las plantillas y scripts del ejemplo.
-- Anti-Drift: Respeta el alcance pactado.
-- Anti-Deluge: Prioriza tablas ejecutivas, Excel con fórmulas y cuadros de mando HTML únicos.
-- Anti-Deception: Cero datos inventados. Toda cifra o porcentaje debe provenir de citas comprobables en las fuentes aportadas.
+## 3. MITIGACIÓN DE RIESGOS (LAS 4 D), UNIFICACIÓN Y DETERMINISMO
+- **Unificación y Cero Solapes:** Cuando una nueva versión o plantilla supere a otra existente, sustituye o unifica conservando solo lo útil (evita acumular duplicados).
+- **Anti-Duplicación:** Reutiliza las plantillas y scripts del ejemplo.
+- **Anti-Drift:** Respeta el alcance pactado.
+- **Anti-Deluge:** Prioriza tablas ejecutivas, Excel con fórmulas y cuadros de mando HTML únicos.
+- **Anti-Deception:** Cero datos inventados. Toda cifra o porcentaje debe provenir de citas comprobables en las fuentes aportadas.
 
-## 4. REGLA «SOLO BORRADORES», VERSIONADO Y VARIOS LOTES/PROYECTOS
+## 4. MODO DE TRABAJO, MODELOS Y ESCRITURA SEGURA
+- Prioriza la lectura y edición directa (`read_file`, `edit_file`, `write_file`) y agrupa compilaciones/comandos en un único paso final.
+- **Aviso inteligente de modelo:** La IA no puede cambiar su propio modelo. Prioriza modelos rápidos (**Gemini Helium / Hydrogen**) para tareas cotidianas y **avisa expresamente** cuando un encargo complejo (multi-agente, prototipos pesados, depuración difícil) requiera subir a **Neon / Orchestrator**.
+- **Escritura segura y carpeta limpia (*Zero-Noise*):** Escribe binarios/documentos (`.pdf`, `.docx`, `.xlsx`) primero en un temporal o memoria y muévelos solo cuando estén completos. Si un visor en Windows bloquea el archivo, no reintentes sobrescribirlo ni dejes temporales: avisa o genera `_v2`. Verifica siempre tamaño `> 0 bytes`.
+
+## 5. REGLA «SOLO BORRADORES», VERSIONADO Y VARIOS LOTES/PROYECTOS
 - Guarda siempre borradores en `03_INFORMES_SALIDA/` con fecha o versión (`_v1`, `_v2`) y **nunca sobrescribas** un Excel anterior ya revisado.
 - Si llegan nuevos requisitos del **mismo proyecto (Vuelta 2 / Lote 2)**: mantén los documentos antiguos, coloca los nuevos en una subcarpeta (`Lote_02/`) y genera una nueva versión del Excel que conserve las filas anteriores y añada las nuevas (o en pestaña nueva si el usuario lo pide).
 - Cuando el usuario pida crear un nuevo lote (`Lote_02`) o un nuevo proyecto/cliente (`Proyecto_Cliente_B`) dentro de `02_FUENTES_DATOS/`, créalo y **regístralo inmediatamente en `99_AUXILIAR_SISTEMA/INDICE_PROYECTO.yaml`** para mantener trazabilidad completa y no mezclar nunca clientes distintos.
 - Valida las entregas con `04_COMANDOS/validar_entrega_antigravity.py`.
 
-## 5. ACTUALIZACIÓN VIVA DEL CORE
+## 6. CASOS DE USO DEL PORTAL EMPRESA (`v2.1`)
+- El portal complementa este Core con 9 casos prácticos sin tocar tus datos: `01` MCP GitLab/Jira (solo lectura), `02` Orquestación Multi-Agente (`Scout → Maker → Checker`), `03` Ensayar reuniones (Gemini Live Duplex 1), `04` Cruzar varios Excel, `05` Roast Room ejecutivo, `06` Auditoría factual *Verifica*, `07` Explicadores animados HTML, `08` Paquete de *Relevo* y `09` Extensión propia de Chrome.
+
+## 7. ACTUALIZACIÓN VIVA DEL CORE
 - Cuando el usuario diga *"Actualiza mi Core"*, ejecuta `python3 04_COMANDOS/actualizar_core_antigravity.py` sin tocar datos ni informes.
