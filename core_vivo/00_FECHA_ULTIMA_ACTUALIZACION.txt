@@ -1,0 +1,24 @@
+========================================================
+  ANTIGRAVITY EMPRESA — ESTADO DEL CORE
+========================================================
+Versión instalada: v1.6-empresa
+Fecha de última actualización: 23/12/2026
+
+Novedades incluidas en v1.6-empresa:
+- Unificación y cero solapes (sin duplicar plantillas).
+- Aviso inteligente de modelo (Helium / Hydrogen / Neon).
+- Cero instalaciones innecesarias y privacidad MCP (read_api).
+- Escritura segura de archivos (Windows/Mac) y Zero-Noise.
+- Referencia integrada a los 9 casos de uso del portal (01-09).
+
+CÓMO SABER SI ESTÁS AL DÍA:
+Compara la fecha de arriba con la que aparece en el portal
+de Antigravity Empresa. Si tu fecha es más antigua:
+1. Abre tu carpeta del workspace en Antigravity IDE.
+2. Escribe en el chat: Actualiza mi Core
+
+IMPORTANTE:
+Mantén la estructura original de carpetas (02_FUENTES_DATOS,
+03_INFORMES_SALIDA, 04_COMANDOS, 99_AUXILIAR_SISTEMA y .agents).
+Tus documentos e informes NUNCA se borran ni se sobrescriben.
+========================================================

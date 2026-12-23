@@ -1,5 +1,10 @@
 # HISTORIAL DE VERSIONES — ANTIGRAVITY EMPRESA & GITLAB
 
+## v1.6-empresa / Portal v2.2 (23/12/2026) — Guía Directa de Actualización + `00_FECHA_ULTIMA_ACTUALIZACION.txt`
+- Añadido `00_FECHA_ULTIMA_ACTUALIZACION.txt` al Core de Empresa, al actualizador y al ZIP `WORKSPACE-ANTIGRAVITY-EMPRESA-2026-12-23.zip`.
+- Creada la pantalla dedicada `ACTUALIZAR_KIT_EMPRESA.html` (sin botón suelto de script, cuadro verde claro, 3 pasos directos con `Actualiza mi Core` y aviso de estructura de carpetas).
+- Simplificada la tarjeta `04.` del portal `index.html` (`v2.2 · 23/12/2026`).
+
 ## v1.6-empresa / Portal v2.1 (23/12/2026) — Sincronización Core + Escritura Segura + Privacidad MCP
 - Actualizados `core_vivo/AGENTS.md`, `GEMINI.md` y `VERSION_CORE_ANTIGRAVITY.txt` a **`v1.6-empresa`**.
 - Incorporadas las reglas de **unificación y cero solapes**, **aviso inteligente de modelo** (`Helium / Hydrogen` vs. `Neon / Orchestrator`), **cero instalaciones innecesarias**, **escritura segura de archivos** (Windows/Mac y nube) y **carpeta limpia (*Zero-Noise*)**.

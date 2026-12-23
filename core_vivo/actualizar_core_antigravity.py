@@ -9,6 +9,7 @@ BASE_DIR = os.path.dirname(THIS_DIR) if os.path.basename(THIS_DIR) in ("04_COMAN
 AUX_DIR = os.path.join(BASE_DIR, "99_AUXILIAR_SISTEMA")
 
 ARCHIVOS_CORE = [
+    "00_FECHA_ULTIMA_ACTUALIZACION.txt",
     "AGENTS.md",
     "GEMINI.md",
     ".agents/skills/gobernanza/SKILL.md",
