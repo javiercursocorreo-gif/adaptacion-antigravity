@@ -1,1 +1,1 @@
-v1.6-empresa|2026-12-23|Unificación, Helium, Escritura Segura, Privacidad MCP y Casos 01-09
+v1.7-empresa|2026-12-24|Cero Submits, Contador Correlativo, Carteles en Rojo y Vigilante de Publicacion

@@ -1,4 +1,4 @@
-# REGLAS DE GOBERNANZA PARA CONSULTORÍA SENIOR (ANTIGRAVITY EMPRESA · v1.6)
+# REGLAS DE GOBERNANZA PARA CONSULTORÍA SENIOR (ANTIGRAVITY EMPRESA · v1.7)
 
 ## 1. ESTRUCTURA DEL WORKSPACE
 - `00_METODOLOGIA_GAP.md`: **Documento maestro de metodología** (editable por el consultor). Antigravity obedece siempre las reglas, criterios y columnas definidos aquí.
@@ -26,6 +26,9 @@
 - Prioriza la lectura y edición directa (`read_file`, `edit_file`, `write_file`) y agrupa compilaciones/comandos en un único paso final.
 - **Aviso inteligente de modelo:** La IA no puede cambiar su propio modelo. Prioriza modelos rápidos (**Gemini Helium / Hydrogen**) para tareas cotidianas y **avisa expresamente** cuando un encargo complejo (multi-agente, prototipos pesados, depuración difícil) requiera subir a **Neon / Orchestrator**.
 - **Escritura segura y carpeta limpia (*Zero-Noise*):** Escribe binarios/documentos (`.pdf`, `.docx`, `.xlsx`) primero en un temporal o memoria y muévelos solo cuando estén completos. Si un visor en Windows bloquea el archivo, no reintentes sobrescribirlo ni dejes temporales: avisa o genera `_v2`. Verifica siempre tamaño `> 0 bytes`.
+- **Protocolo Cero Submits (Terminal Externa):** Evita acciones que saquen botones de *Submit* o *Aprobar* en el chat; edita en silencio y agrupa compilaciones o `git push` en un único bloque de comando limpio para PowerShell / Terminal externa.
+- **Contador Correlativo y Carteles en Rojo:** Numera siempre cada bloque (`[COMANDO 01]`, `[COMANDO 02]`…), lleva registro del último emitido y enmárcalo dentro de la Terminal en rojo negrita (`printf '\033[1;31m... === [INICIO/FIN COMANDO XX: TÍTULO] ===\033[0m\n'` + `echo ""` al final; o `Write-Host -ForegroundColor Red` en PowerShell).
+- **Vigilante Automático de Publicación:** Tras cada `git push` hacia GitHub Pages / GitLab Pages, comprueba la URL pública cada 5 segundos (mostrando `5s · 10s · 15s…`, máx. 3 min) hasta confirmar el cambio publicado y avisa en verde (con notificación/sonido si está disponible).
 
 ## 5. REGLA «SOLO BORRADORES», VERSIONADO Y VARIOS LOTES/PROYECTOS
 - Guarda siempre borradores en `03_INFORMES_SALIDA/` con fecha o versión (`_v1`, `_v2`) y **nunca sobrescribas** un Excel anterior ya revisado.

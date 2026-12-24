@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>06. Terminal, «Cero Submits» y Comandos Numerados | Antigravity Empresa</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0b1120 75%);
+      color: #f8fafc; min-height: 100vh; padding: 28px 18px 60px; line-height: 1.55;
+    }
+    .wrap { max-width: 940px; margin: 0 auto; }
+    .back { display: inline-block; color: #38bdf8; text-decoration: none; font-weight: 800; font-size: 0.96rem; margin-bottom: 16px; }
+    .back:hover { text-decoration: underline; }
+    .hero {
+      background: rgba(15,23,42,0.92); border: 2px solid rgba(56,189,248,0.55);
+      border-radius: 20px; padding: 26px 24px; margin-bottom: 22px;
+    }
+    .badge {
+      display: inline-block; background: rgba(2,132,199,0.22); color: #bae6fd;
+      border: 1px solid rgba(56,189,248,0.5); padding: 4px 12px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 900; letter-spacing: 0.04em; margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(1.55rem, 3vw, 2.1rem); margin-bottom: 8px; }
+    .hero p { color: #cbd5e1; font-size: 0.98rem; }
+    .card {
+      background: rgba(30,41,59,0.94); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px; padding: 22px; margin-bottom: 18px;
+    }
+    .card h2 { font-size: 1.18rem; color: #fff; margin-bottom: 10px; }
+    .card p, .card li { color: #e2e8f0; font-size: 0.95rem; }
+    .card ol, .card ul { padding-left: 22px; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 10px; }
+    @media (max-width: 720px) { .split { grid-template-columns: 1fr; } }
+    .mini-box {
+      background: rgba(15,23,42,0.85); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px; padding: 14px;
+    }
+    .mini-box strong { display: block; margin-bottom: 6px; font-size: 0.98rem; color: #7dd3fc; }
+    .terminal-demo {
+      background: #020617; border: 1px solid rgba(255,255,255,0.18); border-radius: 12px;
+      padding: 14px 16px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem; line-height: 1.5; margin-top: 10px; overflow-x: auto;
+    }
+    .t-red { color: #f87171; font-weight: 800; }
+    .t-green { color: #4ade80; font-weight: 800; }
+    .t-gray { color: #cbd5e1; }
+    .prompt-pre {
+      background: #0b1220; border: 1px solid rgba(56,189,248,0.45); border-radius: 12px;
+      padding: 15px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85rem; line-height: 1.5; color: #e0f2fe; white-space: pre-wrap; margin-top: 10px;
+    }
+    .btn {
+      display: inline-block; padding: 11px 18px; border-radius: 10px; border: 1px solid #38bdf8;
+      background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; font-weight: 800;
+      font-size: 0.92rem; cursor: pointer; text-decoration: none; margin-top: 12px;
+    }
+    .btn:hover { filter: brightness(1.1); }
+    .tip { border-color: rgba(74,222,128,0.5); background: rgba(20,83,45,0.22); }
+    code { background: rgba(255,255,255,0.1); padding: 1px 6px; border-radius: 6px; font-size: 0.92em; color: #fde68a; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="index.html?v=20261224">← Volver al Portal Antigravity Empresa</a>
+
+    <div class="hero">
+      <div class="badge">BLOQUE 1 · 06 · PROTOCOLO OPERATIVO CORPORATIVO</div>
+      <h1>💻 Terminal, Método «Cero Submits» y Comandos Numerados</h1>
+      <p>Procedimiento operativo estándar para trabajar en entornos corporativos sin interrupciones, con <strong>trazabilidad completa</strong> en cada ejecución, <strong>contador correlativo</strong> y cero ventanas de confirmación en el chat.</p>
+    </div>
+
+    <div class="card">
+      <h2>1. Por qué aplicamos «Cero Submits» en consultoría</h2>
+      <ul>
+        <li><strong>Sin interrupciones:</strong> Antigravity edita y prepara los informes/archivos en silencio; no frena el trabajo pidiendo confirmaciones <em>Submit / Allow / Proceed</em> en mitad de cada paso.</li>
+        <li><strong>Control y auditoría:</strong> el consultor revisa de un vistazo el bloque único numerado antes de pegarlo en su Terminal externa (<code>PowerShell</code> en Windows o <code>Terminal</code> en Mac).</li>
+        <li><strong>Aislamiento de red/TI:</strong> los comandos de subida (<code>git push</code> a GitLab/GitHub) o compilación se ejecutan bajo el control directo del usuario con las credenciales de su sesión.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2. Cómo abrir la Terminal (Windows corporativo o Mac)</h2>
+      <div class="split">
+        <div class="mini-box">
+          <strong>🪟 Windows (PC corporativo)</strong>
+          <ol>
+            <li>Pulsa la tecla <strong>Inicio</strong>.</li>
+            <li>Escribe <strong><code>PowerShell</code></strong> (o <code>Terminal</code>) y pulsa <strong>Enter</strong>.</li>
+          </ol>
+        </div>
+        <div class="mini-box">
+          <strong>🍎 Mac</strong>
+          <ol>
+            <li>Pulsa <strong><code>Cmd + Espacio</code></strong>.</li>
+            <li>Escribe <strong><code>Terminal</code></strong> y pulsa <strong>Enter</strong>.</li>
+          </ol>
+        </div>
+      </div>
+      <p style="margin-top:10px; color:#cbd5e1; font-size:0.9rem;">También puedes abrirla dentro de Antigravity IDE con <em>Terminal → New Terminal</em> (<code>Ctrl + ñ</code>).</p>
+    </div>
+
+    <div class="card">
+      <h2>3. Estructura estándar de cada comando</h2>
+      <div class="terminal-demo">
+        <div class="t-red">=== [INICIO COMANDO 01: VALIDAR Y PUBLICAR ENTREGABLE] ===</div>
+        <div class="t-gray">Compilando informes / subiendo cambios a GitLab o GitHub...</div>
+        <div class="t-gray">Verificando publicación: 5s · 10s · 15s ·</div>
+        <div class="t-green">✅ LISTO: publicación verificada.</div>
+        <div class="t-red">=== [FIN COMANDO 01: VALIDAR Y PUBLICAR ENTREGABLE] (EXITOSO) ===</div>
+      </div>
+      <p style="margin-top:10px; font-size:0.9rem; color:#cbd5e1;"><strong>Contador correlativo:</strong> cada bloque lleva su número (<code>[COMANDO 01]</code>, <code>[COMANDO 02]</code>…) para identificar siempre la última orden emitida en sesiones largas. <strong>Vigilante:</strong> en publicaciones web (GitHub Pages / GitLab Pages), el contador <code>5s · 10s · 15s…</code> confirma automáticamente cuando ya está disponible.</p>
+    </div>
+
+    <div class="card">
+      <h2>4. Prompt para activar esta regla en tu Kit de Empresa (<code>AGENTS.md</code>)</h2>
+      <pre id="prompt-cero-emp" class="prompt-pre">Guarda estas reglas permanentes en mi archivo AGENTS.md (y GEMINI.md si existe):
+
+1. Protocolo Cero Submits: no ejecutes acciones que saquen botones de "Submit" o "Aprobar" en el chat. Edita los archivos en silencio y entrégame al final un único bloque de comando limpio para pegar en mi Terminal externa (PowerShell o Terminal).
+2. Contador correlativo de comandos: numera siempre cada bloque ([COMANDO 01], [COMANDO 02], ...) y lleva el registro del último emitido.
+3. Carteles en rojo negrita dentro de la Terminal: empieza y termina cada bloque con printf/Write-Host en rojo mostrando === [INICIO COMANDO XX: TÍTULO] === y === [FIN COMANDO XX: TÍTULO] (EXITOSO) === (dejando echo "" al final en zsh/bash).
+4. Vigilante de publicación: tras cada git push hacia GitHub Pages / GitLab Pages, verifica cada 5 segundos (mostrando 5s · 10s · 15s..., máx. 3 min) hasta confirmar el cambio publicado.
+5. Cero instalaciones externas: opera solo con herramientas nativas disponibles en el equipo corporativo.</pre>
+      <button type="button" class="btn" id="btn-copy-emp" onclick="copiarEmp()">📋 Copiar Prompt «Cero Submits» Empresa</button>
+    </div>
+
+    <div class="card tip">
+      <h2>¿Dudas o algún error en la Terminal?</h2>
+      <p>Si algún comando falla o se queda en un paso inesperado, <strong>pregúntale directamente a Antigravity diciéndole en qué punto te has quedado atascado</strong> (o pega el mensaje de error sin datos confidenciales) para que te guíe paso a paso.</p>
+      <div style="margin-top:14px;">
+        <a href="index.html?v=20261224" class="back" style="margin-bottom:0;">← Volver al Portal Antigravity Empresa</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function copiarEmp() {
+      const txt = document.getElementById('prompt-cero-emp').textContent;
+      const btn = document.getElementById('btn-copy-emp');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          btn.textContent = '✅ ¡Copiado!';
+          setTimeout(() => { btn.textContent = '📋 Copiar Prompt «Cero Submits» Empresa'; }, 2200);
+        });
+      }
+    }
+  </script>
+</body>
+</html>
