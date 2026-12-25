@@ -97,6 +97,22 @@
       <strong>✅ Protecciones ya activas automáticamente en el Kit (no tienes que hacer nada):</strong>
       bloqueo anti-subidas a Git de tus carpetas de fuentes e informes (<code>02_FUENTES_DATOS</code> y <code>03_INFORMES_SALIDA</code>), búsqueda local de párrafos en tu PC (sin tener que copiar documentos enteros al chat) y borradores verificados antes de entregar.
     </div>
+
+    <div class="card" style="margin-top:16px; border: 2px solid #22c55e; background: rgba(20,83,45,0.22);">
+      <h2 style="color:#86efac;">🔒 Privacidad Blindada: Las 5 Condiciones Obligatorias (Core v1.8 · 25/12/2026)</h2>
+      <p class="muted" style="color:#e2e8f0; margin-bottom:10px;">Ten muy en cuenta estas 5 reglas antes de analizar cualquier documento sensible o con NDA:</p>
+      <ol style="padding-left:20px; color:#e2e8f0; font-size:0.92rem; display:flex; flex-direction:column; gap:6px;">
+        <li><strong>Solo Antigravity (obligatorio):</strong> no uses Gemini web abierto para documentos confidenciales.</li>
+        <li><strong>Carpetas locales del Kit (obligatorio):</strong> trabaja siempre dentro de <code>02_FUENTES_DATOS/</code> y <code>03_INFORMES_SALIDA/</code> (bloqueadas por <code>.gitignore</code>).</li>
+        <li><strong>Telemetría en <code>off</code> (la haces tú):</strong> si usas cuenta personal, desactiva <em>Telemetry Level</em> en Ajustes antes de empezar.</li>
+        <li><strong>Anonimizado 100 % en local antes de leer:</strong> usa <code>core_vivo/anonimizar_pdf_local.py</code> (para PDF) o <code>04_COMANDOS/anonimizar_documentos.py</code> (para DOCX/TXT/CSV). <strong>No sube nada a Google ni a la nube</strong> (corre entero en tu ordenador). Si pides leer un PDF que no termine en <code>_anonimizado.pdf</code>, Antigravity se detendrá para recordártelo.</li>
+        <li><strong>Cero subidas manuales y solo <code>_anonimizado</code> (regla a fuego en el Core):</strong> el Core (<code>AGENTS.md</code> / <code>GEMINI.md</code>) prohíbe procesar o subir originales sensibles — únicamente copias anonimizadas.</li>
+      </ol>
+      <div style="margin-top:14px; padding:12px 14px; border-radius:10px; background:rgba(2,132,199,0.18); border:1px solid rgba(56,189,248,0.55); color:#e0f2fe; font-size:0.9rem;">
+        <strong style="color:#7dd3fc;">🕵️ Laboratorio de Privacidad Total (Diccionario Vivo):</strong>
+        en cada nuevo lote de requisitos o PDFs de cliente, revisa 5 s el archivo <code>*_anonimizado</code> en local. Si ves algún campo que no se haya ocultado (razón social, contrato, código interno…), <strong>NO pegues el valor real en el chat</strong>: dile a Antigravity únicamente el nombre de la etiqueta para añadirlo a <code>diccionario_anonimizar.txt</code> / <code>anonimizar_pdf_local.py</code> y repite la prueba en bucle hasta dejar el diccionario completo.
+      </div>
+    </div>
   </div>
 
   <script>

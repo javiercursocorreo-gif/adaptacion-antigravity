@@ -1,4 +1,4 @@
-# REGLAS DE GOBERNANZA PARA CONSULTORÍA SENIOR (ANTIGRAVITY EMPRESA · v1.7)
+# REGLAS DE GOBERNANZA PARA CONSULTORÍA SENIOR (ANTIGRAVITY EMPRESA · v1.8)
 
 ## 1. ESTRUCTURA DEL WORKSPACE
 - `00_METODOLOGIA_GAP.md`: **Documento maestro de metodología** (editable por el consultor). Antigravity obedece siempre las reglas, criterios y columnas definidos aquí.
@@ -14,6 +14,13 @@
 - Usa scripts Python locales para buscar en `.docx`/`.xlsx` en disco en lugar de copiar documentos enteros al chat.
 - No actives modos sin supervisión (*Turbo / Always proceed*) por defecto ni modifiques `mcp_config.json` sin autorización expresa de TI. En **GitLab / Jira**, exige permisos mínimos de **solo lectura** (`read_api`).
 - **Cero instalaciones innecesarias:** No ejecutes `pip install` ni `npm install` si la tarea puede resolverse con Python estándar o HTML/JS autónomo.
+- **PRIVACIDAD BLINDADA (5 CONDICIONES OBLIGATORIAS · CORE v1.8):**
+  1. **Solo Antigravity** (no Gemini web abierto) para documentos con datos privados o NDA.
+  2. **Carpetas locales del Kit** (`02_FUENTES_DATOS/`, `03_INFORMES_SALIDA/`) bloqueadas por `.gitignore`.
+  3. **`Telemetry Level → off`** (verificado por el consultor si usa cuenta personal).
+  4. **Anonimizado 100 % en local antes de leer (`anonimizar_pdf_local.py` para PDF / `anonimizar_documentos.py` para DOCX/TXT/CSV):** no sube nada a Google ni a la nube. **Regla de freno:** si el usuario pide leer un PDF sensible/NDA que NO termine en `_anonimizado.pdf`, **detente y recuérdale pasarlo primero por el anonimizador local** (salvo confirmación expresa de que son datos ficticios).
+  5. **Cero subidas manuales y solo `_anonimizado` (regla a fuego):** nunca subir originales privados a GitHub/nube; solo se procesa o publica la copia `*_anonimizado`.
+  6. **Diccionario vivo en bucle (Privacidad Total):** antes de procesar cada nuevo lote de requisitos o PDFs de cliente, recuerda al consultor comprobar 5 s la copia `*_anonimizado`. Si aparece alguna etiqueta nueva sin ocultar (razón social, contrato, CUPS, código interno…), añádela a `diccionario_anonimizar.txt` / `anonimizar_pdf_local.py` **pidiendo solo el nombre de la etiqueta** (sin leer el valor real) y repite la prueba local hasta dejarlo limpio.
 
 ## 3. MITIGACIÓN DE RIESGOS (LAS 4 D), UNIFICACIÓN Y DETERMINISMO
 - **Unificación y Cero Solapes:** Cuando una nueva versión o plantilla supere a otra existente, sustituye o unifica conservando solo lo útil (evita acumular duplicados).

@@ -1,1 +1,1 @@
-v1.7-empresa|2026-12-24|Cero Submits, Contador Correlativo, Carteles en Rojo y Vigilante de Publicacion
+v1.8-empresa|2026-12-25|Privacidad Blindada (5 Condiciones Obligatorias), Freno Anti-Originales y anonimizar_pdf_local.py
