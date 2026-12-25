@@ -1,1 +1,1 @@
-v1.8-empresa|2026-12-25|Privacidad Blindada (5 Condiciones Obligatorias), Freno Anti-Originales y anonimizar_pdf_local.py
+v1.9-empresa|2026-12-25|Auditoria Red Team Neon: nombre ciego doc_anon, Boveda, doble clic, CIF/CUPS, Self-Check y linea roja NDA

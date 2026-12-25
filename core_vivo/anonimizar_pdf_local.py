@@ -1,28 +1,35 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-anonimizar_pdf_local.py
+anonimizar_pdf_local.py (Core v1.9 · 25/12/2026)
 Anonimizador de PDF 100% LOCAL (sin internet, sin IA, sin pip install).
 
-Cómo extrae texto de un PDF real sin instalar nada:
-  1) En macOS: usa PDFKit nativo de Apple (vía osascript -l JavaScript).
-  2) Si existe 'pdftotext' (Mac/Linux/Windows): lo usa como alternativa.
-  3) Fallback puro Python (zlib) para PDFs simples sin fuentes complejas.
-
-Luego oculta DNI/NIE, IBAN, tarjetas, teléfonos, correos y cualquier palabra
-de un diccionario local (diccionario_anonimizar.txt o --palabras), y genera
-un NUEVO archivo '<nombre>_anonimizado.pdf' sin modificar el original.
+Novedades v1.9 (tras auditoría Red Team Gemini Neon):
+  - Salida ciega obligatoria: doc_anon_YYYYMMDD_XXXX.pdf (sin stem original ni en nombre ni en cabecera).
+  - Extracción en cascada: macOS PDFKit -> Windows PowerShell/Word COM -> pdftotext -> Python zlib.
+  - Normalización NFC + 2ª pasada insensible a tildes (caza apellidos/nombres de >=3 letras).
+  - Etiquetas multilínea (ej. Paciente:\nAPELLIDOS, NOMBRE).
+  - Nuevos patrones ES: DNI/NIE con puntos/guiones, CIF, CUPS, NAF/SS, CCC, tarjeta 16 dígitos,
+    IBAN case-insensitive, fechas numéricas <2010 sin etiqueta, médicos/colegiados, C.P.+ciudad.
+  - Self-Check posterior con semáforo ([VERDE]/[ÁMBAR]/[ROJO]) SIN volcar datos reales en stdout.
 """
 
 import os
 import re
 import sys
 import zlib
+import secrets
 import shutil
 import textwrap
+import datetime
 import subprocess
 import argparse
 import unicodedata
+
+
+def strip_accents(s: str) -> str:
+    nfkd = unicodedata.normalize("NFKD", s)
+    return "".join(ch for ch in nfkd if not unicodedata.combining(ch))
 
 
 def extract_with_macos_pdfkit(pdf_path: str) -> str:
@@ -42,6 +49,36 @@ def extract_with_macos_pdfkit(pdf_path: str) -> str:
         res = subprocess.run(
             ["osascript", "-l", "JavaScript", "-e", jxa, os.path.abspath(pdf_path)],
             capture_output=True, text=True, timeout=30
+        )
+        if res.returncode == 0 and res.stdout.strip():
+            return res.stdout
+    except Exception:
+        pass
+    return ""
+
+
+def extract_with_windows_word_com(pdf_path: str) -> str:
+    if sys.platform != "win32" or not shutil.which("powershell"):
+        return ""
+    ps = (
+        "$p = $args[0];"
+        "$w = $null; $d = $null;"
+        "try {"
+        "  $w = New-Object -ComObject Word.Application;"
+        "  $w.Visible = $false; $w.DisplayAlerts = 0;"
+        "  $d = $w.Documents.Open($p, $false, $true, $false);"
+        "  $t = $d.Content.Text;"
+        "  [Console]::OutputEncoding = [System.Text.Encoding]::UTF8;"
+        "  Write-Output $t;"
+        "} catch {} finally {"
+        "  if ($d) { $d.Close($false) };"
+        "  if ($w) { $w.Quit() };"
+        "}"
+    )
+    try:
+        res = subprocess.run(
+            ["powershell", "-NoProfile", "-Command", ps, os.path.abspath(pdf_path)],
+            capture_output=True, text=True, timeout=45
         )
         if res.returncode == 0 and res.stdout.strip():
             return res.stdout
@@ -95,16 +132,31 @@ def extract_with_pure_python(pdf_path: str) -> str:
 
 
 def extract_pdf_text(pdf_path: str):
-    txt = extract_with_macos_pdfkit(pdf_path)
-    if len(txt.strip()) >= 30:
-        return unicodedata.normalize("NFC", txt), "macOS PDFKit (nativo)"
-    txt = extract_with_pdftotext(pdf_path)
-    if len(txt.strip()) >= 30:
-        return unicodedata.normalize("NFC", txt), "pdftotext"
-    txt = extract_with_pure_python(pdf_path)
-    if len(txt.strip()) >= 30:
-        return unicodedata.normalize("NFC", txt), "Python zlib (básico)"
+    for fn, name in [
+        (extract_with_macos_pdfkit, "macOS PDFKit (nativo)"),
+        (extract_with_windows_word_com, "Windows Word COM (nativo)"),
+        (extract_with_pdftotext, "pdftotext"),
+        (extract_with_pure_python, "Python zlib (básico)"),
+    ]:
+        txt = fn(pdf_path)
+        if len(txt.strip()) >= 30:
+            return unicodedata.normalize("NFC", txt), name
     return "", "ninguno"
+
+
+def build_accent_insensitive_pattern(token: str) -> str:
+    """Construye un patrón regex que coincide con o sin tildes en vocales/ñ."""
+    vowel_map = {
+        "a": "[aáàäâAÁÀÄÂ]", "e": "[eéèëêEÉÈËÊ]", "i": "[iíìïîIÍÌÏÎ]",
+        "o": "[oóòöôOÓÒÖÔ]", "u": "[uúùüûUÚÙÜÛ]", "n": "[nñNÑ]",
+    }
+    parts = []
+    for ch in strip_accents(token).lower():
+        if ch in vowel_map:
+            parts.append(vowel_map[ch])
+        else:
+            parts.append(re.escape(ch))
+    return "".join(parts)
 
 
 def anonymize_text(text: str, custom_words: list):
@@ -116,80 +168,90 @@ def anonymize_text(text: str, custom_words: list):
         if n:
             counts[label] = counts.get(label, 0) + n
 
-    apply("IBAN", r"\b[A-Z]{2}\d{2}[\s-]?(?:\d{4}[\s-]?){4,6}\d{0,4}\b", "[IBAN OCULTO]")
+    # 1. Identificadores universales y españoles
+    apply("IBAN", r"\b[A-Za-z]{2}\d{2}[\s-]?(?:\d{4}[\s-]?){4,6}\d{0,4}\b", "[IBAN OCULTO]", flags=re.I)
+    apply("CUPS", r"\bES\d{16}[A-Za-z]{2}(?:\d[A-Za-z])?\b", "[CUPS OCULTO]", flags=re.I)
+    apply("CCC", r"\b\d{4}[\s-]\d{4}[\s-]\d{2}[\s-]\d{10}\b", "[CUENTA CCC OCULTA]")
     apply("Tarjeta", r"\b(?:\d{4}[\s-]){3}\d{4}\b", "[TARJETA OCULTA]")
-    apply("NIE", r"\b[XYZxyz]\d{7}[A-Za-z]\b", "[NIE OCULTO]")
-    apply("DNI", r"\b\d{8}[-\s]?[A-Za-z]\b", "[DNI OCULTO]")
+    apply("Tarjeta 16d", r"(?<!\d)\d{16}(?!\d)", "[TARJETA OCULTA]")
+    apply("NAF/SS", r"\b\d{2}[\s/\-]\d{7,8}[\s/\-]\d{2}\b", "[NAF/SS OCULTO]")
+    apply("NIE", r"\b[XYZxyz][-\s.]?\d{7}[-\s.]?[A-Za-z]\b", "[NIE OCULTO]")
+    apply("DNI", r"\b\d{1,2}[.\s]?\d{3}[.\s]?\d{3}[-\s]?[A-Za-z]\b", "[DNI OCULTO]")
+    apply("CIF", r"\b[A-HJNPQRSUVW][.\-\s]?\d{7}[.\-\s]?[0-9A-J]\b", "[CIF OCULTO]")
     apply("Correo", r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", "[CORREO OCULTO]")
-    apply("Teléfono", r"(?:\+34[\s-]?)?\b[6789]\d{2}[\s.-]?\d{3}[\s.-]?\d{3}\b", "[TELÉFONO OCULTO]")
-    apply("Teléfono", r"(?:\+34[\s-]?)?\b[6789]\d{2}[\s.-]?\d{2}[\s.-]?\d{2}[\s.-]?\d{2}\b", "[TELÉFONO OCULTO]")
+    apply("Teléfono", r"(?:\+34[\s.-]?)?\b[6789]\d{2}[\s.-]?\d{3}[\s.-]?\d{3}\b", "[TELÉFONO OCULTO]")
+    apply("Teléfono", r"(?:\+34[\s.-]?)?\b[6789]\d{2}[\s.-]?\d{2}[\s.-]?\d{2}[\s.-]?\d{2}\b", "[TELÉFONO OCULTO]")
 
-    # Etiquetas habituales en informes médicos españoles (Sanitas, hospitales, seguros)
-    # Ocultan automáticamente el valor que va después de la etiqueta hasta fin de línea o separador
+    # 2. Etiquetas habituales en informes médicos, facturas y contratos (acepta salto de línea tras ':')
     label_rules = [
         ("Nombre/Paciente",
-         r"(?im)((?:paciente|nombre\s+y\s+apellidos|apellidos\s+y\s+nombre|nombre|apellidos|titular|asegurad[oa]|solicitante)\s*[:.]\s*)([^\n;|]+)"),
+         r"(?im)((?:paciente|nombre\s+y\s+apellidos|apellidos\s+y\s+nombre|nombre|apellidos|titular|asegurad[oa]|solicitante|cliente|raz[oó]n\s+social)\s*[:.]\s*\r?\n?\s*)([^\n;|]{2,80})"),
+        ("Médico/Colegiado",
+         r"(?im)((?:dr\.?|dra\.?|doctor(?:a)?|facultativo|firmado\s+por|directora?\s+t[eé]cnica?|colegiad[oa]|n[º°o\.]*\s*col\.?|m[eé]dico\s+responsable)\s*[:.]?\s*)([^\n;|]{2,65})"),
         ("Fecha nacimiento",
-         r"(?im)((?:fecha\s+de\s+nacimiento|f\.?\s*nac\.?|f\.?\s*nacimiento|nacim\.?|nacimiento|f\.?n\.?)\s*[:.]\s*)(\d{1,2}[/\-.]\d{1,2}[/\-.]\d{2,4}|\d{1,2}\s+de\s+[a-záéíóú]+\s+de\s+\d{4})"),
+         r"(?im)((?:fecha\s+de\s+nacimiento|f\.?\s*nac\.?|f\.?\s*nacimiento|nacim\.?|nacimiento|f\.?n\.?)\s*[:.]\s*\r?\n?\s*)(\d{1,2}[/\-.]\d{1,2}[/\-.]\d{2,4}|\d{1,2}[/\-.](?:ene|feb|mar|abr|may|jun|jul|ago|sep|sept|oct|nov|dic)[/\-.]\d{2,4}|\d{1,2}\s+de\s+[a-záéíóú]+\s+de\s+\d{4})"),
         ("Domicilio/Dirección",
-         r"(?im)((?:domicilio|direcci[oó]n|residencia|calle|c\.?p\.?|c[oó]digo\s+postal)\s*[:.]\s*)([^\n;|]+)"),
+         r"(?im)((?:domicilio|direcci[oó]n|residencia|calle|c\.?p\.?|c[oó]digo\s+postal|suministro|punto\s+de\s+suministro)\s*[:.]\s*\r?\n?\s*)([^\n;|]{2,80})"),
         ("Dirección postal",
-         r"(?im)\b((?:C/|CL\.?|CALLE|AV\.?|AVDA\.?|AVENIDA|PZA\.?|PLAZA|Pº|PASEO)\s+[A-ZÁÉÍÓÚÑ][^,\n]{2,55})"),
-        ("Póliza/Historia",
-         r"(?im)((?:n[º°o\.]*\s*p[oó]liza|p[oó]liza|n\.?\s*h\.?\s*c\.?|nhc|n[º°o\.]*\s*historia(?:\s+cl[ií]nica)?|historia\s+cl[ií]nica|n[º°o\.]*\s*tarjeta|sip|cip|nass|n[º°o\.]*\s*ss|seguridad\s+social)\s*[:.]\s*)([A-Za-z0-9\-/ ]{3,35})"),
-        ("Edad/Sexo etiqueta",
+         r"(?im)\b((?:C/|CL\.?|CALLE|AV\.?|AVDA\.?|AVENIDA|PZA\.?|PLAZA|Pº|PASEO|TRAV\.?|CTRA\.?)\s+[A-ZÁÉÍÓÚÑ][^,\n]{2,55})"),
+        ("CP+Ciudad",
+         r"\b(?:0[1-9]|[1-4]\d|5[0-2])\d{3}\s+[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s\-]{2,26}\b"),
+        ("Centro/Clínica",
+         r"(?im)\b((?:centro\s+m[eé]dico|cl[ií]nica|hospital\s+(?:universitario\s+)?)[A-ZÁÉÍÓÚÑ][^,\n;|]{2,45})"),
+        ("Póliza/Contrato/Historia",
+         r"(?im)((?:n[º°o\.]*\s*p[oó]liza|p[oó]liza|n[º°o\.]*\s*contrato|contrato|n[º°o\.]*\s*cliente|n[º°o\.]*\s*factura|n\.?\s*h\.?\s*c\.?|nhc|n[º°o\.]*\s*historia(?:\s+cl[ií]nica)?|historia\s+cl[ií]nica|n[º°o\.]*\s*tarjeta|sip|cip|nass|naf|n[º°o\.]*\s*ss|seguridad\s+social)\s*[:.]\s*\r?\n?\s*)([A-Za-z0-9\-/ ]{3,38})"),
+        ("Edad",
          r"(?im)((?:edad)\s*[:.]\s*)(\d{1,3}\s*a[nñ]os?|\d{1,3})"),
     ]
     captured_names = set()
     for label, pat in label_rules:
-        if label == "Dirección postal":
-            apply(label, pat, "[DOMICILIO OCULTO]")
+        if label in ("Dirección postal", "CP+Ciudad", "Centro/Clínica"):
+            apply(label, pat, f"[{label.upper()} OCULTO]")
         else:
             def _sub(m, lbl=label):
                 val = m.group(2).strip()
+                if val.startswith("[") and "OCULT" in val:
+                    return m.group(0)
                 if lbl == "Nombre/Paciente" and len(val) >= 3:
                     captured_names.add(val)
                 counts[lbl] = counts.get(lbl, 0) + 1
                 return f"{m.group(1)}[{lbl.upper()} OCULTO]"
             text = re.sub(pat, _sub, text)
 
-    # Segunda pasada automática: ocultar el nombre/apellidos aprendidos de la portada
-    # en TODAS las cabeceras, pies y repeticiones sin etiqueta del resto de páginas.
+    # 3. Segunda pasada automática insensible a tildes (caza cabeceras/pies sin etiqueta, incluso tokens >= 3 letras)
     stop_tokens = {
-        "del", "los", "las", "san", "sta", "don", "dña", "dna", "dra", "sra",
+        "del", "los", "las", "san", "sta", "don", "dna", "dra", "sra", "srs",
         "por", "con", "sin", "para", "como", "desde", "hasta", "fecha", "edad",
-        "sexo", "varon", "varón", "mujer", "hombre", "paciente", "nombre", "apellidos",
-        "riesgo", "debe", "deben", "medico", "médico", "medica", "médica", "centro",
-        "clinica", "clínica", "hospital", "laboratorio", "analisis", "análisis",
-        "muestra", "entidad", "procedencia", "bajo", "alto", "elevado", "moderado",
-        "normal", "valor", "hallado", "referencia", "total", "control", "lipídico",
-        "lipidico", "sangre", "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago",
-        "sep", "sept", "oct", "nov", "dic", "enero", "febrero", "marzo", "abril",
-        "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+        "sexo", "varon", "mujer", "hombre", "paciente", "nombre", "apellidos",
+        "riesgo", "debe", "deben", "medico", "medica", "centro", "clinica",
+        "hospital", "laboratorio", "analisis", "muestra", "entidad", "procedencia",
+        "bajo", "alto", "elevado", "moderado", "normal", "valor", "hallado",
+        "referencia", "total", "control", "lipidico", "sangre", "datos", "toma",
+        "pag", "espana", "madrid", "calle", "cliente", "titular", "factura",
+        "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "sept",
+        "oct", "nov", "dic", "enero", "febrero", "marzo", "abril", "mayo",
+        "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+        "hdl", "ldl", "got", "gpt", "ggt", "ldh", "vcm", "hcm", "rdw", "vpm", "ast", "alt",
     }
     auto_tokens = set()
     for full in captured_names:
-        # Si viene como "APELLIDO1 APELLIDO2, NOMBRE" o separado por espacios
         cleaned = re.sub(r"\s{2,}", " ", full).strip(" .,;:")
         if len(cleaned) >= 4:
             auto_tokens.add(cleaned)
-        # También cualquier combinación invertida "Nombre Apellido1 Apellido2"
         if "," in cleaned:
             parts = [p.strip() for p in cleaned.split(",", 1)]
             if len(parts) == 2 and parts[0] and parts[1]:
                 auto_tokens.add(f"{parts[1]} {parts[0]}")
-        # Tokens individuales >= 4 letras (evita meses/siglas de 3 letras como Oct, Ene, CV)
-        for tok in re.findall(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{4,}", cleaned):
-            if tok.lower() not in stop_tokens:
+        for tok in re.findall(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{3,}", cleaned):
+            if strip_accents(tok).lower() not in stop_tokens:
                 auto_tokens.add(tok)
 
     for tok in sorted(auto_tokens, key=len, reverse=True):
-        # Límite de palabra para no destrozar palabras médicas más largas
-        pat_tok = r"(?<![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])" + re.escape(tok) + r"(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])"
+        tok_pat = build_accent_insensitive_pattern(tok)
+        pat_tok = r"(?<![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])" + tok_pat + r"(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])"
         apply("Nombre repetido (cabecera/pie)", pat_tok, "[NOMBRE OCULTO]", flags=re.I)
 
-    # Fechas de nacimiento tipo "13/Ene/1959" sin etiqueta (solo años anteriores a 2010
-    # para no ocultar la fecha reciente de la propia analítica, ej. "5/Oct/2026")
+    # 4. Fechas de nacimiento sin etiqueta (texto o numérica) solo si año < 2010
     def _sub_dob(m):
         year = int(m.group(2))
         if year < 2010:
@@ -201,17 +263,53 @@ def anonymize_text(text: str, custom_words: list):
         r"\b(\d{1,2}[/\-.](?:Ene|Feb|Mar|Abr|May|Jun|Jul|Ago|Sep|Sept|Oct|Nov|Dic)[/\-.](19\d{2}|200\d))\b",
         _sub_dob, text, flags=re.I
     )
+    text = re.sub(
+        r"\b(\d{1,2}[/\-.]\d{1,2}[/\-.](19\d{2}|200\d))\b",
+        _sub_dob, text
+    )
 
-    # Fechas con etiqueta sin dos puntos (ej. "Fecha nacimiento 12/03/1958")
-    apply("Fecha nacimiento",
-          r"(?i)(fecha\s+(?:de\s+)?nacimiento\s+)(\d{1,2}[/\-.]\d{1,2}[/\-.]\d{2,4})",
-          r"\1[FECHA NACIMIENTO OCULTA]")
-
+    # 5. Diccionario local personalizado (insensible a tildes)
     words = sorted({w.strip() for w in custom_words if w.strip()}, key=len, reverse=True)
     for w in words:
-        apply("Personalizado", re.escape(w), "[DATO OCULTO]", flags=re.I)
+        w_pat = build_accent_insensitive_pattern(w)
+        apply("Diccionario local", w_pat, "[DATO OCULTO]", flags=re.I)
 
     return text, counts
+
+
+def self_check_residual(clean_text: str):
+    """
+    Auditor post-limpieza (Self-Check). Devuelve nivel y lista de alertas
+    SIN incluir jamás el valor real del posible dato sensible.
+    """
+    alerts = []
+    # Secuencias numéricas largas (posibles pólizas, NHC, NAF, cuentas no estándar)
+    long_nums = re.findall(r"(?<!\d)\d{7,}(?!\d)", clean_text)
+    if long_nums:
+        alerts.append(f"Secuencias numéricas largas (>=7 dígitos): {len(long_nums)}")
+
+    # Etiquetas gatillo que no vayan seguidas de [... OCULT...]
+    trig = re.findall(
+        r"(?im)\b(?:paciente|titular|nif|cif|dni|nie|cups|poliza|p[oó]liza|calle|domicilio|dr\.|dra\.)\s*[:.]?\s*(?!\[)",
+        clean_text
+    )
+    if trig:
+        alerts.append(f"Etiquetas sensibles sin marcador [OCULTO] inmediato: {len(trig)}")
+
+    # Bloques residuales en MAYÚSCULAS de 2-3 palabras (posibles nombres propios / calles)
+    upper_names = re.findall(r"\b[A-ZÁÉÍÓÚÑ]{3,}\s+[A-ZÁÉÍÓÚÑ]{3,}(?:\s+[A-ZÁÉÍÓÚÑ]{3,})?\b", clean_text)
+    ignore_upper = {"ANALISIS DE SANGRE", "SERIE ROJA", "SERIE BLANCA", "SERIE PLAQUETAR", "INDICES DE ATEROGENICIDAD", "DOCUMENTO ANONIMIZADO"}
+    upper_hits = [u for u in upper_names if strip_accents(u).upper() not in ignore_upper and "OCULT" not in u]
+    if upper_hits:
+        alerts.append(f"Bloques en MAYÚSCULAS a revisar manualmente: {len(upper_hits)}")
+
+    if len(long_nums) >= 2 or len(trig) >= 2:
+        level = "ROJO"
+    elif alerts:
+        level = "ÁMBAR"
+    else:
+        level = "VERDE"
+    return level, alerts
 
 
 def pdf_escape(text: str) -> str:
@@ -226,7 +324,8 @@ def pdf_escape(text: str) -> str:
     return out.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")
 
 
-def write_clean_pdf(out_path: str, title: str, body_text: str):
+def write_clean_pdf(out_path: str, body_text: str):
+    """Genera un PDF limpio con cabecera CIEGA (jamás incluye el nombre original del archivo)."""
     W, H = 595.28, 841.89
     M = 40
     size = 9.0
@@ -249,7 +348,7 @@ def write_clean_pdf(out_path: str, title: str, body_text: str):
         buf = []
         buf.append("0.06 0.09 0.16 rg 0 %.2f %.2f 44 re f\n" % (H - 44, W))
         buf.append("1 1 1 rg BT /F2 11 Tf %.2f %.2f Td (%s) Tj ET\n" % (
-            M, H - 27, pdf_escape(f"DOCUMENTO ANONIMIZADO EN LOCAL - {title} (Pag. {idx}/{len(pages_lines)})")
+            M, H - 27, pdf_escape(f"DOCUMENTO ANONIMIZADO EN LOCAL (Pag. {idx}/{len(pages_lines)})")
         ))
         buf.append("0.12 0.16 0.23 rg\n")
         y = H - 64
@@ -258,7 +357,7 @@ def write_clean_pdf(out_path: str, title: str, body_text: str):
                 buf.append("BT /F1 %.2f Tf %.2f %.2f Td (%s) Tj ET\n" % (size, M, y, pdf_escape(ln)))
             y -= lead
         buf.append("0.45 0.50 0.58 rg BT /F1 7.2 Tf %.2f 20 Td (%s) Tj ET\n" % (
-            M, pdf_escape("Procesado 100% en local sin enviar datos a internet. Revisa visualmente antes de compartir.")
+            M, pdf_escape("Privacidad Reforzada (Core v1.9) · Procesado 100% en local. Revisa 5 segundos antes de usar con IA.")
         ))
         page_streams.append("".join(buf))
 
@@ -294,15 +393,14 @@ def write_clean_pdf(out_path: str, title: str, body_text: str):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Anonimizador local de PDF (100% offline)")
+    ap = argparse.ArgumentParser(description="Anonimizador local de PDF v1.9 (100% offline)")
     ap.add_argument("pdf", help="Ruta al archivo PDF original")
-    ap.add_argument("--palabras", default="", help="Palabras extra a ocultar separadas por comas")
-    ap.add_argument("--salida", default="", help="Carpeta de salida (por defecto ANONIMIZADOS/ junto al PDF)")
+    ap.add_argument("--salida", default="", help="Carpeta de salida (por defecto ENTRADA_ANONIMIZADA/ o ANONIMIZADOS/)")
     args = ap.parse_args()
 
     src = os.path.abspath(args.pdf)
     if not os.path.isfile(src):
-        print(f"ERROR: No existe el archivo: {src}")
+        print("ERROR: No se encuentra el archivo PDF indicado.")
         sys.exit(1)
 
     text, method = extract_pdf_text(src)
@@ -311,32 +409,37 @@ def main():
         print("Plan B: si es papel, tapa la cabecera con un papelito antes de hacer la foto.")
         sys.exit(2)
 
-    custom = [w for w in args.palabras.split(",") if w.strip()]
-    dict_file = os.path.join(os.path.dirname(src), "diccionario_anonimizar.txt")
-    if os.path.isfile(dict_file):
-        with open(dict_file, "r", encoding="utf-8", errors="ignore") as f:
-            for ln in f:
-                ln = ln.strip()
-                if ln and not ln.startswith("#"):
-                    custom.append(ln.split("=")[0].strip())
+    # Carga solo diccionario local (no se aceptan nombres reales por el chat)
+    custom = []
+    for cand in [
+        os.path.join(os.path.dirname(src), "diccionario_anonimizar.txt"),
+        os.path.join(os.path.dirname(os.path.abspath(__file__)), "diccionario_anonimizar.txt"),
+    ]:
+        if os.path.isfile(cand):
+            with open(cand, "r", encoding="utf-8", errors="ignore") as f:
+                for ln in f:
+                    ln = ln.strip()
+                    if ln and not ln.startswith("#"):
+                        custom.append(ln.split("=")[0].strip())
 
     clean, counts = anonymize_text(text, custom)
+    level, alerts = self_check_residual(clean)
 
-    out_dir = os.path.abspath(args.salida) if args.salida else os.path.join(os.path.dirname(src), "ANONIMIZADOS")
+    out_dir = os.path.abspath(args.salida) if args.salida else os.path.join(os.path.dirname(src), "ENTRADA_ANONIMIZADA")
     os.makedirs(out_dir, exist_ok=True)
-    stem = os.path.splitext(os.path.basename(src))[0]
-    out_pdf = os.path.join(out_dir, f"{stem}_anonimizado.pdf")
+    stamp = datetime.date.today().strftime("%Y%m%d")
+    token = secrets.token_hex(2)
+    out_pdf = os.path.join(out_dir, f"doc_anon_{stamp}_{token}.pdf")
 
-    pages = write_clean_pdf(out_pdf, stem, clean)
+    pages = write_clean_pdf(out_pdf, clean)
     total_hidden = sum(counts.values())
 
     print(f"OK | Motor usado: {method}")
-    print(f"OK | Caracteres extraidos: {len(text)}")
-    print(f"OK | Datos ocultados: {total_hidden} -> {counts if counts else 'ninguno automatico detectado'}")
-    print(f"OK | PDF limpio creado ({pages} pag.): {out_pdf}")
-    print("AVISO: Cada laboratorio tiene un formato distinto. Abre el PDF 5 segundos para")
-    print("       comprobar que no queda ningún dato personal; si quedara alguno, repite")
-    print('       añadiendo --palabras "Apellido1,Apellido2" o úsalos en diccionario_anonimizar.txt.')
+    print(f"OK | Datos ocultados: {total_hidden} -> {counts if counts else 'ninguno automático'}")
+    print(f"OK | PDF ciego creado ({pages} pag.): {os.path.basename(out_pdf)}")
+    print(f"SELF-CHECK [{level}]: " + ("Sin alertas residuales." if not alerts else " | ".join(alerts)))
+    print("AVISO: Revisa 5 segundos el PDF antes de usarlo con IA. Si falta un dato,")
+    print("       añádelo en diccionario_anonimizar.txt (LOCAL, nunca en el chat de IA).")
 
 
 if __name__ == "__main__":
