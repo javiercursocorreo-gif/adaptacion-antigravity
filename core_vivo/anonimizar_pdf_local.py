@@ -395,7 +395,7 @@ def write_clean_pdf(out_path: str, body_text: str):
 def main():
     ap = argparse.ArgumentParser(description="Anonimizador local de PDF v1.9 (100% offline)")
     ap.add_argument("pdf", help="Ruta al archivo PDF original")
-    ap.add_argument("--salida", default="", help="Carpeta de salida (por defecto ENTRADA_ANONIMIZADA/ o ANONIMIZADOS/)")
+    ap.add_argument("--salida", default="", help="Carpeta de salida (por defecto 01_COPIAS_LIMPIAS/)")
     args = ap.parse_args()
 
     src = os.path.abspath(args.pdf)
@@ -425,7 +425,7 @@ def main():
     clean, counts = anonymize_text(text, custom)
     level, alerts = self_check_residual(clean)
 
-    out_dir = os.path.abspath(args.salida) if args.salida else os.path.join(os.path.dirname(src), "ENTRADA_ANONIMIZADA")
+    out_dir = os.path.abspath(args.salida) if args.salida else os.path.join(os.path.dirname(src), "01_COPIAS_LIMPIAS")
     os.makedirs(out_dir, exist_ok=True)
     stamp = datetime.date.today().strftime("%Y%m%d")
     token = secrets.token_hex(2)

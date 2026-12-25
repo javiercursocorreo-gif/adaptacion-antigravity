@@ -1,13 +1,13 @@
 #!/bin/bash
 # ANONIMIZAR_AQUI.command — Doble clic en Mac (100% local, fuera del chat de IA)
 DIR="$(cd "$(dirname "$0")" && pwd)"
-BOVEDA="$HOME/BOVEDA_PRIVADA"
-SALIDA="$DIR/../ENTRADA_ANONIMIZADA"
+BOVEDA="$DIR/../00_CAJA_FUERTE_PRIVADA"
+SALIDA="$DIR/../01_COPIAS_LIMPIAS"
 mkdir -p "$BOVEDA" "$SALIDA"
 echo "====================================================="
 echo "  ANONIMIZADOR LOCAL DE PDFs (Core v1.9 · Offline)"
 echo "====================================================="
-echo "Arrastra tu PDF aquí y pulsa Enter (o deja vacío para procesar todos los de ~/BOVEDA_PRIVADA/):"
+echo "Arrastra tu PDF aquí y pulsa Enter (o deja vacío para procesar todos los de 00_CAJA_FUERTE_PRIVADA/):"
 read -r PDF_IN
 PDF_IN="${PDF_IN%\"}"; PDF_IN="${PDF_IN#\"}"; PDF_IN="${PDF_IN%\'}"; PDF_IN="${PDF_IN#\'}"
 if [ -n "$PDF_IN" ]; then

@@ -1,1 +1,1 @@
-v1.9-empresa|2026-12-25|Auditoria Red Team Neon: nombre ciego doc_anon, Boveda, doble clic, CIF/CUPS, Self-Check y linea roja NDA
+v1.9-empresa|2026-12-25|00_CAJA_FUERTE_PRIVADA + 01_COPIAS_LIMPIAS + 5 riesgos/5 condiciones (Auditoria Neon)

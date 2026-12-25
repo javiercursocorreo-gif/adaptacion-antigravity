@@ -98,19 +98,31 @@
       bloqueo anti-subidas a Git de tus carpetas de fuentes e informes (<code>02_FUENTES_DATOS</code> y <code>03_INFORMES_SALIDA</code>), búsqueda local de párrafos en tu PC (sin tener que copiar documentos enteros al chat) y borradores verificados antes de entregar.
     </div>
 
+    <div class="card" style="margin-top:16px; border: 2px solid #f87171; background: rgba(127,29,29,0.22);">
+      <h2 style="color:#fca5a5;">⚠️ Primero: Los 5 Fallos o Riesgos Reales que Detectamos (Auditoría Helium → Neon)</h2>
+      <p class="muted" style="color:#e2e8f0; margin-bottom:10px;">Antes de ver las reglas, entiende qué puede salir mal si no se protege el proceso (fallos sacados tras diseñar con <strong>Helium</strong> y auditar a fondo con <strong>Gemini Neon</strong>):</p>
+      <ol style="padding-left:20px; color:#f1f5f9; font-size:0.92rem; display:flex; flex-direction:column; gap:6px;">
+        <li><strong>Pegar datos reales en el chat o en Gemini web:</strong> cualquier nombre, DNI o razón social escrito en una web abierta sale hacia la nube.</li>
+        <li><strong>Nombre del archivo o cabeceras repetidas:</strong> un archivo llamado <code>Juan_Perez.pdf</code> o con el nombre repetido en la página 2 delata al titular aunque el texto parezca limpio.</li>
+        <li><strong>Subir un original por error a Git:</strong> mezclar originales y copias limpias en la misma carpeta facilita equivocarse.</li>
+        <li><strong>Formatos distintos o sin etiqueta:</strong> CIF, CUPS, NAF, cuentas bancarias, fechas antiguas o etiquetas en dos líneas pueden colarse en una primera limpieza.</li>
+        <li><strong>Confundir «telemetría apagada» con NDA corporativo:</strong> la telemetría son los datos de uso del programa; apagarla ayuda, pero el texto limpio sigue viajando cifrado (<code>HTTPS</code>) a Google.</li>
+      </ol>
+    </div>
+
     <div class="card" style="margin-top:16px; border: 2px solid #22c55e; background: rgba(20,83,45,0.22);">
-      <h2 style="color:#86efac;">🔒 Privacidad Blindada: Las 5 Condiciones Obligatorias (Core v1.8 · 25/12/2026)</h2>
-      <p class="muted" style="color:#e2e8f0; margin-bottom:10px;">Ten muy en cuenta estas 5 reglas antes de analizar cualquier documento sensible o con NDA:</p>
+      <h2 style="color:#86efac;">🔒 Solución: Las 5 Condiciones de Privacidad Blindada (Core v1.9 · 25/12/2026)</h2>
+      <p class="muted" style="color:#e2e8f0; margin-bottom:10px;">Así cerramos esos 5 riesgos en cada documento sensible o bajo NDA (<em>Core</em> = el archivo de reglas internas que obedece Antigravity):</p>
       <ol style="padding-left:20px; color:#e2e8f0; font-size:0.92rem; display:flex; flex-direction:column; gap:6px;">
         <li><strong>Solo Antigravity (obligatorio):</strong> no uses Gemini web abierto para documentos confidenciales.</li>
-        <li><strong>Carpetas locales del Kit (obligatorio):</strong> trabaja siempre dentro de <code>02_FUENTES_DATOS/</code> y <code>03_INFORMES_SALIDA/</code> (bloqueadas por <code>.gitignore</code>).</li>
-        <li><strong>Telemetría en <code>off</code> (la haces tú):</strong> si usas cuenta personal, desactiva <em>Telemetry Level</em> en Ajustes antes de empezar.</li>
-        <li><strong>Anonimizado 100 % en local antes de leer:</strong> usa <code>core_vivo/anonimizar_pdf_local.py</code> (para PDF) o <code>04_COMANDOS/anonimizar_documentos.py</code> (para DOCX/TXT/CSV). <strong>No sube nada a Google ni a la nube</strong> (corre entero en tu ordenador). Si pides leer un PDF que no termine en <code>_anonimizado.pdf</code>, Antigravity se detendrá para recordártelo.</li>
-        <li><strong>Cero subidas manuales y solo <code>_anonimizado</code> (regla a fuego en el Core):</strong> el Core (<code>AGENTS.md</code> / <code>GEMINI.md</code>) prohíbe procesar o subir originales sensibles — únicamente copias anonimizadas.</li>
+        <li><strong><code>00_CAJA_FUERTE_PRIVADA/</code> dentro del workspace (prohibido abrir/subir):</strong> guarda los originales ahí (siempre arriba para no perderlos en <code>Documentos</code>). Antigravity tiene <strong>orden expresa en el Core de no abrir, leer, listar ni subir</strong> esa carpeta (y <code>.gitignore</code> la bloquea).</li>
+        <li><strong>Telemetría en <code>off</code> (la haces tú):</strong> si usas cuenta personal, desactiva <em>Telemetry Level</em> en Ajustes. <strong>Línea roja NDA:</strong> en cuenta personal prohibido subir pliegos reales de cliente bajo NDA.</li>
+        <li><strong>Anonimizado 100 % en local antes de leer:</strong> usa <code>ANONIMIZAR_AQUI.command</code>/<code>.bat</code> o <code>anonimizar_pdf_local.py</code> (para PDF) y <code>04_COMANDOS/anonimizar_documentos.py</code> (para DOCX/TXT/CSV). La copia limpia sale en <code>01_COPIAS_LIMPIAS/</code> con nombre ciego (<code>doc_anon_YYYYMMDD_XXXX.pdf</code>) y semáforo <strong>Self-Check</strong> (<code>[VERDE]/[ÁMBAR]/[ROJO]</code>).</li>
+        <li><strong>Solo copias limpias y subidas controladas (regla a fuego en el Core):</strong> Antigravity nunca procesa ni sube originales sensibles, solo copias ciegas anonimizadas. <em>(Seudonimización local ≠ anonimización absoluta RGPD.)</em></li>
       </ol>
       <div style="margin-top:14px; padding:12px 14px; border-radius:10px; background:rgba(2,132,199,0.18); border:1px solid rgba(56,189,248,0.55); color:#e0f2fe; font-size:0.9rem;">
         <strong style="color:#7dd3fc;">🕵️ Laboratorio de Privacidad Total (Diccionario Vivo):</strong>
-        en cada nuevo lote de requisitos o PDFs de cliente, revisa 5 s el archivo <code>*_anonimizado</code> en local. Si ves algún campo que no se haya ocultado (razón social, contrato, código interno…), <strong>NO pegues el valor real en el chat</strong>: dile a Antigravity únicamente el nombre de la etiqueta para añadirlo a <code>diccionario_anonimizar.txt</code> / <code>anonimizar_pdf_local.py</code> y repite la prueba en bucle hasta dejar el diccionario completo.
+        en cada nuevo lote de requisitos o PDFs de cliente, revisa 5 s el archivo <code>doc_anon_*</code> en local. Si ves algún campo que no se haya ocultado (razón social, contrato, código interno…), <strong>NO pegues el valor real en el chat</strong>: dile a Antigravity únicamente el nombre de la etiqueta para añadirlo a <code>diccionario_anonimizar.txt</code> / <code>anonimizar_pdf_local.py</code> y repite la prueba en bucle hasta dejar el diccionario completo.
       </div>
     </div>
   </div>
