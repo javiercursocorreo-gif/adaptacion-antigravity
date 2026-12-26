@@ -1,0 +1,240 @@
+[
+  {
+    "id_af": "AF-001",
+    "req_id": "IMS-2.3.4.1-04",
+    "modulo": "OMS (Call Intake)",
+    "tipo_cambio": "Mejora sobre estándar",
+    "actor_rol": "Operador de Call Center / Despachador OMS",
+    "precondiciones": "Usuario autenticado con permiso de lectura en llamadas activas y al menos un servicio OMS operativo.",
+    "reglas_negocio": [
+      "El tiempo de espera (Waiting Time) se calcula en minutos desde la hora de servidor de alta de la llamada hasta el instante actual.",
+      "Los tramos de filtro son mutuamente excluyentes: <30 min, 30-120 min y >120 min.",
+      "La evolución temporal solo admite los estados oficiales: Unconfirmed, Dispatched, In Repair y Restored.",
+      "Al aplicar filtros combinados, el contador superior refleja únicamente las llamadas que cumplen todos los criterios."
+    ],
+    "entradas": "Filtro de rango de espera (opcional), filtro de estado de evolución (opcional), filtro de subestación (opcional).",
+    "salidas": "Rejilla filtrada 'Online Unrestored Calls Monitor' con columnas Call ID, Cliente, Subestación, Waiting Time (min), Estado y contador total.",
+    "flujo_principal": [
+      "El operador abre la vista 'Online Unrestored Calls Monitor'.",
+      "El sistema carga las llamadas sin restablecer ordenadas de mayor a menor tiempo de espera.",
+      "El operador selecciona el tramo '>120 min' y el estado 'In Repair'.",
+      "El sistema actualiza la tabla y el contador en vivo sin recargar la página."
+    ],
+    "excepciones": [
+      "Si no hay llamadas que cumplan el filtro, se muestra estado vacío informativo con contador igual a 0.",
+      "Si la conexión en tiempo real se interrumpe, se mantiene la última instantánea con aviso visible de hora de actualización."
+    ],
+    "impacto_datos": "Sin nuevas tablas maestras; consulta indexada por (status, created_at_utc, substation_id).",
+    "criterios_aceptacion": [
+      "Filtra correctamente en los 3 tramos de espera y en los 4 estados de evolución.",
+      "El tiempo de espera coincide con la diferencia respecto al reloj del servidor (±1 min)."
+    ],
+    "fuente_respaldo": "Manual_DMS_01_Demo.docx (General)"
+  },
+  {
+    "id_af": "AF-002",
+    "req_id": "IMS-2.3.4.1-05",
+    "modulo": "OMS (Call Intake)",
+    "tipo_cambio": "Nueva validación de negocio",
+    "actor_rol": "Operador de Call Center OMS",
+    "precondiciones": "Formulario de alta de llamada abierto y acceso al índice de incidencias activas.",
+    "reglas_negocio": [
+      "La clave de unicidad de duplicados es (Customer_ID o Teléfono normalizado + Incidencia Activa).",
+      "La fecha y hora de alta se asigna siempre por el servidor en modo solo lectura; el usuario no puede alterarla.",
+      "Ante un duplicado exacto, el sistema impide crear un segundo ticket independiente y ofrece enlazar la llamada como reiteración."
+    ],
+    "entradas": "Customer_ID o Teléfono, tipo de contacto y descripción breve.",
+    "salidas": "Confirmación de alta con timestamp UTC de servidor o aviso de duplicado con enlace al Call ID existente.",
+    "flujo_principal": [
+      "El operador introduce el Customer_ID o teléfono del cliente.",
+      "El sistema comprueba automáticamente si existe una llamada activa para ese cliente/incidencia.",
+      "Si no existe duplicado, guarda el registro con fecha/hora de servidor bloqueada.",
+      "Si existe duplicado, muestra el Call ID activo y ofrece registrar una reiteración."
+    ],
+    "excepciones": [
+      "Si se intenta enviar el formulario con Customer_ID y teléfono vacíos, bloquea el guardado indicando campo obligatorio.",
+      "Si dos operadores guardan simultáneamente la misma llamada, la restricción de servidor acepta una y avisa de duplicado a la segunda."
+    ],
+    "impacto_datos": "Índice único filtrado por estado activo sobre (customer_id, active_incident_id) y campo server_created_at_utc no editable.",
+    "criterios_aceptacion": [
+      "No se generan dos llamadas activas independientes para el mismo cliente e incidencia.",
+      "El campo fecha/hora no admite edición manual ni manipulación desde cliente."
+    ],
+    "fuente_respaldo": "Manual_OMS_Demo.docx (General)"
+  },
+  {
+    "id_af": "AF-003",
+    "req_id": "IMS-2.3.4.1-07",
+    "modulo": "OMS + Portal Web",
+    "tipo_cambio": "Nuevo canal funcional",
+    "actor_rol": "Cliente final / Operador de consulta",
+    "precondiciones": "El cliente dispone de un Call ID o CUPS válido emitido por el OMS.",
+    "reglas_negocio": [
+      "El portal solo expone información no sensible del estado de la incidencia (fase, hora estimada ETR y última actualización).",
+      "Si el ETR no está aún confirmado por la cuadrilla, se muestra explícitamente 'Pendiente de confirmación'.",
+      "El estado mostrado debe reflejar el último cambio confirmado en OMS."
+    ],
+    "entradas": "Call ID o identificador CUPS.",
+    "salidas": "Tarjeta de estado 'Customer Outage Status' con fase actual, ETR y marca de última actualización.",
+    "flujo_principal": [
+      "El usuario introduce su Call ID o CUPS en el widget 'Customer Outage Status'.",
+      "El servicio consulta el estado actualizado en OMS.",
+      "Se muestra la fase actual (Registrada, Cuadrilla en camino, In Repair, Restored) y el ETR vigente."
+    ],
+    "excepciones": [
+      "Si el Call ID o CUPS no existe, devuelve mensaje claro sin revelar datos de otros clientes.",
+      "Si el servicio OMS no responde, muestra aviso temporal de indisponibilidad sin exponer trazas técnicas."
+    ],
+    "impacto_datos": "Nuevo endpoint de solo lectura con caché corta y mapeo de estados internos a mensajes públicos.",
+    "criterios_aceptacion": [
+      "Muestra correctamente fase y ETR para llamadas activas y cerradas.",
+      "Nunca expone datos personales ni comentarios internos del despachador."
+    ],
+    "fuente_respaldo": "Manual_OMS_Demo.docx (General)"
+  },
+  {
+    "id_af": "AF-004",
+    "req_id": "IMS-2.3.4.3-04",
+    "modulo": "OMS (Incidents)",
+    "tipo_cambio": "Mejora sobre estándar",
+    "actor_rol": "Despachador OMS / Supervisor de mantenimiento",
+    "precondiciones": "Existencia de incidentes históricos y activos con o sin equipo asignado.",
+    "reglas_negocio": [
+      "El filtro por equipo asignado (Assigned Team) se combina mediante operador AND con el intervalo fecha/hora.",
+      "La fecha de inicio no puede ser posterior a la fecha de fin.",
+      "La exportación CSV/Excel debe respetar exactamente el mismo subconjunto filtrado visible en pantalla."
+    ],
+    "entradas": "Equipo asignado (selector o múltiple), fecha/hora inicio, fecha/hora fin.",
+    "salidas": "Lista filtrada de incidentes y fichero exportado CSV/Excel coincidente.",
+    "flujo_principal": [
+      "El supervisor abre el panel de Incidentes.",
+      "Selecciona un equipo (ej. Crew-North-02) y el rango temporal deseado.",
+      "Pulsa 'Aplicar filtros' y, si lo necesita, 'Exportar CSV/Excel'."
+    ],
+    "excepciones": [
+      "Si fecha inicio > fecha fin, se bloquea la consulta y se muestra error de validación.",
+      "Si el equipo no tiene incidentes en el periodo, muestra tabla vacía y exportación con solo cabeceras."
+    ],
+    "impacto_datos": "Índice compuesto sobre (assigned_team_id, incident_start_utc) para respuesta ágil.",
+    "criterios_aceptacion": [
+      "La rejilla y el archivo exportado contienen exactamente los mismos IDs de incidente."
+    ],
+    "fuente_respaldo": "Manual_OMS_Demo.docx (General)"
+  },
+  {
+    "id_af": "AF-005",
+    "req_id": "IMS-2.3.4.3-06",
+    "modulo": "OMS (Reports)",
+    "tipo_cambio": "Parametrización de cálculo",
+    "actor_rol": "Analista de calidad de suministro / Regulador",
+    "precondiciones": "Interrupciones registradas con clientes afectados y transformadores BT/MT con capacidad kVA informada.",
+    "reglas_negocio": [
+      "El informe permite elegir ponderación por 'Número de clientes' o por 'Capacidad instalada (kVA)'.",
+      "En ponderación kVA, no se divide por cero cuando la capacidad instalada total es 0 o nula.",
+      "Los índices SAIDI, SAIFI y CAIDI cumplen siempre CAIDI = SAIDI / SAIFI cuando SAIFI > 0."
+    ],
+    "entradas": "Periodo de cálculo, ámbito de red (BT/MT/Subestación) y modo de ponderación (Clientes | kVA).",
+    "salidas": "Informe SAIDI, SAIFI y CAIDI con fórmula aplicada y desglose por nivel.",
+    "flujo_principal": [
+      "El analista accede a Reportes de Índices.",
+      "Selecciona ámbito BT/MT, periodo y ponderación 'Installed Transformer kVA'.",
+      "El sistema calcula y muestra SAIDI, SAIFI y CAIDI con trazabilidad de denominador."
+    ],
+    "excepciones": [
+      "Si existen transformadores con kVA nulo o 0, el sistema avisa explícitamente y los excluye del denominador o marca N/A.",
+      "Si el ámbito no tiene interrupciones en el periodo, SAIDI=0, SAIFI=0 y CAIDI=N/A."
+    ],
+    "impacto_datos": "Se requiere leer el atributo installed_kva vigente de cada transformador BT/MT.",
+    "criterios_aceptacion": [
+      "Los valores calculados coinciden exactamente con el cálculo manual de referencia para ambos modos de ponderación."
+    ],
+    "fuente_respaldo": "Manual_OMS_Demo.docx (General)"
+  },
+  {
+    "id_af": "AF-006",
+    "req_id": "IMS-2.3.4.3-07",
+    "modulo": "OMS / SCADA",
+    "tipo_cambio": "Mejora sobre estándar",
+    "actor_rol": "Analista operativo / Dirección de operaciones",
+    "precondiciones": "Histórico de indicadores disponible desde el 1 de enero del año seleccionado.",
+    "reglas_negocio": [
+      "El preset rápido 'YTD' fija automáticamente Fecha Inicio = 01/01/YYYY y Fecha Fin = fecha seleccionada.",
+      "El resumen mensual ('Monthly Summary') desglosa cada mes completo desde enero hasta el mes de la fecha fin.",
+      "La suma/agregado acumulado del desglose mensual coincide con el total YTD."
+    ],
+    "entradas": "Fecha de referencia y selector de vista (Rango libre | YTD | Monthly Summary).",
+    "salidas": "Indicadores acumulados desde el 1 de enero y tabla/gráfico de resumen mes a mes.",
+    "flujo_principal": [
+      "El usuario abre el selector de calendario de indicadores.",
+      "Elige una fecha (ej. 18/08/2026) y pulsa el preset 'YTD / Monthly Summary'.",
+      "El sistema calcula el acumulado anual y muestra el desglose enero-agosto."
+    ],
+    "excepciones": [
+      "Si la fecha seleccionada es posterior al día actual, se muestra validación o se recorta a hoy según configuración.",
+      "Si no hay datos para un mes intermedio, ese mes aparece explícitamente con valor 0 (no se omite)."
+    ],
+    "impacto_datos": "Sin cambios de esquema; nueva consulta agregada mensual con filtro UTC desde 01/01.",
+    "criterios_aceptacion": [
+      "El preset YTD incluye el 1 de enero completo y la fecha fin seleccionada sin desfase horario."
+    ],
+    "fuente_respaldo": "Manual_SCADA_Demo.docx (5.6.1 Tag Table - Time Data Column Filter)"
+  },
+  {
+    "id_af": "AF-007",
+    "req_id": "IMS-2.3.4.3-14",
+    "modulo": "DMS-01 (Topology)",
+    "tipo_cambio": "Nueva consulta histórica",
+    "actor_rol": "Ingeniero de red / Despachador DMS",
+    "precondiciones": "Topología versionada con fechas de vigencia para elementos y conmutaciones.",
+    "reglas_negocio": [
+      "La consulta 'Upstream Trace at Date(t)' evalúa exclusivamente la topología vigente en el timestamp exacto t.",
+      "Debe recorrer toda la jerarquía aguas arriba hasta la subestación/fuente principal.",
+      "Los cambios de conmutación posteriores a t no pueden alterar el resultado histórico."
+    ],
+    "entradas": "Service Point ID y fecha/hora histórica t.",
+    "salidas": "Lista ordenada de instalaciones aguas arriba vigentes en t (transformador, alimentador, interruptor, subestación).",
+    "flujo_principal": [
+      "El ingeniero selecciona un Service Point.",
+      "Introduce la fecha y hora histórica t y ejecuta 'Upstream Trace at Date(t)'.",
+      "El sistema devuelve la cadena completa vigente en esa fecha."
+    ],
+    "excepciones": [
+      "Si el Service Point no existía todavía en la fecha t, informa 'Sin vigencia en la fecha consultada'.",
+      "Si t es anterior al primer snapshot topológico guardado, informa del límite de retención histórica."
+    ],
+    "impacto_datos": "Consulta sobre tablas versionadas por (valid_from_utc, valid_to_utc).",
+    "criterios_aceptacion": [
+      "Devuelve el alimentador histórico correcto antes de una conmutación y el nuevo después de ella."
+    ],
+    "fuente_respaldo": "Manual_DMS_01_Demo.docx (General)"
+  },
+  {
+    "id_af": "AF-008",
+    "req_id": "IMS-2.3.4.4-03",
+    "modulo": "DMS-01 / IS&R",
+    "tipo_cambio": "Nueva tabla de trazabilidad",
+    "actor_rol": "Operador DMS / Auditor de red",
+    "precondiciones": "Ejecución de una maniobra o conmutación que modifica la alimentación de uno o más clientes.",
+    "reglas_negocio": [
+      "Cada cambio de alimentación genera un registro inmutable (append-only) en Supply_Change_History.",
+      "Debe conservar alimentación anterior, alimentación nueva, nivel jerárquico superior, usuario/proceso y timestamp UTC.",
+      "No se permite borrar ni sobrescribir registros históricos previos."
+    ],
+    "entradas": "Evento de conmutación de topología (Service_Point, Old_Feeder, New_Feeder, Substation, Timestamp).",
+    "salidas": "Registro histórico trazable consultable hasta el nivel jerárquico máximo de red.",
+    "flujo_principal": [
+      "Se ejecuta la conmutación de un Service Point de Feeder A a Feeder B.",
+      "El sistema registra automáticamente la entrada en Supply_Change_History con la jerarquía completa.",
+      "El auditor consulta el historial del Service Point y visualiza ambos estados en orden cronológico."
+    ],
+    "excepciones": [
+      "Si falla la persistencia del registro histórico, la transacción debe alertar o revertir según política de consistencia.",
+      "Si la operación no cambia realmente el feeder/subestación, no genera un duplicado falso."
+    ],
+    "impacto_datos": "Nueva tabla inmutable Supply_Change_History con permisos de solo inserción y consulta.",
+    "criterios_aceptacion": [
+      "Permite auditar cambios múltiples consecutivos sin perder ningún estado previo."
+    ],
+    "fuente_respaldo": "Manual_DMS_01_Demo.docx (General)"
+  }
+]

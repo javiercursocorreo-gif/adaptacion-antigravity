@@ -1,4 +1,4 @@
-# REGLAS DE GOBERNANZA PARA CONSULTORÍA SENIOR (ANTIGRAVITY EMPRESA · v1.9)
+# REGLAS DE GOBERNANZA PARA CONSULTORÍA SENIOR (ANTIGRAVITY EMPRESA · v1.10)
 
 ## 1. ESTRUCTURA DEL WORKSPACE
 - `00_METODOLOGIA_GAP.md`: **Documento maestro de metodología** (editable por el consultor). Antigravity obedece siempre las reglas, criterios y columnas definidos aquí.
@@ -42,6 +42,7 @@
 - Si llegan nuevos requisitos del **mismo proyecto (Vuelta 2 / Lote 2)**: mantén los documentos antiguos, coloca los nuevos en una subcarpeta (`Lote_02/`) y genera una nueva versión del Excel que conserve las filas anteriores y añada las nuevas (o en pestaña nueva si el usuario lo pide).
 - Cuando el usuario pida crear un nuevo lote (`Lote_02`) o un nuevo proyecto/cliente (`Proyecto_Cliente_B`) dentro de `02_FUENTES_DATOS/`, créalo y **regístralo inmediatamente en `99_AUXILIAR_SISTEMA/INDICE_PROYECTO.yaml`** para mantener trazabilidad completa y no mezclar nunca clientes distintos.
 - Valida las entregas con `04_COMANDOS/validar_entrega_antigravity.py`.
+- **Ciclo Determinista de Requisitos Nuevos (AF + Pruebas Exhaustivas):** Para todo requisito `Parcialmente Cubierto` o `No Cubierto` de `veredictos_gap.json`, genera de forma determinista: (1) `analisis_funcional_nuevos.json` (`AF-XXX`), (2) `plan_pruebas_exhaustivo.json` (`TC-XXX-YY`) con al menos 1 caso en cada una de las 4 categorías obligatorias (`Positivo`, `Negativo`, `Limite`, `Regresion`), y (3) ejecuta `validar_analisis_y_pruebas.py` y `generar_paso2_analisis_y_pruebas.py` (puerta de 0 errores + huellas SHA-256) guardando `.html`, `.md`, `.csv` y `.xlsx` en `03_INFORMES_SALIDA/`.
 
 ## 6. CASOS DE USO DEL PORTAL EMPRESA (`v2.1`)
 - El portal complementa este Core con 9 casos prácticos sin tocar tus datos: `01` MCP GitLab/Jira (solo lectura), `02` Orquestación Multi-Agente (`Scout → Maker → Checker`), `03` Ensayar reuniones (Gemini Live Duplex 1), `04` Cruzar varios Excel, `05` Roast Room ejecutivo, `06` Auditoría factual *Verifica*, `07` Explicadores animados HTML, `08` Paquete de *Relevo* y `09` Extensión propia de Chrome.

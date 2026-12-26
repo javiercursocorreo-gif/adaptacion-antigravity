@@ -1,1 +1,1 @@
-v1.9-empresa|2026-12-25|00_CAJA_FUERTE_PRIVADA + 01_COPIAS_LIMPIAS + 5 riesgos/5 condiciones (Auditoria Neon)
+v1.10-empresa|2026-12-26|Analisis Funcional de requisitos nuevos + Plan de Pruebas Exhaustivo determinista (AF + TC + SHA-256)

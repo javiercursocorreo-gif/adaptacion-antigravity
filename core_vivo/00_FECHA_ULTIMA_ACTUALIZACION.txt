@@ -1,15 +1,19 @@
 ========================================================
   ANTIGRAVITY EMPRESA — ESTADO DEL CORE
 ========================================================
-Versión instalada: v1.6-empresa
-Fecha de última actualización: 23/12/2026
+Versión instalada: v1.10-empresa
+Fecha de última actualización: 26/12/2026
 
-Novedades incluidas en v1.6-empresa:
-- Unificación y cero solapes (sin duplicar plantillas).
-- Aviso inteligente de modelo (Helium / Hydrogen / Neon).
-- Cero instalaciones innecesarias y privacidad MCP (read_api).
-- Escritura segura de archivos (Windows/Mac) y Zero-Noise.
-- Referencia integrada a los 9 casos de uso del portal (01-09).
+Novedades incluidas en v1.10-empresa:
+- Nuevos entregables deterministas a partir de requisitos nuevos
+  (Parcialmente Cubierto / No Cubierto) en el GAP:
+  1. Análisis Funcional estructurado (AF-XXX) con trazabilidad 100%.
+  2. Plan de Pruebas Funcionales Exhaustivo (TC-XXX-YY) con 4 categorías
+     obligatorias por requisito (Positivo, Negativo, Limite, Regresion).
+  3. Puerta de validación determinista con huellas SHA-256
+     (validar_analisis_y_pruebas.py + generar_paso2_analisis_y_pruebas.py).
+- Mantiene al 100% la Privacidad Reforzada v1.9 (00_CAJA_FUERTE_PRIVADA,
+  01_COPIAS_LIMPIAS, 5 riesgos/5 condiciones y línea roja NDA).
 
 CÓMO SABER SI ESTÁS AL DÍA:
 Compara la fecha de arriba con la que aparece en el portal

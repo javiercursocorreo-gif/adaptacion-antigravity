@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análisis Funcional y Plan de Pruebas Exhaustivo (Determinista)</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --line:rgba(255,255,255,0.12); --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --green:#22c55e; --amber:#f59e0b; --red:#ef4444; --purple:#a78bfa; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#0b1120; color:var(--text); padding:24px 18px 48px; line-height:1.45; }
+    .wrap { max-width:1280px; margin:0 auto; }
+    header { background:linear-gradient(135deg,#1e293b,#0f172a); border:1px solid var(--line); border-radius:16px; padding:22px 24px; margin-bottom:18px; }
+    header h1 { font-size:1.55rem; margin-bottom:6px; }
+    header p { color:var(--muted); font-size:0.92rem; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin-bottom:18px; }
+    .kpi { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+    .kpi .num { font-size:1.55rem; font-weight:800; color:var(--accent); }
+    .kpi .lbl { font-size:0.8rem; color:var(--muted); margin-top:2px; }
+    .hashes { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.75rem; color:#cbd5e1; background:rgba(15,23,42,0.85); border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin-bottom:18px; display:flex; flex-wrap:wrap; gap:14px; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+    .tab { background:#1e293b; color:#e2e8f0; border:1px solid var(--line); border-radius:8px; padding:9px 15px; font-weight:700; cursor:pointer; font-size:0.88rem; }
+    .tab.active { background:var(--accent); color:#0f172a; border-color:var(--accent); }
+    .panel { display:none; }
+    .panel.active { display:block; }
+    table { width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; font-size:0.84rem; }
+    th, td { border-bottom:1px solid var(--line); padding:10px 11px; text-align:left; vertical-align:top; }
+    th { background:#0f172a; color:#bae6fd; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.03em; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:700; color:#7dd3fc; }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:0.72rem; font-weight:700; background:rgba(56,189,248,0.18); color:#bae6fd; margin:1px 2px 1px 0; }
+    .cat-positivo { background:rgba(34,197,94,0.2); color:#86efac; }
+    .cat-negativo { background:rgba(239,68,68,0.2); color:#fca5a5; }
+    .cat-limite { background:rgba(245,158,11,0.2); color:#fde68a; }
+    .cat-regresion { background:rgba(167,139,250,0.22); color:#ddd6fe; }
+    .cat-integracion { background:rgba(56,189,248,0.2); color:#bae6fd; }
+    .prio { display:inline-block; font-size:0.7rem; font-weight:700; margin-top:4px; }
+    .prio-alta { color:#fca5a5; } .prio-media { color:#fde68a; } .prio-baja { color:#86efac; }
+    .pill-af { background:rgba(56,189,248,0.2); padding:2px 8px; border-radius:6px; }
+    .af-card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:14px; }
+    .af-head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+    .gap-line { background:rgba(245,158,11,0.1); border-left:3px solid var(--amber); padding:8px 12px; border-radius:6px; font-size:0.86rem; margin-bottom:12px; color:#fef3c7; }
+    .af-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:8px 16px; font-size:0.84rem; margin-bottom:12px; color:#e2e8f0; }
+    .af-lists { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; font-size:0.83rem; }
+    .af-lists h4 { color:#7dd3fc; font-size:0.82rem; margin-bottom:5px; }
+    .af-lists ul, .af-lists ol { padding-left:18px; color:#cbd5e1; }
+    .filters { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+    .filters select, .filters input { background:#1e293b; color:#f8fafc; border:1px solid var(--line); border-radius:8px; padding:8px 11px; font-size:0.85rem; }
+    .pasos { padding-left:17px; font-size:0.81rem; color:#e2e8f0; }
+    small { color:var(--muted); }
+    @media print { body { background:#fff; color:#000; } .tabs,.filters { display:none; } .panel { display:block !important; } .af-card,table { break-inside:avoid; border:1px solid #cbd5e1; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Análisis Funcional y Plan de Pruebas Exhaustivo</h1>
+    <p>Entregable determinista generado a partir de los requisitos nuevos (<code>Parcialmente Cubierto</code> / <code>No Cubierto</code>) detectados en <code>veredictos_gap.json</code>.</p>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><div class="num">8</div><div class="lbl">Requisitos nuevos detectados</div></div>
+    <div class="kpi"><div class="num">8 (100.0%)</div><div class="lbl">Análisis Funcional (AF)</div></div>
+    <div class="kpi"><div class="num">32</div><div class="lbl">Casos de prueba (TC)</div></div>
+    <div class="kpi"><div class="num" style="color:var(--green);">8/8</div><div class="lbl">Reqs. con 4 categorías (100%)</div></div>
+  </section>
+
+  <div class="hashes">
+    <span><strong>SHA-256 veredictos:</strong> dda816e86b3678d7…</span>
+    <span><strong>SHA-256 análisis:</strong> 8544662c58baf06d…</span>
+    <span><strong>SHA-256 pruebas:</strong> 895c4a9f97e3c414…</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('tab-traza', this)">1. Matriz de Trazabilidad</button>
+    <button class="tab" onclick="showTab('tab-af', this)">2. Análisis Funcional (8)</button>
+    <button class="tab" onclick="showTab('tab-tc', this)">3. Plan de Pruebas Exhaustivo (32)</button>
+  </div>
+
+  <section id="tab-traza" class="panel active">
+    <table>
+      <thead><tr><th>Req ID</th><th>Estado GAP</th><th>ID AF</th><th>Módulo</th><th>Nº TC</th><th>Categorías Cubiertas</th></tr></thead>
+      <tbody><tr><td><b>IMS-2.3.4.1-04</b></td><td>Parcialmente Cubierto</td><td><span class='mono'>AF-001</span></td><td>OMS (Call Intake)</td><td>4</td><td><span class="badge cat-limite">Limite</span> <span class="badge cat-negativo">Negativo</span> <span class="badge cat-positivo">Positivo</span> <span class="badge cat-regresion">Regresion</span></td></tr><tr><td><b>IMS-2.3.4.1-05</b></td><td>Parcialmente Cubierto</td><td><span class='mono'>AF-002</span></td><td>OMS (Call Intake)</td><td>4</td><td><span class="badge cat-limite">Limite</span> <span class="badge cat-negativo">Negativo</span> <span class="badge cat-positivo">Positivo</span> <span class="badge cat-regresion">Regresion</span></td></tr><tr><td><b>IMS-2.3.4.1-07</b></td><td>Parcialmente Cubierto</td><td><span class='mono'>AF-003</span></td><td>OMS + Portal Web</td><td>4</td><td><span class="badge cat-limite">Limite</span> <span class="badge cat-negativo">Negativo</span> <span class="badge cat-positivo">Positivo</span> <span class="badge cat-regresion">Regresion</span></td></tr><tr><td><b>IMS-2.3.4.3-04</b></td><td>Parcialmente Cubierto</td><td><span class='mono'>AF-004</span></td><td>OMS (Incidents)</td><td>4</td><td><span class="badge cat-limite">Limite</span> <span class="badge cat-negativo">Negativo</span> <span class="badge cat-positivo">Positivo</span> <span class="badge cat-regresion">Regresion</span></td></tr><tr><td><b>IMS-2.3.4.3-06</b></td><td>Parcialmente Cubierto</td><td><span class='mono'>AF-005</span></td><td>OMS (Reports)</td><td>4</td><td><span class="badge cat-limite">Limite</span> <span class="badge cat-negativo">Negativo</span> <span class="badge cat-positivo">Positivo</span> <span class="badge cat-regresion">Regresion</span></td></tr><tr><td><b>IMS-2.3.4.3-07</b></td><td>Parcialmente Cubierto</td><td><span class='mono'>AF-006</span></td><td>OMS / SCADA</td><td>4</td><td><span class="badge cat-limite">Limite</span> <span class="badge cat-negativo">Negativo</span> <span class="badge cat-positivo">Positivo</span> <span class="badge cat-regresion">Regresion</span></td></tr><tr><td><b>IMS-2.3.4.3-14</b></td><td>Parcialmente Cubierto</td><td><span class='mono'>AF-007</span></td><td>DMS-01 (Topology)</td><td>4</td><td><span class="badge cat-limite">Limite</span> <span class="badge cat-negativo">Negativo</span> <span class="badge cat-positivo">Positivo</span> <span class="badge cat-regresion">Regresion</span></td></tr><tr><td><b>IMS-2.3.4.4-03</b></td><td>Parcialmente Cubierto</td><td><span class='mono'>AF-008</span></td><td>DMS-01 / IS&amp;R</td><td>4</td><td><span class="badge cat-limite">Limite</span> <span class="badge cat-negativo">Negativo</span> <span class="badge cat-positivo">Positivo</span> <span class="badge cat-regresion">Regresion</span></td></tr></tbody>
+    </table>
+  </section>
+
+  <section id="tab-af" class="panel">
+    
+        <article class="af-card" data-modulo="OMS (Call Intake)">
+          <div class="af-head">
+            <div><span class="mono pill-af">AF-001</span> <strong>IMS-2.3.4.1-04</strong> · OMS (Call Intake)</div>
+            <span class="badge">Mejora sobre estándar</span>
+          </div>
+          <p class="gap-line"><strong>Gap origen (Parcialmente Cubierto):</strong> Faltan filtros online específicos por tiempo de espera (waiting time) y evolución temporal de la situación.</p>
+          <div class="af-grid">
+            <div><strong>Actor / Rol:</strong> Operador de Call Center / Despachador OMS</div>
+            <div><strong>Precondiciones:</strong> Usuario autenticado con permiso de lectura en llamadas activas y al menos un servicio OMS operativo.</div>
+            <div><strong>Entradas:</strong> Filtro de rango de espera (opcional), filtro de estado de evolución (opcional), filtro de subestación (opcional).</div>
+            <div><strong>Salidas:</strong> Rejilla filtrada &#x27;Online Unrestored Calls Monitor&#x27; con columnas Call ID, Cliente, Subestación, Waiting Time (min), Estado y contador total.</div>
+            <div><strong>Impacto en datos:</strong> Sin nuevas tablas maestras; consulta indexada por (status, created_at_utc, substation_id).</div>
+            <div><strong>Fuente respaldo:</strong> Manual_DMS_01_Demo.docx (General)</div>
+          </div>
+          <div class="af-lists">
+            <div><h4>Reglas de negocio</h4><ul><li>El tiempo de espera (Waiting Time) se calcula en minutos desde la hora de servidor de alta de la llamada hasta el instante actual.</li><li>Los tramos de filtro son mutuamente excluyentes: &lt;30 min, 30-120 min y &gt;120 min.</li><li>La evolución temporal solo admite los estados oficiales: Unconfirmed, Dispatched, In Repair y Restored.</li><li>Al aplicar filtros combinados, el contador superior refleja únicamente las llamadas que cumplen todos los criterios.</li></ul></div>
+            <div><h4>Flujo principal</h4><ol><li>El operador abre la vista &#x27;Online Unrestored Calls Monitor&#x27;.</li><li>El sistema carga las llamadas sin restablecer ordenadas de mayor a menor tiempo de espera.</li><li>El operador selecciona el tramo &#x27;&gt;120 min&#x27; y el estado &#x27;In Repair&#x27;.</li><li>El sistema actualiza la tabla y el contador en vivo sin recargar la página.</li></ol></div>
+            <div><h4>Excepciones</h4><ul><li>Si no hay llamadas que cumplan el filtro, se muestra estado vacío informativo con contador igual a 0.</li><li>Si la conexión en tiempo real se interrumpe, se mantiene la última instantánea con aviso visible de hora de actualización.</li></ul></div>
+            <div><h4>Criterios de aceptación</h4><ul><li>Filtra correctamente en los 3 tramos de espera y en los 4 estados de evolución.</li><li>El tiempo de espera coincide con la diferencia respecto al reloj del servidor (±1 min).</li></ul></div>
+          </div>
+        </article>
+        <article class="af-card" data-modulo="OMS (Call Intake)">
+          <div class="af-head">
+            <div><span class="mono pill-af">AF-002</span> <strong>IMS-2.3.4.1-05</strong> · OMS (Call Intake)</div>
+            <span class="badge">Nueva validación de negocio</span>
+          </div>
+          <p class="gap-line"><strong>Gap origen (Parcialmente Cubierto):</strong> Falta confirmación documental de validación automática de llamadas duplicadas (duplicate checking) junto con fecha/hora obligatoria.</p>
+          <div class="af-grid">
+            <div><strong>Actor / Rol:</strong> Operador de Call Center OMS</div>
+            <div><strong>Precondiciones:</strong> Formulario de alta de llamada abierto y acceso al índice de incidencias activas.</div>
+            <div><strong>Entradas:</strong> Customer_ID o Teléfono, tipo de contacto y descripción breve.</div>
+            <div><strong>Salidas:</strong> Confirmación de alta con timestamp UTC de servidor o aviso de duplicado con enlace al Call ID existente.</div>
+            <div><strong>Impacto en datos:</strong> Índice único filtrado por estado activo sobre (customer_id, active_incident_id) y campo server_created_at_utc no editable.</div>
+            <div><strong>Fuente respaldo:</strong> Manual_OMS_Demo.docx (General)</div>
+          </div>
+          <div class="af-lists">
+            <div><h4>Reglas de negocio</h4><ul><li>La clave de unicidad de duplicados es (Customer_ID o Teléfono normalizado + Incidencia Activa).</li><li>La fecha y hora de alta se asigna siempre por el servidor en modo solo lectura; el usuario no puede alterarla.</li><li>Ante un duplicado exacto, el sistema impide crear un segundo ticket independiente y ofrece enlazar la llamada como reiteración.</li></ul></div>
+            <div><h4>Flujo principal</h4><ol><li>El operador introduce el Customer_ID o teléfono del cliente.</li><li>El sistema comprueba automáticamente si existe una llamada activa para ese cliente/incidencia.</li><li>Si no existe duplicado, guarda el registro con fecha/hora de servidor bloqueada.</li><li>Si existe duplicado, muestra el Call ID activo y ofrece registrar una reiteración.</li></ol></div>
+            <div><h4>Excepciones</h4><ul><li>Si se intenta enviar el formulario con Customer_ID y teléfono vacíos, bloquea el guardado indicando campo obligatorio.</li><li>Si dos operadores guardan simultáneamente la misma llamada, la restricción de servidor acepta una y avisa de duplicado a la segunda.</li></ul></div>
+            <div><h4>Criterios de aceptación</h4><ul><li>No se generan dos llamadas activas independientes para el mismo cliente e incidencia.</li><li>El campo fecha/hora no admite edición manual ni manipulación desde cliente.</li></ul></div>
+          </div>
+        </article>
+        <article class="af-card" data-modulo="OMS + Portal Web">
+          <div class="af-head">
+            <div><span class="mono pill-af">AF-003</span> <strong>IMS-2.3.4.1-07</strong> · OMS + Portal Web</div>
+            <span class="badge">Nuevo canal funcional</span>
+          </div>
+          <p class="gap-line"><strong>Gap origen (Parcialmente Cubierto):</strong> No está especificado el canal de feedback online en tiempo real hacia el cliente final sobre el avance de la reposición.</p>
+          <div class="af-grid">
+            <div><strong>Actor / Rol:</strong> Cliente final / Operador de consulta</div>
+            <div><strong>Precondiciones:</strong> El cliente dispone de un Call ID o CUPS válido emitido por el OMS.</div>
+            <div><strong>Entradas:</strong> Call ID o identificador CUPS.</div>
+            <div><strong>Salidas:</strong> Tarjeta de estado &#x27;Customer Outage Status&#x27; con fase actual, ETR y marca de última actualización.</div>
+            <div><strong>Impacto en datos:</strong> Nuevo endpoint de solo lectura con caché corta y mapeo de estados internos a mensajes públicos.</div>
+            <div><strong>Fuente respaldo:</strong> Manual_OMS_Demo.docx (General)</div>
+          </div>
+          <div class="af-lists">
+            <div><h4>Reglas de negocio</h4><ul><li>El portal solo expone información no sensible del estado de la incidencia (fase, hora estimada ETR y última actualización).</li><li>Si el ETR no está aún confirmado por la cuadrilla, se muestra explícitamente &#x27;Pendiente de confirmación&#x27;.</li><li>El estado mostrado debe reflejar el último cambio confirmado en OMS.</li></ul></div>
+            <div><h4>Flujo principal</h4><ol><li>El usuario introduce su Call ID o CUPS en el widget &#x27;Customer Outage Status&#x27;.</li><li>El servicio consulta el estado actualizado en OMS.</li><li>Se muestra la fase actual (Registrada, Cuadrilla en camino, In Repair, Restored) y el ETR vigente.</li></ol></div>
+            <div><h4>Excepciones</h4><ul><li>Si el Call ID o CUPS no existe, devuelve mensaje claro sin revelar datos de otros clientes.</li><li>Si el servicio OMS no responde, muestra aviso temporal de indisponibilidad sin exponer trazas técnicas.</li></ul></div>
+            <div><h4>Criterios de aceptación</h4><ul><li>Muestra correctamente fase y ETR para llamadas activas y cerradas.</li><li>Nunca expone datos personales ni comentarios internos del despachador.</li></ul></div>
+          </div>
+        </article>
+        <article class="af-card" data-modulo="OMS (Incidents)">
+          <div class="af-head">
+            <div><span class="mono pill-af">AF-004</span> <strong>IMS-2.3.4.3-04</strong> · OMS (Incidents)</div>
+            <span class="badge">Mejora sobre estándar</span>
+          </div>
+          <p class="gap-line"><strong>Gap origen (Parcialmente Cubierto):</strong> Faltan filtros directos en la lista de incidentes por equipo asignado (assigned team) dentro de un intervalo temporal.</p>
+          <div class="af-grid">
+            <div><strong>Actor / Rol:</strong> Despachador OMS / Supervisor de mantenimiento</div>
+            <div><strong>Precondiciones:</strong> Existencia de incidentes históricos y activos con o sin equipo asignado.</div>
+            <div><strong>Entradas:</strong> Equipo asignado (selector o múltiple), fecha/hora inicio, fecha/hora fin.</div>
+            <div><strong>Salidas:</strong> Lista filtrada de incidentes y fichero exportado CSV/Excel coincidente.</div>
+            <div><strong>Impacto en datos:</strong> Índice compuesto sobre (assigned_team_id, incident_start_utc) para respuesta ágil.</div>
+            <div><strong>Fuente respaldo:</strong> Manual_OMS_Demo.docx (General)</div>
+          </div>
+          <div class="af-lists">
+            <div><h4>Reglas de negocio</h4><ul><li>El filtro por equipo asignado (Assigned Team) se combina mediante operador AND con el intervalo fecha/hora.</li><li>La fecha de inicio no puede ser posterior a la fecha de fin.</li><li>La exportación CSV/Excel debe respetar exactamente el mismo subconjunto filtrado visible en pantalla.</li></ul></div>
+            <div><h4>Flujo principal</h4><ol><li>El supervisor abre el panel de Incidentes.</li><li>Selecciona un equipo (ej. Crew-North-02) y el rango temporal deseado.</li><li>Pulsa &#x27;Aplicar filtros&#x27; y, si lo necesita, &#x27;Exportar CSV/Excel&#x27;.</li></ol></div>
+            <div><h4>Excepciones</h4><ul><li>Si fecha inicio &gt; fecha fin, se bloquea la consulta y se muestra error de validación.</li><li>Si el equipo no tiene incidentes en el periodo, muestra tabla vacía y exportación con solo cabeceras.</li></ul></div>
+            <div><h4>Criterios de aceptación</h4><ul><li>La rejilla y el archivo exportado contienen exactamente los mismos IDs de incidente.</li></ul></div>
+          </div>
+        </article>
+        <article class="af-card" data-modulo="OMS (Reports)">
+          <div class="af-head">
+            <div><span class="mono pill-af">AF-005</span> <strong>IMS-2.3.4.3-06</strong> · OMS (Reports)</div>
+            <span class="badge">Parametrización de cálculo</span>
+          </div>
+          <p class="gap-line"><strong>Gap origen (Parcialmente Cubierto):</strong> Falta parametrización explícita de fórmulas SAIDI/SAIFI/CAIDI ponderadas por clientes y por capacidad instalada (kVA) de transformadores BT/MT.</p>
+          <div class="af-grid">
+            <div><strong>Actor / Rol:</strong> Analista de calidad de suministro / Regulador</div>
+            <div><strong>Precondiciones:</strong> Interrupciones registradas con clientes afectados y transformadores BT/MT con capacidad kVA informada.</div>
+            <div><strong>Entradas:</strong> Periodo de cálculo, ámbito de red (BT/MT/Subestación) y modo de ponderación (Clientes | kVA).</div>
+            <div><strong>Salidas:</strong> Informe SAIDI, SAIFI y CAIDI con fórmula aplicada y desglose por nivel.</div>
+            <div><strong>Impacto en datos:</strong> Se requiere leer el atributo installed_kva vigente de cada transformador BT/MT.</div>
+            <div><strong>Fuente respaldo:</strong> Manual_OMS_Demo.docx (General)</div>
+          </div>
+          <div class="af-lists">
+            <div><h4>Reglas de negocio</h4><ul><li>El informe permite elegir ponderación por &#x27;Número de clientes&#x27; o por &#x27;Capacidad instalada (kVA)&#x27;.</li><li>En ponderación kVA, no se divide por cero cuando la capacidad instalada total es 0 o nula.</li><li>Los índices SAIDI, SAIFI y CAIDI cumplen siempre CAIDI = SAIDI / SAIFI cuando SAIFI &gt; 0.</li></ul></div>
+            <div><h4>Flujo principal</h4><ol><li>El analista accede a Reportes de Índices.</li><li>Selecciona ámbito BT/MT, periodo y ponderación &#x27;Installed Transformer kVA&#x27;.</li><li>El sistema calcula y muestra SAIDI, SAIFI y CAIDI con trazabilidad de denominador.</li></ol></div>
+            <div><h4>Excepciones</h4><ul><li>Si existen transformadores con kVA nulo o 0, el sistema avisa explícitamente y los excluye del denominador o marca N/A.</li><li>Si el ámbito no tiene interrupciones en el periodo, SAIDI=0, SAIFI=0 y CAIDI=N/A.</li></ul></div>
+            <div><h4>Criterios de aceptación</h4><ul><li>Los valores calculados coinciden exactamente con el cálculo manual de referencia para ambos modos de ponderación.</li></ul></div>
+          </div>
+        </article>
+        <article class="af-card" data-modulo="OMS / SCADA">
+          <div class="af-head">
+            <div><span class="mono pill-af">AF-006</span> <strong>IMS-2.3.4.3-07</strong> · OMS / SCADA</div>
+            <span class="badge">Mejora sobre estándar</span>
+          </div>
+          <p class="gap-line"><strong>Gap origen (Parcialmente Cubierto):</strong> Falta confirmación de vistas acumuladas automáticas desde el 1 de enero (YTD) además del filtro estándar de rango calendario.</p>
+          <div class="af-grid">
+            <div><strong>Actor / Rol:</strong> Analista operativo / Dirección de operaciones</div>
+            <div><strong>Precondiciones:</strong> Histórico de indicadores disponible desde el 1 de enero del año seleccionado.</div>
+            <div><strong>Entradas:</strong> Fecha de referencia y selector de vista (Rango libre | YTD | Monthly Summary).</div>
+            <div><strong>Salidas:</strong> Indicadores acumulados desde el 1 de enero y tabla/gráfico de resumen mes a mes.</div>
+            <div><strong>Impacto en datos:</strong> Sin cambios de esquema; nueva consulta agregada mensual con filtro UTC desde 01/01.</div>
+            <div><strong>Fuente respaldo:</strong> Manual_SCADA_Demo.docx (5.6.1 Tag Table - Time Data Column Filter)</div>
+          </div>
+          <div class="af-lists">
+            <div><h4>Reglas de negocio</h4><ul><li>El preset rápido &#x27;YTD&#x27; fija automáticamente Fecha Inicio = 01/01/YYYY y Fecha Fin = fecha seleccionada.</li><li>El resumen mensual (&#x27;Monthly Summary&#x27;) desglosa cada mes completo desde enero hasta el mes de la fecha fin.</li><li>La suma/agregado acumulado del desglose mensual coincide con el total YTD.</li></ul></div>
+            <div><h4>Flujo principal</h4><ol><li>El usuario abre el selector de calendario de indicadores.</li><li>Elige una fecha (ej. 18/08/2026) y pulsa el preset &#x27;YTD / Monthly Summary&#x27;.</li><li>El sistema calcula el acumulado anual y muestra el desglose enero-agosto.</li></ol></div>
+            <div><h4>Excepciones</h4><ul><li>Si la fecha seleccionada es posterior al día actual, se muestra validación o se recorta a hoy según configuración.</li><li>Si no hay datos para un mes intermedio, ese mes aparece explícitamente con valor 0 (no se omite).</li></ul></div>
+            <div><h4>Criterios de aceptación</h4><ul><li>El preset YTD incluye el 1 de enero completo y la fecha fin seleccionada sin desfase horario.</li></ul></div>
+          </div>
+        </article>
+        <article class="af-card" data-modulo="DMS-01 (Topology)">
+          <div class="af-head">
+            <div><span class="mono pill-af">AF-007</span> <strong>IMS-2.3.4.3-14</strong> · DMS-01 (Topology)</div>
+            <span class="badge">Nueva consulta histórica</span>
+          </div>
+          <p class="gap-line"><strong>Gap origen (Parcialmente Cubierto):</strong> Falta consulta histórica bajo demanda de todas las instalaciones aguas arriba (upstream) para un Service Point en una fecha pasada.</p>
+          <div class="af-grid">
+            <div><strong>Actor / Rol:</strong> Ingeniero de red / Despachador DMS</div>
+            <div><strong>Precondiciones:</strong> Topología versionada con fechas de vigencia para elementos y conmutaciones.</div>
+            <div><strong>Entradas:</strong> Service Point ID y fecha/hora histórica t.</div>
+            <div><strong>Salidas:</strong> Lista ordenada de instalaciones aguas arriba vigentes en t (transformador, alimentador, interruptor, subestación).</div>
+            <div><strong>Impacto en datos:</strong> Consulta sobre tablas versionadas por (valid_from_utc, valid_to_utc).</div>
+            <div><strong>Fuente respaldo:</strong> Manual_DMS_01_Demo.docx (General)</div>
+          </div>
+          <div class="af-lists">
+            <div><h4>Reglas de negocio</h4><ul><li>La consulta &#x27;Upstream Trace at Date(t)&#x27; evalúa exclusivamente la topología vigente en el timestamp exacto t.</li><li>Debe recorrer toda la jerarquía aguas arriba hasta la subestación/fuente principal.</li><li>Los cambios de conmutación posteriores a t no pueden alterar el resultado histórico.</li></ul></div>
+            <div><h4>Flujo principal</h4><ol><li>El ingeniero selecciona un Service Point.</li><li>Introduce la fecha y hora histórica t y ejecuta &#x27;Upstream Trace at Date(t)&#x27;.</li><li>El sistema devuelve la cadena completa vigente en esa fecha.</li></ol></div>
+            <div><h4>Excepciones</h4><ul><li>Si el Service Point no existía todavía en la fecha t, informa &#x27;Sin vigencia en la fecha consultada&#x27;.</li><li>Si t es anterior al primer snapshot topológico guardado, informa del límite de retención histórica.</li></ul></div>
+            <div><h4>Criterios de aceptación</h4><ul><li>Devuelve el alimentador histórico correcto antes de una conmutación y el nuevo después de ella.</li></ul></div>
+          </div>
+        </article>
+        <article class="af-card" data-modulo="DMS-01 / IS&amp;R">
+          <div class="af-head">
+            <div><span class="mono pill-af">AF-008</span> <strong>IMS-2.3.4.4-03</strong> · DMS-01 / IS&amp;R</div>
+            <span class="badge">Nueva tabla de trazabilidad</span>
+          </div>
+          <p class="gap-line"><strong>Gap origen (Parcialmente Cubierto):</strong> Falta trazabilidad histórica completa de cambios de alimentación de clientes hasta el nivel jerárquico superior de la red.</p>
+          <div class="af-grid">
+            <div><strong>Actor / Rol:</strong> Operador DMS / Auditor de red</div>
+            <div><strong>Precondiciones:</strong> Ejecución de una maniobra o conmutación que modifica la alimentación de uno o más clientes.</div>
+            <div><strong>Entradas:</strong> Evento de conmutación de topología (Service_Point, Old_Feeder, New_Feeder, Substation, Timestamp).</div>
+            <div><strong>Salidas:</strong> Registro histórico trazable consultable hasta el nivel jerárquico máximo de red.</div>
+            <div><strong>Impacto en datos:</strong> Nueva tabla inmutable Supply_Change_History con permisos de solo inserción y consulta.</div>
+            <div><strong>Fuente respaldo:</strong> Manual_DMS_01_Demo.docx (General)</div>
+          </div>
+          <div class="af-lists">
+            <div><h4>Reglas de negocio</h4><ul><li>Cada cambio de alimentación genera un registro inmutable (append-only) en Supply_Change_History.</li><li>Debe conservar alimentación anterior, alimentación nueva, nivel jerárquico superior, usuario/proceso y timestamp UTC.</li><li>No se permite borrar ni sobrescribir registros históricos previos.</li></ul></div>
+            <div><h4>Flujo principal</h4><ol><li>Se ejecuta la conmutación de un Service Point de Feeder A a Feeder B.</li><li>El sistema registra automáticamente la entrada en Supply_Change_History con la jerarquía completa.</li><li>El auditor consulta el historial del Service Point y visualiza ambos estados en orden cronológico.</li></ol></div>
+            <div><h4>Excepciones</h4><ul><li>Si falla la persistencia del registro histórico, la transacción debe alertar o revertir según política de consistencia.</li><li>Si la operación no cambia realmente el feeder/subestación, no genera un duplicado falso.</li></ul></div>
+            <div><h4>Criterios de aceptación</h4><ul><li>Permite auditar cambios múltiples consecutivos sin perder ningún estado previo.</li></ul></div>
+          </div>
+        </article>
+  </section>
+
+  <section id="tab-tc" class="panel">
+    <div class="filters">
+      <select id="f-mod" onchange="filtrar()"><option value="">Todos los módulos</option><option value="DMS-01 (Topology)">DMS-01 (Topology)</option><option value="DMS-01 / IS&amp;R">DMS-01 / IS&amp;R</option><option value="OMS (Call Intake)">OMS (Call Intake)</option><option value="OMS (Incidents)">OMS (Incidents)</option><option value="OMS (Reports)">OMS (Reports)</option><option value="OMS + Portal Web">OMS + Portal Web</option><option value="OMS / SCADA">OMS / SCADA</option></select>
+      <select id="f-cat" onchange="filtrar()"><option value="">Todas las categorías</option><option>Positivo</option><option>Negativo</option><option>Limite</option><option>Regresion</option><option>Integracion</option></select>
+      <select id="f-prio" onchange="filtrar()"><option value="">Todas las prioridades</option><option>Alta</option><option>Media</option><option>Baja</option></select>
+      <input id="f-txt" type="search" placeholder="Buscar por ID, requisito o texto…" oninput="filtrar()" style="min-width:240px;">
+    </div>
+    <table id="tc-table">
+      <thead><tr><th>ID TC / Req / AF</th><th>Categoría / Prio.</th><th>Título, Precondición y Datos</th><th>Pasos</th><th>Resultado Esperado y Evidencia</th></tr></thead>
+      <tbody><tr data-modulo='OMS (Call Intake)' data-cat='Positivo' data-prio='Alta'><td><span class='mono'>TC-001-01</span><br><small>IMS-2.3.4.1-04 · AF-001</small></td><td><span class='badge cat-positivo'>Positivo</span><br><span class='prio prio-alta'>Alta</span></td><td><b>Filtrado combinado por espera &gt;120 min y estado In Repair</b><br><small><b>Pre:</b> Existen 5 llamadas abiertas: 10 min (Unconfirmed), 45 min (Dispatched), 150 min (In Repair), 180 min (In Repair) y 200 min (Restored).<br><b>Datos:</b> Rango de espera = &#x27;&gt;120 min&#x27;; Evolución = &#x27;In Repair&#x27;.</small></td><td><ol class='pasos'><li>Abrir &#x27;Online Unrestored Calls Monitor&#x27;.</li><li>Seleccionar &#x27;&gt;120 min&#x27;.</li><li>Seleccionar &#x27;In Repair&#x27;.</li></ol></td><td>Se muestran únicamente las 2 llamadas de 150 y 180 min y el contador superior marca 2.<br><small><b>Evidencia:</b> Captura de pantalla de la rejilla y contador.</small></td></tr><tr data-modulo='OMS (Call Intake)' data-cat='Negativo' data-prio='Media'><td><span class='mono'>TC-001-02</span><br><small>IMS-2.3.4.1-04 · AF-001</small></td><td><span class='badge cat-negativo'>Negativo</span><br><span class='prio prio-media'>Media</span></td><td><b>Combinación de filtros sin resultados</b><br><small><b>Pre:</b> No existen llamadas con espera &gt;120 min en estado Unconfirmed.<br><b>Datos:</b> Rango = &#x27;&gt;120 min&#x27;; Evolución = &#x27;Unconfirmed&#x27;.</small></td><td><ol class='pasos'><li>Aplicar ambos filtros simultáneamente.</li></ol></td><td>Se muestra estado vacío informativo sin errores JS y contador igual a 0.<br><small><b>Evidencia:</b> Captura de estado vacío y consola limpia.</small></td></tr><tr data-modulo='OMS (Call Intake)' data-cat='Limite' data-prio='Alta'><td><span class='mono'>TC-001-03</span><br><small>IMS-2.3.4.1-04 · AF-001</small></td><td><span class='badge cat-limite'>Limite</span><br><span class='prio prio-alta'>Alta</span></td><td><b>Frontera exacta de los tramos 30 min y 120 min</b><br><small><b>Pre:</b> Llamadas con Waiting Time exacto de 29, 30, 120 y 121 min.<br><b>Datos:</b> Evaluar sucesivamente &#x27;&lt;30 min&#x27;, &#x27;30-120 min&#x27; y &#x27;&gt;120 min&#x27;.</small></td><td><ol class='pasos'><li>Filtrar cada tramo por separado y verificar pertenencia de cada llamada.</li></ol></td><td>29 min solo en &lt;30; 30 y 120 min solo en 30-120; 121 min solo en &gt;120 (sin solapes ni pérdidas).<br><small><b>Evidencia:</b> Tabla de comprobación de los 4 registros.</small></td></tr><tr data-modulo='OMS (Call Intake)' data-cat='Regresion' data-prio='Media'><td><span class='mono'>TC-001-04</span><br><small>IMS-2.3.4.1-04 · AF-001</small></td><td><span class='badge cat-regresion'>Regresion</span><br><span class='prio prio-media'>Media</span></td><td><b>Persistencia del listado estándar de llamadas sin filtros</b><br><small><b>Pre:</b> Vista abierta sin aplicar los nuevos filtros.<br><b>Datos:</b> Ningún filtro seleccionado.</small></td><td><ol class='pasos'><li>Abrir el monitor.</li><li>Comprobar ordenación, acceso a detalle de llamada y exportación previa.</li></ol></td><td>La vista estándar sigue mostrando todas las llamadas no restablecidas y el detalle abre sin fallos.<br><small><b>Evidencia:</b> Captura de apertura de detalle.</small></td></tr><tr data-modulo='OMS (Call Intake)' data-cat='Positivo' data-prio='Alta'><td><span class='mono'>TC-002-01</span><br><small>IMS-2.3.4.1-05 · AF-002</small></td><td><span class='badge cat-positivo'>Positivo</span><br><span class='prio prio-alta'>Alta</span></td><td><b>Alta de llamada nueva no duplicada con timestamp de servidor</b><br><small><b>Pre:</b> Cliente CUST-2001 no tiene llamadas activas.<br><b>Datos:</b> Customer_ID = &#x27;CUST-2001&#x27;; Teléfono = &#x27;600111222&#x27;.</small></td><td><ol class='pasos'><li>Abrir formulario de alta.</li><li>Introducir datos y guardar.</li></ol></td><td>Se crea la llamada con fecha/hora exacta asignada por el servidor en modo solo lectura.<br><small><b>Evidencia:</b> Registro creado y hora UTC de servidor.</small></td></tr><tr data-modulo='OMS (Call Intake)' data-cat='Negativo' data-prio='Alta'><td><span class='mono'>TC-002-02</span><br><small>IMS-2.3.4.1-05 · AF-002</small></td><td><span class='badge cat-negativo'>Negativo</span><br><span class='prio prio-alta'>Alta</span></td><td><b>Bloqueo de llamada duplicada para misma incidencia activa</b><br><small><b>Pre:</b> Existe llamada activa para CUST-1001 creada a las 10:05.<br><b>Datos:</b> Customer_ID = &#x27;CUST-1001&#x27; en la misma incidencia.</small></td><td><ol class='pasos'><li>Intentar dar de alta una segunda llamada independiente para CUST-1001.</li></ol></td><td>El sistema bloquea la creación duplicada, informa del Call ID activo y ofrece enlazar como reiteración.<br><small><b>Evidencia:</b> Captura del aviso de duplicado.</small></td></tr><tr data-modulo='OMS (Call Intake)' data-cat='Limite' data-prio='Alta'><td><span class='mono'>TC-002-03</span><br><small>IMS-2.3.4.1-05 · AF-002</small></td><td><span class='badge cat-limite'>Limite</span><br><span class='prio prio-alta'>Alta</span></td><td><b>Envío simultáneo concurrente desde dos puestos</b><br><small><b>Pre:</b> Dos operadores abren el alta para CUST-3001 sin llamadas previas.<br><b>Datos:</b> Peticiones concurrentes en el mismo segundo.</small></td><td><ol class='pasos'><li>Pulsar Guardar en ambos puestos a la vez.</li></ol></td><td>Solo se persiste 1 llamada activa; el segundo puesto recibe aviso de duplicado.<br><small><b>Evidencia:</b> Log de servidor con 1 insert y 1 rechazo controlado.</small></td></tr><tr data-modulo='OMS (Call Intake)' data-cat='Regresion' data-prio='Media'><td><span class='mono'>TC-002-04</span><br><small>IMS-2.3.4.1-05 · AF-002</small></td><td><span class='badge cat-regresion'>Regresion</span><br><span class='prio prio-media'>Media</span></td><td><b>Alta permitida tras cierre de incidencia anterior</b><br><small><b>Pre:</b> CUST-1001 tuvo una llamada anterior ya en estado Restored/Cerrada.<br><b>Datos:</b> Customer_ID = &#x27;CUST-1001&#x27; para nueva incidencia.</small></td><td><ol class='pasos'><li>Crear nueva llamada para el mismo cliente.</li></ol></td><td>El sistema permite el alta normal al no existir incidencia activa previa.<br><small><b>Evidencia:</b> Nuevo Call ID distinto del cerrado.</small></td></tr><tr data-modulo='OMS + Portal Web' data-cat='Positivo' data-prio='Alta'><td><span class='mono'>TC-003-01</span><br><small>IMS-2.3.4.1-07 · AF-003</small></td><td><span class='badge cat-positivo'>Positivo</span><br><span class='prio prio-alta'>Alta</span></td><td><b>Consulta online de estado y ETR por Call ID válido</b><br><small><b>Pre:</b> Llamada activa en estado In Repair con ETR 16:30.<br><b>Datos:</b> Call ID válido.</small></td><td><ol class='pasos'><li>Abrir widget &#x27;Customer Outage Status&#x27;.</li><li>Introducir Call ID y consultar.</li></ol></td><td>Muestra fase &#x27;In Repair&#x27;, ETR &#x27;16:30&#x27; y hora de última actualización.<br><small><b>Evidencia:</b> Captura del widget en portal.</small></td></tr><tr data-modulo='OMS + Portal Web' data-cat='Negativo' data-prio='Alta'><td><span class='mono'>TC-003-02</span><br><small>IMS-2.3.4.1-07 · AF-003</small></td><td><span class='badge cat-negativo'>Negativo</span><br><span class='prio prio-alta'>Alta</span></td><td><b>Consulta con Call ID/CUPS inexistente o mal formado</b><br><small><b>Pre:</b> Widget operativo.<br><b>Datos:</b> Call ID = &#x27;NO-EXISTE-999&#x27;.</small></td><td><ol class='pasos'><li>Ejecutar búsqueda.</li></ol></td><td>Mensaje genérico &#x27;Identificador no encontrado&#x27; sin filtrar datos de terceros ni trazas técnicas.<br><small><b>Evidencia:</b> Captura de respuesta HTTP y pantalla.</small></td></tr><tr data-modulo='OMS + Portal Web' data-cat='Limite' data-prio='Media'><td><span class='mono'>TC-003-03</span><br><small>IMS-2.3.4.1-07 · AF-003</small></td><td><span class='badge cat-limite'>Limite</span><br><span class='prio prio-media'>Media</span></td><td><b>Incidencia recién registrada aún sin ETR confirmado</b><br><small><b>Pre:</b> Llamada en estado Unconfirmed con ETR nulo.<br><b>Datos:</b> Call ID de incidencia recién abierta.</small></td><td><ol class='pasos'><li>Consultar estado en el portal.</li></ol></td><td>Se muestra &#x27;Pendiente de confirmación&#x27; en lugar de hora vacía o error &#x27;null&#x27;.<br><small><b>Evidencia:</b> Captura del estado sin ETR.</small></td></tr><tr data-modulo='OMS + Portal Web' data-cat='Regresion' data-prio='Alta'><td><span class='mono'>TC-003-04</span><br><small>IMS-2.3.4.1-07 · AF-003</small></td><td><span class='badge cat-regresion'>Regresion</span><br><span class='prio prio-alta'>Alta</span></td><td><b>No exposición de notas internas del despachador OMS</b><br><small><b>Pre:</b> La incidencia contiene comentarios internos privados en OMS.<br><b>Datos:</b> Call ID con notas internas.</small></td><td><ol class='pasos'><li>Inspeccionar respuesta JSON/API del widget.</li></ol></td><td>La carga pública excluye por completo notas internas, teléfonos y nombres de operadores.<br><small><b>Evidencia:</b> Payload JSON sanitizado.</small></td></tr><tr data-modulo='OMS (Incidents)' data-cat='Positivo' data-prio='Alta'><td><span class='mono'>TC-004-01</span><br><small>IMS-2.3.4.3-04 · AF-004</small></td><td><span class='badge cat-positivo'>Positivo</span><br><span class='prio prio-alta'>Alta</span></td><td><b>Filtrado por equipo asignado e intervalo temporal con exportación</b><br><small><b>Pre:</b> Incidentes en noviembre asignados a Crew-North-02 y Crew-South-01.<br><b>Datos:</b> Team = &#x27;Crew-North-02&#x27;; Intervalo = 01/11/2026 - 15/11/2026.</small></td><td><ol class='pasos'><li>Aplicar filtros.</li><li>Pulsar &#x27;Exportar CSV/Excel&#x27;.</li></ol></td><td>La rejilla y el fichero exportado incluyen exactamente los mismos incidentes de Crew-North-02.<br><small><b>Evidencia:</b> Captura y archivo exportado.</small></td></tr><tr data-modulo='OMS (Incidents)' data-cat='Negativo' data-prio='Media'><td><span class='mono'>TC-004-02</span><br><small>IMS-2.3.4.3-04 · AF-004</small></td><td><span class='badge cat-negativo'>Negativo</span><br><span class='prio prio-media'>Media</span></td><td><b>Intervalo de fechas invertido (inicio &gt; fin)</b><br><small><b>Pre:</b> Panel de incidentes abierto.<br><b>Datos:</b> Inicio = 20/11/2026; Fin = 05/11/2026.</small></td><td><ol class='pasos'><li>Intentar aplicar el filtro.</li></ol></td><td>Bloquea la consulta con mensaje claro indicando que la fecha inicio no puede superar a la de fin.<br><small><b>Evidencia:</b> Captura del mensaje de validación.</small></td></tr><tr data-modulo='OMS (Incidents)' data-cat='Limite' data-prio='Media'><td><span class='mono'>TC-004-03</span><br><small>IMS-2.3.4.3-04 · AF-004</small></td><td><span class='badge cat-limite'>Limite</span><br><span class='prio prio-media'>Media</span></td><td><b>Incidentes en el borde exacto de medianoche del intervalo</b><br><small><b>Pre:</b> Incidente registrado a las 00:00:00 del día inicio y otro a las 23:59:59 del día fin.<br><b>Datos:</b> Intervalo 01/11/2026 a 15/11/2026.</small></td><td><ol class='pasos'><li>Ejecutar filtro.</li></ol></td><td>Ambos incidentes aparecen incluidos sin pérdidas por truncado de hora.<br><small><b>Evidencia:</b> Captura con ambos IDs visibles.</small></td></tr><tr data-modulo='OMS (Incidents)' data-cat='Regresion' data-prio='Media'><td><span class='mono'>TC-004-04</span><br><small>IMS-2.3.4.3-04 · AF-004</small></td><td><span class='badge cat-regresion'>Regresion</span><br><span class='prio prio-media'>Media</span></td><td><b>Funcionamiento intacto de Lock y comparación de 2 incidentes</b><br><small><b>Pre:</b> Rejilla de incidentes filtrada.<br><b>Datos:</b> Seleccionar 2 incidentes de la lista filtrada.</small></td><td><ol class='pasos'><li>Pulsar botón Lock / Compare.</li></ol></td><td>La funcionalidad estándar de comparación de 2 elementos sigue funcionando igual.<br><small><b>Evidencia:</b> Captura de comparación doble.</small></td></tr><tr data-modulo='OMS (Reports)' data-cat='Positivo' data-prio='Alta'><td><span class='mono'>TC-005-01</span><br><small>IMS-2.3.4.3-06 · AF-005</small></td><td><span class='badge cat-positivo'>Positivo</span><br><span class='prio prio-alta'>Alta</span></td><td><b>Cálculo SAIDI/SAIFI/CAIDI ponderado por kVA instalado</b><br><small><b>Pre:</b> Set conocido de interrupciones BT/MT con kVA verificado.<br><b>Datos:</b> Weighting = &#x27;Installed Transformer kVA&#x27;.</small></td><td><ol class='pasos'><li>Ejecutar informe de índices.</li><li>Comparar contra hoja de cálculo de referencia.</li></ol></td><td>SAIDI, SAIFI y CAIDI coinciden con la fórmula ponderada por kVA y cumplen CAIDI = SAIDI / SAIFI.<br><small><b>Evidencia:</b> Informe generado vs cálculo manual.</small></td></tr><tr data-modulo='OMS (Reports)' data-cat='Negativo' data-prio='Alta'><td><span class='mono'>TC-005-02</span><br><small>IMS-2.3.4.3-06 · AF-005</small></td><td><span class='badge cat-negativo'>Negativo</span><br><span class='prio prio-alta'>Alta</span></td><td><b>Transformadores con kVA nulo o igual a cero</b><br><small><b>Pre:</b> Dataset incluye un transformador sin kVA informado (null / 0).<br><b>Datos:</b> Weighting = &#x27;Installed Transformer kVA&#x27;.</small></td><td><ol class='pasos'><li>Generar reporte.</li></ol></td><td>No se produce error de división por cero; el sistema advierte y excluye o marca N/A.<br><small><b>Evidencia:</b> Aviso visible y ausencia de NaN/Infinity.</small></td></tr><tr data-modulo='OMS (Reports)' data-cat='Limite' data-prio='Media'><td><span class='mono'>TC-005-03</span><br><small>IMS-2.3.4.3-06 · AF-005</small></td><td><span class='badge cat-limite'>Limite</span><br><span class='prio prio-media'>Media</span></td><td><b>Periodo sin ninguna interrupción registrada</b><br><small><b>Pre:</b> Ámbito seleccionado sin interrupciones en el rango.<br><b>Datos:</b> Periodo vacío con Weighting = kVA y Clientes.</small></td><td><ol class='pasos'><li>Ejecutar ambos modos.</li></ol></td><td>SAIDI = 0, SAIFI = 0 y CAIDI = N/A (sin error aritmético).<br><small><b>Evidencia:</b> Captura del informe vacío.</small></td></tr><tr data-modulo='OMS (Reports)' data-cat='Regresion' data-prio='Alta'><td><span class='mono'>TC-005-04</span><br><small>IMS-2.3.4.3-06 · AF-005</small></td><td><span class='badge cat-regresion'>Regresion</span><br><span class='prio prio-alta'>Alta</span></td><td><b>Coincidencia del modo clásico ponderado por clientes</b><br><small><b>Pre:</b> Histórico validado antes del cambio.<br><b>Datos:</b> Weighting = &#x27;Number of Customers&#x27;.</small></td><td><ol class='pasos'><li>Ejecutar reporte clásico.</li></ol></td><td>Los resultados por clientes son idénticos a los informes previos a la mejora.<br><small><b>Evidencia:</b> Comparativa antes/después.</small></td></tr><tr data-modulo='OMS / SCADA' data-cat='Positivo' data-prio='Alta'><td><span class='mono'>TC-006-01</span><br><small>IMS-2.3.4.3-07 · AF-006</small></td><td><span class='badge cat-positivo'>Positivo</span><br><span class='prio prio-alta'>Alta</span></td><td><b>Preset YTD y desglose mensual desde el 1 de enero</b><br><small><b>Pre:</b> Datos históricos cargados de enero a agosto de 2026.<br><b>Datos:</b> Fecha = 18/08/2026; Vista = &#x27;YTD / Monthly Summary&#x27;.</small></td><td><ol class='pasos'><li>Seleccionar 18/08/2026.</li><li>Activar preset &#x27;YTD / Monthly Summary&#x27;.</li></ol></td><td>Muestra desglose mes a mes enero-agosto y acumulado exacto desde 01/01/2026.<br><small><b>Evidencia:</b> Captura de tabla mensual y total YTD.</small></td></tr><tr data-modulo='OMS / SCADA' data-cat='Negativo' data-prio='Media'><td><span class='mono'>TC-006-02</span><br><small>IMS-2.3.4.3-07 · AF-006</small></td><td><span class='badge cat-negativo'>Negativo</span><br><span class='prio prio-media'>Media</span></td><td><b>Selección de fecha futura no permitida</b><br><small><b>Pre:</b> Fecha del sistema anterior al 31/12/2026.<br><b>Datos:</b> Fecha futura = 31/12/2027.</small></td><td><ol class='pasos'><li>Intentar calcular YTD.</li></ol></td><td>Muestra validación o recorta a la fecha actual sin inventar proyecciones.<br><small><b>Evidencia:</b> Captura de aviso de validación.</small></td></tr><tr data-modulo='OMS / SCADA' data-cat='Limite' data-prio='Media'><td><span class='mono'>TC-006-03</span><br><small>IMS-2.3.4.3-07 · AF-006</small></td><td><span class='badge cat-limite'>Limite</span><br><span class='prio prio-media'>Media</span></td><td><b>Consulta YTD el primer día del año (01/01)</b><br><small><b>Pre:</b> Eventos registrados el 01/01/2026.<br><b>Datos:</b> Fecha = 01/01/2026; Vista = &#x27;YTD&#x27;.</small></td><td><ol class='pasos'><li>Ejecutar consulta YTD.</li></ol></td><td>Solo incluye enero (día 1) sin arrastrar registros del 31/12 del año anterior.<br><small><b>Evidencia:</b> Verificación de timestamps incluidos.</small></td></tr><tr data-modulo='OMS / SCADA' data-cat='Regresion' data-prio='Baja'><td><span class='mono'>TC-006-04</span><br><small>IMS-2.3.4.3-07 · AF-006</small></td><td><span class='badge cat-regresion'>Regresion</span><br><span class='prio prio-baja'>Baja</span></td><td><b>Selector clásico de rango Start Date / End Date</b><br><small><b>Pre:</b> Calendario de indicadores abierto.<br><b>Datos:</b> Start = 01/03/2026; End = 15/03/2026.</small></td><td><ol class='pasos'><li>Ejecutar filtro de rango libre.</li></ol></td><td>El filtro manual estándar mantiene su comportamiento original.<br><small><b>Evidencia:</b> Captura de rango libre.</small></td></tr><tr data-modulo='DMS-01 (Topology)' data-cat='Positivo' data-prio='Alta'><td><span class='mono'>TC-007-01</span><br><small>IMS-2.3.4.3-14 · AF-007</small></td><td><span class='badge cat-positivo'>Positivo</span><br><span class='prio prio-alta'>Alta</span></td><td><b>Upstream Trace histórico anterior a una conmutación</b><br><small><b>Pre:</b> SP-442 pasó de Feeder A a Feeder B el 15/05/2026.<br><b>Datos:</b> Service Point = &#x27;SP-442&#x27;; Fecha t = &#x27;10/05/2026 14:00&#x27;.</small></td><td><ol class='pasos'><li>Ejecutar &#x27;Upstream Trace at Date(t)&#x27;.</li></ol></td><td>Devuelve la cadena completa aguas arriba terminando en Feeder A / Subestación 1.<br><small><b>Evidencia:</b> Captura del árbol aguas arriba.</small></td></tr><tr data-modulo='DMS-01 (Topology)' data-cat='Negativo' data-prio='Media'><td><span class='mono'>TC-007-02</span><br><small>IMS-2.3.4.3-14 · AF-007</small></td><td><span class='badge cat-negativo'>Negativo</span><br><span class='prio prio-media'>Media</span></td><td><b>Consulta para Service Point inexistente o anterior a su alta</b><br><small><b>Pre:</b> SP-442 fue dado de alta el 01/01/2025.<br><b>Datos:</b> Fecha t = &#x27;01/01/2020 00:00&#x27;.</small></td><td><ol class='pasos'><li>Ejecutar traza histórica.</li></ol></td><td>Informa &#x27;Sin vigencia en la fecha consultada&#x27; sin arrojar error 500.<br><small><b>Evidencia:</b> Mensaje funcional y código HTTP 200/404 controlado.</small></td></tr><tr data-modulo='DMS-01 (Topology)' data-cat='Limite' data-prio='Alta'><td><span class='mono'>TC-007-03</span><br><small>IMS-2.3.4.3-14 · AF-007</small></td><td><span class='badge cat-limite'>Limite</span><br><span class='prio prio-alta'>Alta</span></td><td><b>Consulta en el minuto exacto de la conmutación</b><br><small><b>Pre:</b> Conmutación registrada a las 12:00:00 UTC del 15/05/2026.<br><b>Datos:</b> t1 = &#x27;15/05/2026 11:59:59&#x27;; t2 = &#x27;15/05/2026 12:00:00&#x27;.</small></td><td><ol class='pasos'><li>Ejecutar la consulta en t1 y en t2.</li></ol></td><td>En t1 devuelve Feeder A y en t2 devuelve Feeder B (límite determinista valid_from &lt;= t &lt; valid_to).<br><small><b>Evidencia:</b> Comparativa de ambas salidas.</small></td></tr><tr data-modulo='DMS-01 (Topology)' data-cat='Regresion' data-prio='Media'><td><span class='mono'>TC-007-04</span><br><small>IMS-2.3.4.3-14 · AF-007</small></td><td><span class='badge cat-regresion'>Regresion</span><br><span class='prio prio-media'>Media</span></td><td><b>Traza aguas arriba actual en tiempo real sin cambios</b><br><small><b>Pre:</b> Vista DMS actual abierta.<br><b>Datos:</b> SP-442 en fecha actual.</small></td><td><ol class='pasos'><li>Ejecutar traza estándar vigente.</li></ol></td><td>La traza en vivo actual muestra Feeder B / Subestación 2 igual que antes.<br><small><b>Evidencia:</b> Captura de traza actual.</small></td></tr><tr data-modulo='DMS-01 / IS&amp;R' data-cat='Positivo' data-prio='Alta'><td><span class='mono'>TC-008-01</span><br><small>IMS-2.3.4.4-03 · AF-008</small></td><td><span class='badge cat-positivo'>Positivo</span><br><span class='prio prio-alta'>Alta</span></td><td><b>Registro automático e inmutable tras conmutación de feeder</b><br><small><b>Pre:</b> SP-442 alimentado por Feeder A / Subestación 1.<br><b>Datos:</b> Conmutar SP-442 a Feeder B / Subestación 2.</small></td><td><ol class='pasos'><li>Ejecutar maniobra de conmutación.</li><li>Consultar Supply_Change_History.</li></ol></td><td>Queda registrada fila inmutable con Old_Feeder=A, New_Feeder=B, jerarquía hasta subestación y timestamp UTC.<br><small><b>Evidencia:</b> Fila del historial consultada.</small></td></tr><tr data-modulo='DMS-01 / IS&amp;R' data-cat='Negativo' data-prio='Alta'><td><span class='mono'>TC-008-02</span><br><small>IMS-2.3.4.4-03 · AF-008</small></td><td><span class='badge cat-negativo'>Negativo</span><br><span class='prio prio-alta'>Alta</span></td><td><b>Intento de borrado o modificación de registro histórico</b><br><small><b>Pre:</b> Existe al menos 1 registro en Supply_Change_History.<br><b>Datos:</b> Operación UPDATE o DELETE con usuario estándar de aplicación.</small></td><td><ol class='pasos'><li>Intentar modificar o eliminar la fila histórica.</li></ol></td><td>La operación es rechazada por la política de inmutabilidad (append-only).<br><small><b>Evidencia:</b> Error de permiso / registro intacto.</small></td></tr><tr data-modulo='DMS-01 / IS&amp;R' data-cat='Limite' data-prio='Media'><td><span class='mono'>TC-008-03</span><br><small>IMS-2.3.4.4-03 · AF-008</small></td><td><span class='badge cat-limite'>Limite</span><br><span class='prio prio-media'>Media</span></td><td><b>Múltiples conmutaciones consecutivas sin pérdida ni duplicado falso</b><br><small><b>Pre:</b> SP-442 en Feeder A.<br><b>Datos:</b> Secuencia: A-&gt;B, B-&gt;B (sin cambio real), B-&gt;C.</small></td><td><ol class='pasos'><li>Ejecutar las tres operaciones y revisar historial.</li></ol></td><td>Se guardan exactamente 2 registros reales (A-&gt;B y B-&gt;C); el no-cambio B-&gt;B no genera ruido.<br><small><b>Evidencia:</b> Listado cronológico de 2 filas.</small></td></tr><tr data-modulo='DMS-01 / IS&amp;R' data-cat='Regresion' data-prio='Media'><td><span class='mono'>TC-008-04</span><br><small>IMS-2.3.4.4-03 · AF-008</small></td><td><span class='badge cat-regresion'>Regresion</span><br><span class='prio prio-media'>Media</span></td><td><b>Colorización del mapa en modo Loop tras conmutación</b><br><small><b>Pre:</b> Interruptor abierto entre dos feeders en mapa DMS.<br><b>Datos:</b> Cerrar punto de enlace normalmente abierto.</small></td><td><ol class='pasos'><li>Observar mapa en modo Loop colorization.</li></ol></td><td>La colorización progresiva del mapa sigue comportándose igual tras añadir el trigger histórico.<br><small><b>Evidencia:</b> Captura del mapa DMS colorizado.</small></td></tr></tbody>
+    </table>
+  </section>
+</div>
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+function filtrar() {
+  const m = document.getElementById('f-mod').value;
+  const c = document.getElementById('f-cat').value;
+  const p = document.getElementById('f-prio').value;
+  const q = document.getElementById('f-txt').value.toLowerCase();
+  document.querySelectorAll('#tc-table tbody tr').forEach(tr => {
+    const ok = (!m || tr.dataset.modulo === m) && (!c || tr.dataset.cat === c) && (!p || tr.dataset.prio === p) && (!q || tr.innerText.toLowerCase().includes(q));
+    tr.style.display = ok ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

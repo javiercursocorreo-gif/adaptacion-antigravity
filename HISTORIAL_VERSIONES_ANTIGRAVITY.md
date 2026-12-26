@@ -1,5 +1,11 @@
 # HISTORIAL DE VERSIONES — ANTIGRAVITY EMPRESA & GITLAB
 
+## v1.10-empresa / Portal v2.7 (26/12/2026) — Análisis Funcional + Plan de Pruebas Exhaustivo (Determinista)
+- Añadidos `validar_analisis_y_pruebas.py` y `generar_paso2_analisis_y_pruebas.py` en `99_AUXILIAR_SISTEMA/motor_gap/` (puerta determinista de 0 errores + huellas SHA-256).
+- Añadidos datasets de ejemplo completos para los 8 requisitos parciales ADMS: `analisis_funcional_nuevos.json` (`AF-001`..`AF-008`) y `plan_pruebas_exhaustivo.json` (32 casos `TC-XXX-YY`, 4 categorías obligatorias: `Positivo`, `Negativo`, `Limite`, `Regresion`).
+- Actualizados `00_METODOLOGIA_GAP.md` (Sección 6), `AGENTS.md`, `GEMINI.md` y `.agents/skills/analista-gap/SKILL.md` manteniendo íntegra la Privacidad Reforzada v1.9.
+- Generado `WORKSPACE-ANTIGRAVITY-EMPRESA-2026-12-26.zip` y vista previa interactiva `PASO_2_ANALISIS_FUNCIONAL_Y_PRUEBAS.html` enlazada desde `index.html`.
+
 ## v1.6-empresa / Portal v2.2 (23/12/2026) — Guía Directa de Actualización + `00_FECHA_ULTIMA_ACTUALIZACION.txt`
 - Añadido `00_FECHA_ULTIMA_ACTUALIZACION.txt` al Core de Empresa, al actualizador y al ZIP `WORKSPACE-ANTIGRAVITY-EMPRESA-2026-12-23.zip`.
 - Creada la pantalla dedicada `ACTUALIZAR_KIT_EMPRESA.html` (sin botón suelto de script, cuadro verde claro, 3 pasos directos con `Actualiza mi Core` y aviso de estructura de carpetas).

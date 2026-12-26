@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa Mental: Anonimización · Antigravity Personal vs. Kiro Corporativo</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --card-2: #0f172a;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a78bfa;
+      --line: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #0b1120 72%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 26px 18px 60px;
+      line-height: 1.55;
+    }
+    .container { max-width: 1020px; margin: 0 auto; }
+    .top-nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .back { color: var(--accent); text-decoration: none; font-weight: 800; font-size: 0.94rem; }
+    .badge { display: inline-block; background: rgba(56,189,248,0.16); color: var(--accent); border: 1px solid rgba(56,189,248,0.45); padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; }
+    .hero { text-align: center; background: rgba(15,23,42,0.88); border: 1px solid var(--line); border-radius: 18px; padding: 24px 20px; margin-bottom: 22px; }
+    .hero h1 { font-size: clamp(1.5rem, 3vw, 2.05rem); margin: 10px 0 8px; }
+    .hero p { color: #cbd5e1; max-width: 720px; margin: 0 auto; font-size: 0.96rem; }
+
+    /* MAPA MENTAL */
+    .mindmap-wrap { background: rgba(15,23,42,0.78); border: 1px solid var(--line); border-radius: 18px; padding: 24px 18px; margin-bottom: 24px; }
+    .mm-center {
+      max-width: 420px; margin: 0 auto 18px; text-align: center;
+      background: linear-gradient(135deg, #0284c7, #1e40af);
+      color: #fff; border-radius: 16px; padding: 16px 20px;
+      border: 2px solid rgba(125,211,252,0.65);
+      box-shadow: 0 10px 30px rgba(2,132,199,0.28);
+    }
+    .mm-center strong { font-size: 1.08rem; display: block; }
+    .mm-center span { font-size: 0.85rem; color: #e0f2fe; }
+    .mm-arrow { text-align: center; color: #7dd3fc; font-size: 1.3rem; margin-bottom: 14px; font-weight: 900; }
+    .mm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .mm-node {
+      background: var(--card); border-radius: 14px; padding: 16px;
+      border: 2px solid var(--line); cursor: pointer; text-align: left;
+      color: var(--text); transition: transform 0.14s ease, border-color 0.14s ease;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .mm-node:hover { transform: translateY(-3px); }
+    .mm-node .n-num { font-size: 0.72rem; font-weight: 900; letter-spacing: 0.05em; text-transform: uppercase; opacity: 0.9; }
+    .mm-node h3 { font-size: 1.02rem; color: #fff; }
+    .mm-node p { font-size: 0.85rem; color: #cbd5e1; }
+    .mm-node .n-go { margin-top: auto; padding-top: 8px; font-size: 0.82rem; font-weight: 800; color: var(--accent); }
+    .n-amber { border-color: rgba(245,158,11,0.55); } .n-amber .n-num { color: #fde68a; }
+    .n-purple { border-color: rgba(167,139,250,0.55); } .n-purple .n-num { color: #ddd6fe; }
+    .n-green { border-color: rgba(34,197,94,0.55); } .n-green .n-num { color: #86efac; }
+    .n-blue { border-color: rgba(56,189,248,0.6); } .n-blue .n-num { color: #7dd3fc; }
+    .n-red { border-color: rgba(239,68,68,0.55); } .n-red .n-num { color: #fca5a5; }
+
+    /* BLOQUES DESARROLLADOS */
+    .block {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px 24px; margin-bottom: 18px; scroll-margin-top: 20px;
+    }
+    .block-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .block-head h2 { font-size: 1.24rem; color: #fff; }
+    .pill { font-size: 0.74rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; }
+    .pill-amber { background: rgba(245,158,11,0.2); color: #fde68a; }
+    .pill-purple { background: rgba(167,139,250,0.22); color: #ddd6fe; }
+    .pill-green { background: rgba(34,197,94,0.2); color: #86efac; }
+    .pill-blue { background: rgba(56,189,248,0.2); color: #bae6fd; }
+    .pill-red { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .block p { color: #e2e8f0; margin-bottom: 10px; font-size: 0.94rem; }
+    .block ul, .block ol { margin: 8px 0 12px 20px; color: #e2e8f0; font-size: 0.93rem; display: flex; flex-direction: column; gap: 6px; }
+    code { background: rgba(15,23,42,0.85); color: #fde68a; padding: 2px 6px; border-radius: 6px; font-size: 0.88em; }
+    .callout { border-radius: 12px; padding: 14px 16px; margin-top: 10px; font-size: 0.91rem; }
+    .callout-ok { background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.45); color: #dcfce7; }
+    .callout-warn { background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.45); color: #fef3c7; }
+    .callout-stop { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.45); color: #fee2e2; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; background: var(--card-2); border-radius: 10px; overflow: hidden; }
+    th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+    th { color: #bae6fd; background: rgba(2,132,199,0.16); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    .back-top { display: inline-block; margin-top: 10px; color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 700; }
+    footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 0.84rem; }
+    @media (max-width: 640px) { .block { padding: 18px 16px; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-nav">
+      <a href="index.html?v=20261226b" class="back">← Volver al Portal Antigravity Empresa</a>
+      <span class="badge">GUÍA VISUAL · v1.10 (26/12/2026)</span>
+    </div>
+
+    <div class="hero">
+      <span class="badge">ESTRUCTURA TIPO MAPA MENTAL · LENGUAJE CLARO</span>
+      <h1>🛡️ Anonimización: qué es cada pieza y cuándo hace falta</h1>
+      <p>Pensado para que puedas consultar cada parte <strong>por separado y en 1 minuto</strong>, sin mezclar conceptos ni interrumpirte en vacaciones.</p>
+    </div>
+
+    <!-- MAPA MENTAL VISUAL -->
+    <section id="mapa" class="mindmap-wrap">
+      <div class="mm-center">
+        <strong>🧭 Mapa Mental de Privacidad Documental</strong>
+        <span>Elige un bloque para ver qué es, para qué sirve y si te aplica</span>
+      </div>
+      <div class="mm-arrow">▼ ▼ ▼</div>
+      <div class="mm-grid">
+        <button type="button" class="mm-node n-amber" onclick="irA('b1')">
+          <span class="n-num">Bloque 1 · Dónde se guarda</span>
+          <h3>🗄️ Caja Fuerte Privada</h3>
+          <p><code>00_CAJA_FUERTE_PRIVADA/</code>: tus documentos originales intactos. La IA nunca entra aquí.</p>
+          <span class="n-go">Ver explicación →</span>
+        </button>
+
+        <button type="button" class="mm-node n-purple" onclick="irA('b2')">
+          <span class="n-num">Bloque 2 · Cómo se limpia</span>
+          <h3>🧼 Instrucción a Antigravity (en local)</h3>
+          <p>Le dices en el chat: <code>Anonimiza los documentos de mi caja fuerte</code> y él lanza el script local sin leer tus originales.</p>
+          <span class="n-go">Ver explicación →</span>
+        </button>
+
+        <button type="button" class="mm-node n-green" onclick="irA('b3')">
+          <span class="n-num">Bloque 3 · Qué lee la IA</span>
+          <h3>📄 Copias Limpias</h3>
+          <p><code>01_COPIAS_LIMPIAS/</code>: copias ciegas <code>doc_anon_*</code>. Es lo único que procesa Antigravity.</p>
+          <span class="n-go">Ver explicación →</span>
+        </button>
+
+        <button type="button" class="mm-node n-blue" onclick="irA('b4')">
+          <span class="n-num">Bloque 4 · La gran duda</span>
+          <h3>⚖️ Antigravity Personal vs. Kiro Corporativo</h3>
+          <p>¿Con licencia corporativa de Kiro ya NO hace falta anonimizar? Respuesta clara y matices.</p>
+          <span class="n-go">Ver comparativa →</span>
+        </button>
+
+        <button type="button" class="mm-node n-red" onclick="irA('b5')">
+          <span class="n-num">Bloque 5 · Si ya probaste v1</span>
+          <h3>🔄 Empezar limpio con v1.10</h3>
+          <p>Pasos exactos para repetir la prueba con anonimización automática + Análisis Funcional y Pruebas.</p>
+          <span class="n-go">Ver pasos →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- BLOQUE 1 -->
+    <section id="b1" class="block">
+      <div class="block-head">
+        <h2>1. 🗄️ Qué es la Caja Fuerte Privada (<code>00_CAJA_FUERTE_PRIVADA/</code>)</h2>
+        <span class="pill pill-amber">ORIGINALES</span>
+      </div>
+      <p>Es una carpeta normal dentro de tu ordenador donde depositas los documentos <strong>originales tal como te los pasó el cliente</strong> (PDF, Word, Excel, etc.).</p>
+      <ul>
+        <li><strong>La IA tiene prohibido abrirla, leerla o listarla.</strong> Está bloqueada también en <code>.gitignore</code> para que nunca se suba a GitHub ni a GitLab.</li>
+        <li>Sirve para <strong>no perder ni modificar nunca los originales</strong> mientras generas copias seguras para trabajar.</li>
+      </ul>
+      <div class="callout callout-ok"><strong>En resumen:</strong> mete aquí lo que tiene nombres reales, contratos o datos sensibles.</div>
+      <a class="back-top" href="#mapa">↑ Volver al mapa mental</a>
+    </section>
+
+    <!-- BLOQUE 2 -->
+    <section id="b2" class="block">
+      <div class="block-head">
+        <h2>2. 🧼 Qué es el Diccionario y el Anonimizador (<code>ANONIMIZAR_AQUI</code>)</h2>
+        <span class="pill pill-purple">100 % LOCAL</span>
+      </div>
+      <p>Solo tienes que <strong>dar una instrucción a Antigravity</strong> en tu chat:</p>
+      <div class="callout callout-ok" style="margin-bottom:12px;">
+        <strong>Instrucción exacta:</strong> <code>Anonimiza los documentos de mi caja fuerte</code>
+      </div>
+      <ul>
+        <li>Antigravity <strong>no abre ni lee los originales</strong> y <strong>no muestra nombres reales en el chat</strong>: se limita a ejecutar el script local <code>anonimizar_pdf_local.py</code> usando tu <code>diccionario_anonimizar.txt</code>.</li>
+        <li><strong><code>diccionario_anonimizar.txt</code>:</strong> tú escribes una lista simple de sustituciones (ej. <code>NombreReal=Cliente_A</code>). <em>Nunca pegues esa lista en el chat de la IA.</em></li>
+        <li>Al terminar genera copias ciegas (<code>doc_anon_YYYYMMDD_XXXX</code>) en <code>01_COPIAS_LIMPIAS/</code> con semáforo <strong>Self-Check</strong> (<code>[VERDE]</code> / <code>[ÁMBAR]</code> / <code>[ROJO]</code>).</li>
+        <li><em>Opción manual (si prefieres no pedirlo por chat):</em> doble clic en <code>ANONIMIZAR_AQUI</code> (<code>.command</code> en Mac / <code>.bat</code> en Windows).</li>
+      </ul>
+      <div class="callout callout-warn"><strong>Matiz honesto:</strong> sustituir nombres en local reduce mucho el riesgo (seudonimización), pero no sustituye una revisión humana de 5 segundos si el documento contiene tablas escaneadas o imágenes con texto.</div>
+      <a class="back-top" href="#mapa">↑ Volver al mapa mental</a>
+    </section>
+
+    <!-- BLOQUE 3 -->
+    <section id="b3" class="block">
+      <div class="block-head">
+        <h2>3. 📄 Qué son las Copias Limpias (<code>01_COPIAS_LIMPIAS/</code>)</h2>
+        <span class="pill pill-green">ZONA SEGURA IA</span>
+      </div>
+      <p>Aquí aparecen automáticamente las versiones ya anonimizadas (por ejemplo <code>doc_anon_20261226_0001.pdf</code>).</p>
+      <ul>
+        <li><strong>Son las únicas copias que le pasas a Antigravity</strong> (y también las que usas en <code>02_FUENTES_DATOS/</code> para lanzar el GAP, el Análisis Funcional y el Plan de Pruebas Exhaustivo).</li>
+        <li>Cuando terminas el informe, puedes revertir mentalmente <code>Cliente_A</code> usando tu diccionario local (que nunca salió de tu equipo).</li>
+      </ul>
+      <a class="back-top" href="#mapa">↑ Volver al mapa mental</a>
+    </section>
+
+    <!-- BLOQUE 4 -->
+    <section id="b4" class="block">
+      <div class="block-head">
+        <h2>4. ⚖️ Antigravity Personal vs. Kiro Corporativo: ¿cuándo hay que anonimizar?</h2>
+        <span class="pill pill-blue">LA GRAN DUDA</span>
+      </div>
+      <p><strong>Respuesta corta:</strong> la anonimización automática de este kit está pensada <strong>sobre todo para Antigravity en cuenta personal</strong>. Con <strong>Amazon Kiro en licencia corporativa</strong>, en general <strong>ya no hace falta anonimizar</strong> los documentos internos autorizados por tu empresa.</p>
+      <table>
+        <thead>
+          <tr><th>Herramienta / Cuenta</th><th>¿Anonimizar antes?</th><th>Por qué</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Antigravity en cuenta personal</strong> (<code>@gmail.com</code>, AI Plus / Pro)</td>
+            <td><strong>✅ SÍ, siempre</strong></td>
+            <td>No equivale a un contrato empresarial con <em>Zero Data Retention</em> ni cobertura NDA. Solo copias limpias (<code>01_COPIAS_LIMPIAS/</code>) o datos sintéticos.</td>
+          </tr>
+          <tr>
+            <td><strong>Amazon Kiro con licencia corporativa</strong> (aprobada por TI/Seguridad)</td>
+            <td><strong>🟢 En general NO</strong></td>
+            <td>Se rige por el acuerdo corporativo de tu empresa (AWS / DPA / sin entrenamiento con tus datos).</td>
+          </tr>
+          <tr>
+            <td><strong>Si usas las dos IAs a la vez</strong></td>
+            <td><strong>🔀 Depende del carril</strong></td>
+            <td>Documentos reales autorizados → <strong>Kiro corporativo</strong>. Pruebas rápidas o flujos en <strong>Antigravity personal</strong> → solo copias anonimizadas.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout callout-stop">
+        <strong>Única excepción en Kiro corporativo:</strong> si un cliente concreto prohíbe expresamente cualquier IA externa en su contrato NDA, o exige anonimizar datos personales (RGPD), manda siempre la indicación de ese contrato y de TI/Seguridad.
+      </div>
+      <a class="back-top" href="#mapa">↑ Volver al mapa mental</a>
+    </section>
+
+    <!-- BLOQUE 5 -->
+    <section id="b5" class="block">
+      <div class="block-head">
+        <h2>5. 🔄 Si ya probaste la v1 con originales: cómo empezar limpio en v1.10</h2>
+        <span class="pill pill-red">REINICIO LIMPIO</span>
+      </div>
+      <p>Si en tu primera prueba (en cuenta personal) usaste los documentos originales sin anonimizar, lo más limpio es reiniciar así cuando vuelvas de vacaciones:</p>
+      <ol>
+        <li>Guarda tus documentos originales en una carpeta aparte y <strong>borra la carpeta de la prueba anterior</strong> (y abre un chat nuevo en Antigravity).</li>
+        <li>Descarga el nuevo Kit <strong><code>v1.10</code></strong> desde el portal principal.</li>
+        <li>Mete los originales en <strong><code>00_CAJA_FUERTE_PRIVADA/</code></strong>.</li>
+        <li>Escribe en el chat: <code>Anonimiza los documentos de mi caja fuerte</code> (o usa el doble clic <code>ANONIMIZAR_AQUI</code>).</li>
+        <li>Con las copias limpias de <strong><code>01_COPIAS_LIMPIAS/</code></strong>, lanza el ciclo completo determinista: <strong>GAP → Análisis Funcional (<code>AF-XXX</code>) → Plan de Pruebas Exhaustivo (<code>TC-XXX-YY</code>)</strong>.</li>
+      </ol>
+      <div class="callout callout-ok"><strong>Sin prisas:</strong> cuando instales Kiro corporativo a la vuelta de vacaciones, la estructura del Kit se puede migrar en 5 minutos usando el documento <code>05. Arquitectura y Puente Directo a Kiro</code>.</div>
+      <a class="back-top" href="#mapa">↑ Volver al mapa mental</a>
+    </section>
+
+    <footer>
+      Portal Antigravity Empresa · Guía de Anonimización (Mapa Mental) · Actualizado el 26/12/2026
+    </footer>
+  </div>
+
+  <script>
+    function irA(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  </script>
+</body>
+</html>
