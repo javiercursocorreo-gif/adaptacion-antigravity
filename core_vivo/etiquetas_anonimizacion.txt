@@ -60,6 +60,44 @@ Domicilio fiscal
 Lugar de suministro
 
 # --- Seguros, banca y contratos ---
+Ordenante
+Datos del ordenante
+Beneficiario
+Datos del beneficiario
+Destinatario
+Destinataria
+A favor de
+De parte de
+Emisor
+Receptor
+Titular de la cuenta de cargo
+Titular de la cuenta de abono
+BIC
+SWIFT
+Concepto
+Referencia
+Pasaporte
+N.º de cliente
+Nº cliente
+N.º de factura
+Nº factura
+N.º de cuenta
+Nº cuenta
+Razón social
+Matrícula
+Bastidor
+Localizador
+Pasajero
+Pasajera
+Huésped
+Arrendador
+Arrendatario
+Inquilino
+Propietario
+Notario
+N.º de protocolo
+Cónyuge
+Titular catastral
 Tomador
 Tomadora
 Conductor habitual

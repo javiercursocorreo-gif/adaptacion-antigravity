@@ -131,12 +131,65 @@ def extract_with_pure_python(pdf_path: str) -> str:
     return "\n".join(chunks)
 
 
+def extract_with_macos_vision_ocr(pdf_path: str) -> str:
+    """OCR 100% local en macOS usando PDFKit + Apple Vision (sin internet ni instalaciones)."""
+    if sys.platform != "darwin" or not shutil.which("osascript"):
+        return ""
+    jxa = (
+        'ObjC.import("PDFKit");'
+        'ObjC.import("AppKit");'
+        'ObjC.import("Vision");'
+        'function run(argv) {'
+        '  var url = $.NSURL.fileURLWithPath(argv[0]);'
+        '  var doc = $.PDFDocument.alloc.initWithURL(url);'
+        '  if (!doc || doc.isNil()) return "";'
+        '  var out = [];'
+        '  var maxPages = Math.min(doc.pageCount, 30);'
+        '  for (var i = 0; i < maxPages; i++) {'
+        '    var page = doc.pageAtIndex(i);'
+        '    if (!page || page.isNil()) continue;'
+        '    var img = page.thumbnailOfSizeForBox($.NSMakeSize(1600, 2200), $.kPDFDisplayBoxMediaBox);'
+        '    if (!img || img.isNil()) continue;'
+        '    var tiff = img.TIFFRepresentation;'
+        '    if (!tiff || tiff.isNil()) continue;'
+        '    var req = $.VNRecognizeTextRequest.alloc.init;'
+        '    req.recognitionLevel = $.VNRequestTextRecognitionLevelAccurate;'
+        '    req.usesLanguageCorrection = true;'
+        '    var handler = $.VNImageRequestHandler.alloc.initWithDataOptions(tiff, $({}));'
+        '    var ok = handler.performRequestsError($([req]), null);'
+        '    if (!ok) continue;'
+        '    var results = req.results;'
+        '    if (!results || results.isNil()) continue;'
+        '    for (var j = 0; j < results.count; j++) {'
+        '      var obs = results.objectAtIndex(j);'
+        '      var cands = obs.topCandidates(1);'
+        '      if (cands && cands.count > 0) {'
+        '        out.push(ObjC.unwrap(cands.objectAtIndex(0).string));'
+        '      }'
+        '    }'
+        '  }'
+        '  return out.join("\\n");'
+        '}'
+    )
+    try:
+        res = subprocess.run(
+            ["osascript", "-l", "JavaScript", "-e", jxa, os.path.abspath(pdf_path)],
+            capture_output=True, text=True, timeout=120
+        )
+        if res.returncode == 0 and res.stdout.strip():
+            return res.stdout
+    except Exception:
+        pass
+    return ""
+
+
 def extract_pdf_text(pdf_path: str):
     for fn, name in [
         (extract_with_macos_pdfkit, "macOS PDFKit (nativo)"),
         (extract_with_windows_word_com, "Windows Word COM (nativo)"),
         (extract_with_pdftotext, "pdftotext"),
         (extract_with_pure_python, "Python zlib (básico)"),
+        (extract_with_macos_vision_ocr, "macOS Vision OCR (local)"),
     ]:
         txt = fn(pdf_path)
         if len(txt.strip()) >= 30:
@@ -172,9 +225,12 @@ def anonymize_text(text: str, custom_words: list, common_labels: list = None):
     # 1. Identificadores universales y españoles
     apply("IBAN", r"\b[A-Za-z]{2}\d{2}[\s-]?(?:\d{4}[\s-]?){4,6}\d{0,4}\b", "[IBAN OCULTO]", flags=re.I)
     apply("CUPS", r"\bES\d{16}[A-Za-z]{2}(?:\d[A-Za-z])?\b", "[CUPS OCULTO]", flags=re.I)
+    apply("RefCatastral", r"\b\d{7}[A-Z]{2}\d{4}[A-Z]\d{4}[A-Z]{2}\b", "[REF. CATASTRAL OCULTA]", flags=re.I)
     apply("CCC", r"\b\d{4}[\s-]\d{4}[\s-]\d{2}[\s-]\d{10}\b", "[CUENTA CCC OCULTA]")
     apply("Tarjeta", r"\b(?:\d{4}[\s-]){3}\d{4}\b", "[TARJETA OCULTA]")
     apply("Tarjeta 16d", r"(?<!\d)\d{16}(?!\d)", "[TARJETA OCULTA]")
+    apply("Matrícula", r"\b\d{4}[\s\-]?[BCDFGHJKLMNPRSTVWXYZ]{3}\b", "[MATRÍCULA OCULTA]")
+    apply("Bastidor/VIN", r"\b(?=[A-HJ-NPR-Z0-9]*\d)(?=[A-HJ-NPR-Z0-9]*[A-HJ-NPR-Z])[A-HJ-NPR-Z0-9]{17}\b", "[BASTIDOR OCULTO]")
     apply("NAF/SS", r"\b\d{2}[\s/\-]\d{7,8}[\s/\-]\d{2}\b", "[NAF/SS OCULTO]")
     apply("NIE", r"\b[XYZxyz][-\s.]?\d{7}[-\s.]?[A-Za-z]\b", "[NIE OCULTO]")
     apply("DNI", r"\b\d{1,2}[.\s]?\d{3}[.\s]?\d{3}[-\s]?[A-Za-z]\b", "[DNI OCULTO]")
@@ -188,7 +244,7 @@ def anonymize_text(text: str, custom_words: list, common_labels: list = None):
         ("Nombre/Paciente",
          r"(?im)((?:paciente|nombre\s+y\s+apellidos|apellidos\s+y\s+nombre|nombre|apellidos|titular|asegurad[oa]|solicitante|cliente|raz[oó]n\s+social)\s*[:.]\s*\r?\n?\s*)([^\n;|]{2,80})"),
         ("Médico/Colegiado",
-         r"(?im)((?:dr\.?|dra\.?|doctor(?:a)?|facultativo|firmado\s+por|directora?\s+t[eé]cnica?|colegiad[oa]|n[º°o\.]*\s*col\.?|m[eé]dico\s+responsable)\s*[:.]?\s*)([^\n;|]{2,65})"),
+         r"(?im)(\b(?:dr\.|dra\.|doctor(?:a)?|facultativo|firmado\s+por|directora?\s+t[eé]cnica?|colegiad[oa]|n[º°o\.]*\s*col\.?|m[eé]dico\s+responsable)\s*[:.]?\s+|\b(?:dr|dra)\s+)([^\n;|]{2,65})"),
         ("Fecha nacimiento",
          r"(?im)((?:fecha\s+de\s+nacimiento|f\.?\s*nac\.?|f\.?\s*nacimiento|nacim\.?|nacimiento|f\.?n\.?)\s*[:.]\s*\r?\n?\s*)(\d{1,2}[/\-.]\d{1,2}[/\-.]\d{2,4}|\d{1,2}[/\-.](?:ene|feb|mar|abr|may|jun|jul|ago|sep|sept|oct|nov|dic)[/\-.]\d{2,4}|\d{1,2}\s+de\s+[a-záéíóú]+\s+de\s+\d{4})"),
         ("Domicilio/Dirección",
@@ -196,7 +252,7 @@ def anonymize_text(text: str, custom_words: list, common_labels: list = None):
         ("Dirección postal",
          r"(?im)\b((?:C/|CL\.?|CALLE|AV\.?|AVDA\.?|AVENIDA|PZA\.?|PLAZA|Pº|PASEO|TRAV\.?|CTRA\.?)\s+[A-ZÁÉÍÓÚÑ][^,\n]{2,55})"),
         ("CP+Ciudad",
-         r"\b(?:0[1-9]|[1-4]\d|5[0-2])\d{3}\s+[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s\-]{2,26}\b"),
+         r"\b(?:0[1-9]|[1-4]\d|5[0-2])\d{3}[ \t]+[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ \t\-]{2,26}\b"),
         ("Centro/Clínica",
          r"(?im)\b((?:centro\s+m[eé]dico|cl[ií]nica|hospital\s+(?:universitario\s+)?)[A-ZÁÉÍÓÚÑ][^,\n;|]{2,45})"),
         ("Póliza/Contrato/Historia",
@@ -219,6 +275,44 @@ def anonymize_text(text: str, custom_words: list, common_labels: list = None):
                 return f"{m.group(1)}[{lbl.upper()} OCULTO]"
             text = re.sub(pat, _sub, text)
 
+    # 2b. Heurística "bloque postal de factura": las 1-2 líneas justo encima de [CP+CIUDAD OCULTO]
+    # o la línea justo encima de [DIRECCIÓN POSTAL OCULTO] suelen ser la calle sin prefijo y el nombre/razón social.
+    postal_ignore = (
+        "factura", "albaran", "albarán", "presupuesto", "documento", "numero", "número",
+        "pagina", "página", "fecha", "total", "base", "iva", "i.v.a", "importe",
+        "descripcion", "descripción", "articulo", "artículo", "cantidad", "precio",
+        "observaciones", "vencimientos", "domiciliacion", "domiciliación", "oficina",
+        "www.", "http", "forma de pago", "subtotal", "descuento", "portas", "portes",
+        "unidad", "unidades", "eur", "nif", "cif", "dni", "iban", "cuenta",
+    )
+    lines = text.splitlines()
+    for i, ln in enumerate(lines):
+        if "[CP+CIUDAD OCULTO]" in ln or "[DIRECCIÓN POSTAL OCULTO]" in ln:
+            max_check = 2 if "[CP+CIUDAD OCULTO]" in ln else 1
+            checked = 0
+            for back in range(1, 5):
+                j = i - back
+                if j < 0 or checked >= max_check:
+                    break
+                cand = lines[j].strip()
+                if not cand:
+                    continue
+                if cand.startswith("[") and "OCULT" in cand:
+                    continue
+                checked += 1
+                if len(cand) < 3 or len(cand) > 65:
+                    continue
+                cand_low = cand.lower()
+                if any(k in cand_low for k in postal_ignore):
+                    break
+                if re.search(r"\d+[.,]\d{2}|€|%", cand):
+                    break
+                if re.fullmatch(r"[\d\s\-/.]+", cand):
+                    continue
+                lines[j] = "[NOMBRE/DIRECCIÓN OCULTO]"
+                counts["Bloque postal (sin etiqueta)"] = counts.get("Bloque postal (sin etiqueta)", 0) + 1
+    text = "\n".join(lines)
+
     # 3. Segunda pasada automática insensible a tildes (caza cabeceras/pies sin etiqueta, incluso tokens >= 3 letras)
     stop_tokens = {
         "del", "los", "las", "san", "sta", "don", "dna", "dra", "sra", "srs",
@@ -233,6 +327,12 @@ def anonymize_text(text: str, custom_words: list, common_labels: list = None):
         "oct", "nov", "dic", "enero", "febrero", "marzo", "abril", "mayo",
         "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
         "hdl", "ldl", "got", "gpt", "ggt", "ldh", "vcm", "hcm", "rdw", "vpm", "ast", "alt",
+        "tipo", "una", "uno", "dos", "tres", "mas", "que", "esta", "este", "ese", "esa",
+        "todo", "todos", "cada", "otro", "otra", "nota", "pago", "banco", "iva", "mes",
+        "ano", "dia", "tel", "fax", "num", "ref", "cod", "comercial", "cuenta", "importe",
+        "saldo", "orden", "banco", "entidad", "codigo", "numero", "razon", "social",
+        "servicio", "contrato", "poliza", "recibo", "detalle", "concepto", "euros", "eur",
+        "pagina", "documento", "unidad", "unidades", "precio", "descuento", "base",
     }
     auto_tokens = set()
     for full in captured_names:
@@ -243,7 +343,7 @@ def anonymize_text(text: str, custom_words: list, common_labels: list = None):
             parts = [p.strip() for p in cleaned.split(",", 1)]
             if len(parts) == 2 and parts[0] and parts[1]:
                 auto_tokens.add(f"{parts[1]} {parts[0]}")
-        for tok in re.findall(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{3,}", cleaned):
+        for tok in re.findall(r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{4,}", cleaned):
             if strip_accents(tok).lower() not in stop_tokens:
                 auto_tokens.add(tok)
 
@@ -252,27 +352,28 @@ def anonymize_text(text: str, custom_words: list, common_labels: list = None):
         pat_tok = r"(?<![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])" + tok_pat + r"(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])"
         apply("Nombre repetido (cabecera/pie)", pat_tok, "[NOMBRE OCULTO]", flags=re.I)
 
-    # 4. Fechas de nacimiento sin etiqueta (texto o numérica) solo si año < 2010
-    def _sub_dob(m):
-        year = int(m.group(2))
-        if year < 2010:
-            counts["Fecha nacimiento"] = counts.get("Fecha nacimiento", 0) + 1
-            return "[FECHA NACIMIENTO OCULTA]"
-        return m.group(0)
-
-    text = re.sub(
-        r"\b(\d{1,2}[/\-.](?:Ene|Feb|Mar|Abr|May|Jun|Jul|Ago|Sep|Sept|Oct|Nov|Dic)[/\-.](19\d{2}|200\d))\b",
-        _sub_dob, text, flags=re.I
+    # 4. Ocultar TODAS las fechas (numéricas y de texto, cualquier año)
+    apply(
+        "Fecha",
+        r"\b\d{1,2}[/\-.](?:Ene|Feb|Mar|Abr|May|Jun|Jul|Ago|Sep|Sept|Oct|Nov|Dic)[/\-.]\d{2,4}\b",
+        "[FECHA OCULTA]", flags=re.I
     )
-    text = re.sub(
-        r"\b(\d{1,2}[/\-.]\d{1,2}[/\-.](19\d{2}|200\d))\b",
-        _sub_dob, text
+    apply(
+        "Fecha",
+        r"\b\d{1,2}\s+de\s+(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\s+de\s+\d{4}\b",
+        "[FECHA OCULTA]", flags=re.I
+    )
+    apply(
+        "Fecha",
+        r"\b\d{1,2}[/\-.]\d{1,2}[/\-.](?:19|20)\d{2}\b",
+        "[FECHA OCULTA]"
     )
 
     # 5. Etiquetas comunitarias (etiquetas_anonimizacion.txt) — oculta el valor tras cada etiqueta
+    # (con ':' / '.' en la misma línea o salto de línea, o sin ':' cuando la etiqueta va sola en su línea)
     for lbl in sorted({x.strip() for x in common_labels if x.strip()}, key=len, reverse=True):
         lbl_pat = build_accent_insensitive_pattern(lbl).replace(r"\ ", r"\s+")
-        pat_lbl = r"(?im)((?<![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])" + lbl_pat + r"\s*[:.]\s*\r?\n?\s*)([^\n;|]{2,80})"
+        pat_lbl = r"(?im)((?<![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])" + lbl_pat + r"(?:\s*[:.]\s*\r?\n?\s*|[ \t]*\r?\n[ \t]*))([^\n;|]{2,80})"
         def _sub_common(m):
             val = m.group(2).strip()
             if val.startswith("[") and "OCULT" in val:
@@ -405,11 +506,113 @@ def write_clean_pdf(out_path: str, body_text: str):
     return len(page_streams)
 
 
+def file_sha256_short(path: str) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()[:16]
+
+
+def load_dictionaries(src_path: str, script_dir: str):
+    """Carga etiquetas comunitarias y diccionario personal local sin imprimir datos reales."""
+    common_labels = []
+    seen_lbl = set()
+    for cand in [
+        os.path.join(script_dir, "etiquetas_anonimizacion.txt"),
+        os.path.join(os.path.dirname(src_path), "etiquetas_anonimizacion.txt"),
+    ]:
+        if os.path.isfile(cand):
+            with open(cand, "r", encoding="utf-8", errors="ignore") as f:
+                for ln in f:
+                    ln = ln.strip().rstrip(":.")
+                    if ln and not ln.startswith("#") and ln.lower() not in seen_lbl:
+                        seen_lbl.add(ln.lower())
+                        common_labels.append(ln)
+
+    custom = []
+    seen_c = set()
+    for cand in [
+        os.path.join(os.path.dirname(src_path), "diccionario_anonimizar.txt"),
+        os.path.join(script_dir, "diccionario_anonimizar.txt"),
+        os.path.join(os.path.dirname(script_dir), "04_COMANDOS", "diccionario_anonimizar.txt"),
+        os.path.join(os.path.dirname(script_dir), "00_CAJA_FUERTE_PRIVADA", "diccionario_anonimizar.txt"),
+    ]:
+        if os.path.isfile(cand):
+            with open(cand, "r", encoding="utf-8", errors="ignore") as f:
+                for ln in f:
+                    ln = ln.strip()
+                    if ln and not ln.startswith("#"):
+                        val = ln.split("=")[0].strip()
+                        if val and val.lower() not in seen_c:
+                            seen_c.add(val.lower())
+                            custom.append(val)
+    return common_labels, custom
+
+
 def main():
+    import json
     ap = argparse.ArgumentParser(description="Anonimizador local de PDF v1.9 (100% offline)")
-    ap.add_argument("pdf", help="Ruta al archivo PDF original")
-    ap.add_argument("--salida", default="", help="Carpeta de salida (por defecto 01_COPIAS_LIMPIAS/)")
+    ap.add_argument("pdf", nargs="?", default="", help="Ruta al archivo PDF original")
+    ap.add_argument("--carpeta", default="", help="Modo lote silencioso: procesa PDFs nuevos sin mostrar nombres originales")
+    ap.add_argument("--salida", default="", help="Carpeta de salida (por defecto LIMPIOS/ o 01_COPIAS_LIMPIAS/)")
     args = ap.parse_args()
+
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+
+    if args.carpeta:
+        folder = os.path.abspath(args.carpeta)
+        if not os.path.isdir(folder):
+            print("ERROR: No se encuentra la carpeta indicada.")
+            sys.exit(1)
+        out_dir = os.path.abspath(args.salida) if args.salida else os.path.join(folder, "LIMPIOS")
+        os.makedirs(out_dir, exist_ok=True)
+        reg_path = os.path.join(out_dir, ".registro_huellas.json")
+        reg = {}
+        if os.path.isfile(reg_path):
+            try:
+                with open(reg_path, "r", encoding="utf-8") as f:
+                    reg = json.load(f)
+            except Exception:
+                reg = {}
+
+        common_labels, custom = load_dictionaries(folder, script_dir)
+        nuevos = saltados = escaneados = 0
+        for entry in sorted(os.listdir(folder)):
+            if not entry.lower().endswith(".pdf"):
+                continue
+            src = os.path.join(folder, entry)
+            if not os.path.isfile(src):
+                continue
+            fp = file_sha256_short(src)
+            existing = reg.get(fp)
+            if existing and os.path.isfile(os.path.join(out_dir, existing)):
+                saltados += 1
+                continue
+            text, method = extract_pdf_text(src)
+            if not text:
+                escaneados += 1
+                continue
+            clean, counts = anonymize_text(text, custom, common_labels)
+            level, alerts = self_check_residual(clean)
+            stamp = datetime.date.today().strftime("%Y%m%d")
+            token = secrets.token_hex(2)
+            out_name = f"doc_anon_{stamp}_{token}.pdf"
+            out_pdf = os.path.join(out_dir, out_name)
+            write_clean_pdf(out_pdf, clean)
+            reg[fp] = out_name
+            nuevos += 1
+            print(f"OK | {out_name} | Ocultados: {sum(counts.values())} | SELF-CHECK [{level}]")
+
+        with open(reg_path, "w", encoding="utf-8") as f:
+            json.dump(reg, f, indent=2)
+        print(f"RESUMEN | Etiquetas: {len(common_labels)} | Personal: {len(custom)} | Nuevos: {nuevos} | Saltados: {saltados} | Escaneados sin texto: {escaneados}")
+        return
+
+    if not args.pdf:
+        print("ERROR: Indica un archivo PDF o usa --carpeta <ruta>.")
+        sys.exit(1)
 
     src = os.path.abspath(args.pdf)
     if not os.path.isfile(src):
@@ -422,36 +625,7 @@ def main():
         print("Plan B: si es papel, tapa la cabecera con un papelito antes de hacer la foto.")
         sys.exit(2)
 
-    # Carga diccionario comunitario de etiquetas genéricas (se actualiza desde core_vivo/)
-    common_labels = []
-    seen_lbl = set()
-    script_dir = os.path.dirname(os.path.abspath(__file__))
-    for cand in [
-        os.path.join(script_dir, "etiquetas_anonimizacion.txt"),
-        os.path.join(os.path.dirname(src), "etiquetas_anonimizacion.txt"),
-    ]:
-        if os.path.isfile(cand):
-            with open(cand, "r", encoding="utf-8", errors="ignore") as f:
-                for ln in f:
-                    ln = ln.strip().rstrip(":.")
-                    if ln and not ln.startswith("#") and ln.lower() not in seen_lbl:
-                        seen_lbl.add(ln.lower())
-                        common_labels.append(ln)
-
-    # Carga diccionario personal local (opcional, típico del Consultor; nunca se sube al chat)
-    custom = []
-    for cand in [
-        os.path.join(os.path.dirname(src), "diccionario_anonimizar.txt"),
-        os.path.join(script_dir, "diccionario_anonimizar.txt"),
-        os.path.join(os.path.dirname(script_dir), "04_COMANDOS", "diccionario_anonimizar.txt"),
-    ]:
-        if os.path.isfile(cand):
-            with open(cand, "r", encoding="utf-8", errors="ignore") as f:
-                for ln in f:
-                    ln = ln.strip()
-                    if ln and not ln.startswith("#"):
-                        custom.append(ln.split("=")[0].strip())
-
+    common_labels, custom = load_dictionaries(src, script_dir)
     clean, counts = anonymize_text(text, custom, common_labels)
     level, alerts = self_check_residual(clean)
 

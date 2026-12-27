@@ -18,9 +18,8 @@ ARCHIVOS_CORE = [
     (".agents/skills/verifica/SKILL.md", ".agents/skills/verifica/SKILL.md"),
     (".agents/skills/relevo/SKILL.md", ".agents/skills/relevo/SKILL.md"),
     ("anonimizar_pdf_local.py", "04_COMANDOS/anonimizar_pdf_local.py"),
+    ("buscar_copia_anon.py", "04_COMANDOS/buscar_copia_anon.py"),
     ("etiquetas_anonimizacion.txt", "04_COMANDOS/etiquetas_anonimizacion.txt"),
-    ("ANONIMIZAR_AQUI.command", "04_COMANDOS/ANONIMIZAR_AQUI.command"),
-    ("ANONIMIZAR_AQUI.bat", "04_COMANDOS/ANONIMIZAR_AQUI.bat"),
 ]
 # NOTA: Nunca se sobrescribe 04_COMANDOS/diccionario_anonimizar.txt (privado del consultor).
 

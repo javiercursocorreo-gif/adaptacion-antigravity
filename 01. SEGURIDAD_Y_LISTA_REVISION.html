@@ -111,29 +111,22 @@
     </div>
 
     <div class="card" style="margin-top:16px; border: 2px solid #22c55e; background: rgba(20,83,45,0.22);">
-      <h2 style="color:#86efac;">🔒 Solución: Las 5 Condiciones de Privacidad Blindada (Core v1.9 · 25/12/2026)</h2>
-      <p class="muted" style="color:#e2e8f0; margin-bottom:10px;">Así cerramos esos 5 riesgos en cada documento sensible o bajo NDA (<em>Core</em> = el archivo de reglas internas que obedece Antigravity):</p>
+      <h2 style="color:#86efac;">🔒 Solución: Tu Caja Fuerte Privada (Core v1.12 · 27/12/2026)</h2>
+      <p class="muted" style="color:#e2e8f0; margin-bottom:10px;">El script <code>04_COMANDOS/anonimizar_pdf_local.py</code> corre <strong>100 % en local</strong> (sin internet). Es ciego: <strong>ni Antigravity ni Google ven jamás tu PDF original, ni su texto, ni su nombre de archivo</strong> — ni siquiera si en la primera pasada se escapa algún dato.</p>
       <ol style="padding-left:20px; color:#e2e8f0; font-size:0.92rem; display:flex; flex-direction:column; gap:6px;">
-        <li><strong>Solo Antigravity (obligatorio):</strong> no uses Gemini web abierto para documentos confidenciales.</li>
-        <li><strong><code>00_CAJA_FUERTE_PRIVADA/</code> dentro del workspace (prohibido abrir/subir):</strong> guarda los originales ahí (siempre arriba para no perderlos en <code>Documentos</code>). Antigravity tiene <strong>orden expresa en el Core de no abrir, leer, listar ni subir</strong> esa carpeta (y <code>.gitignore</code> la bloquea).</li>
-        <li><strong>Telemetría en <code>off</code> (la haces tú):</strong> si usas cuenta personal, desactiva <em>Telemetry Level</em> en Ajustes. <strong>Línea roja NDA:</strong> en cuenta personal prohibido subir pliegos reales de cliente bajo NDA.</li>
-        <li><strong>Anonimizado 100 % en local antes de leer:</strong> usa <code>ANONIMIZAR_AQUI.command</code>/<code>.bat</code> o <code>anonimizar_pdf_local.py</code> (para PDF) y <code>04_COMANDOS/anonimizar_documentos.py</code> (para DOCX/TXT/CSV). La copia limpia sale en <code>01_COPIAS_LIMPIAS/</code> con nombre ciego (<code>doc_anon_YYYYMMDD_XXXX.pdf</code>) y semáforo <strong>Self-Check</strong> (<code>[VERDE]/[ÁMBAR]/[ROJO]</code>).</li>
-        <li><strong>Solo copias limpias y subidas controladas (regla a fuego en el Core):</strong> Antigravity nunca procesa ni sube originales sensibles, solo copias ciegas anonimizadas. <em>(Seudonimización local ≠ anonimización absoluta RGPD.)</em></li>
+        <li><strong>2 carpetas pegadas (ya creadas en el ZIP):</strong> mete tus originales en <code>00_CAJA_FUERTE_PRIVADA/</code> (sin cambiarles el nombre); las copias ciegas <code>doc_anon_YYYYMMDD_XXXX.pdf</code> salen solas en <code>00_CAJA_FUERTE_PRIVADA_COPIAS_ANONIMIZADAS/</code>.</li>
+        <li><strong>Tu mapa personal (<code>00_INDICE_LOCAL_SOLO_TUYO.txt</code>):</strong> lista privada dentro de <code>00_CAJA_FUERTE_PRIVADA/</code> para que <strong>tú</strong> sepas qué código <code>doc_anon_...pdf</code> corresponde a cada original. Antigravity <strong>nunca la lee ni se sube</strong>.</li>
+        <li><strong>Anonimiza por chat (sin comandos ni duplicados):</strong> cada vez que metas un documento nuevo en <code>00_CAJA_FUERTE_PRIVADA/</code>, dile a Antigravity <strong>«Anonimiza mi caja fuerte»</strong>. El script <strong>salta automáticamente</strong> los ya procesados (<code>SHA-256</code>). En Mac incluye además <strong>OCR local nativo de Apple (Vision)</strong> para PDFs escaneados.</li>
+        <li><strong>Revisión de 5 s + etiquetas nuevas:</strong> abre la copia ciega en local antes de usarla con IA. Si se escapó una etiqueta genérica, <strong>dile a Antigravity solo el nombre de la etiqueta</strong> (sin el dato real) para añadirla a <code>04_COMANDOS/etiquetas_anonimizacion.txt</code>.</li>
+        <li><strong>Búsqueda ciega por tema:</strong> cuando digas <strong>«Analízame el pliego de logística»</strong>, <strong>no hace falta que le digas qué archivo <code>doc_anon_...pdf</code> es</strong> — Antigravity lo encuentra solo en local con <code>04_COMANDOS/buscar_copia_anon.py</code> sin ver el nombre original.</li>
+        <li><strong>Telemetría en <code>off</code> + Línea roja NDA:</strong> en cuenta personal (<code>@gmail.com</code>) prohibido subir pliegos reales bajo NDA. <em>(Seudonimización local ≠ anonimización absoluta RGPD.)</em></li>
       </ol>
       <div style="margin-top:14px; padding:14px 16px; border-radius:10px; background:rgba(2,132,199,0.18); border:1px solid rgba(56,189,248,0.55); color:#e0f2fe; font-size:0.9rem;">
-        <strong style="color:#7dd3fc;">📘 Cómo ir alimentando tu anonimizador personal (día a día del Consultor):</strong>
-        <p style="margin-top:6px;">El Kit trae <strong>dos capas</strong> separadas para que nunca pierdas tus datos al actualizar:</p>
+        <strong style="color:#7dd3fc;">📘 Cómo alimentar tu diccionario personal (Consultor):</strong>
         <ul style="padding-left:18px; margin-top:6px; display:flex; flex-direction:column; gap:4px;">
-          <li><strong>Base común (<code>04_COMANDOS/etiquetas_anonimizacion.txt</code>):</strong> solo etiquetas genéricas (p. ej. <em>Referencia catastral</em>, <em>N.º de suministro</em>, <em>Médico peticionario</em>). Se actualiza sola desde el Kit.</li>
-          <li><strong>Tu diccionario personal (<code>04_COMANDOS/diccionario_anonimizar.txt</code>):</strong> privado en tu ordenador. El actualizador <strong>nunca lo sobrescribe</strong> ni se sube a GitHub.</li>
+          <li><strong>Base común (<code>04_COMANDOS/etiquetas_anonimizacion.txt</code> · 97 etiquetas):</strong> solo etiquetas genéricas. Se actualiza sola desde el Kit sin volver a bajar el ZIP.</li>
+          <li><strong>Tu diccionario personal (<code>04_COMANDOS/diccionario_anonimizar.txt</code>):</strong> privado en tu PC. El actualizador <strong>nunca lo sobrescribe</strong>. Si tienes nombres de clientes o proyectos bajo NDA <strong>sin etiqueta delante</strong>, ábrelo tú con el Bloc de notas / TextEdit y añade una línea por dato (<code>ClienteReal=Cliente_A</code>). <strong>No lo escribas en el chat.</strong></li>
         </ul>
-        <p style="margin-top:8px;"><strong>Rutina en 4 pasos con cada nuevo cliente o lote:</strong></p>
-        <ol style="padding-left:18px; margin-top:4px; display:flex; flex-direction:column; gap:4px;">
-          <li>Abre <code>04_COMANDOS/diccionario_anonimizar.txt</code> con el Bloc de notas (Windows) o TextEdit (Mac).</li>
-          <li>Añade <strong>una línea por dato sensible</strong> (formato <code>DatoReal=EtiquetaSegura</code>), por ejemplo: <code>ClienteReal=Cliente_A</code>, <code>ProyectoZeta=Proyecto_X</code>, <code>Juan Perez=Responsable_1</code>, <code>2026-4455=Contrato_01</code>.</li>
-          <li>Guarda el archivo y ejecuta doble clic en <code>ANONIMIZAR_AQUI.bat</code> / <code>.command</code> (PDFs) o <code>python3 04_COMANDOS/anonimizar_documentos.py</code> (DOCX/TXT/CSV).</li>
-          <li>Revisa 5 segundos la copia ciega en <code>01_COPIAS_LIMPIAS/</code> y el semáforo <strong>Self-Check</strong>. Si ves algún nombre o código que se haya colado, <strong>NO lo pegues en el chat</strong>: añádelo a <code>diccionario_anonimizar.txt</code> y vuelve a ejecutar.</li>
-        </ol>
       </div>
     </div>
   </div>

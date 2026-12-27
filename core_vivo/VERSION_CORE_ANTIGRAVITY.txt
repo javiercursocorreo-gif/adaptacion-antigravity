@@ -1,1 +1,1 @@
-v1.11-empresa|2026-12-27|Anonimizador PDF v1.9 + etiquetas_anonimizacion.txt + guia diccionario_anonimizar.txt personal del consultor
+v1.12-empresa|2026-12-27|Caja Fuerte + Copias Anonimizadas + OCR local Mac + buscar_copia_anon.py + etiquetas_anonimizacion.txt (97)

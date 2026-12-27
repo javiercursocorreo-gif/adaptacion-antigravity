@@ -51,3 +51,8 @@
 
 ## 7. ACTUALIZACIÓN VIVA DEL CORE
 - Cuando el usuario diga *"Actualiza mi Core"*, ejecuta `python3 04_COMANDOS/actualizar_core_antigravity.py` sin tocar datos ni informes.
+
+## 8. BÚSQUEDA CIEGA POR TEMA (`04_COMANDOS/buscar_copia_anon.py`)
+- Cuando el usuario pida analizar un documento ya guardado en `00_CAJA_FUERTE_PRIVADA/` por tema o nombre coloquial (sin saber su código `doc_anon_*`), **NO abras `00_INDICE_LOCAL_SOLO_TUYO.txt`**.
+- Ejecuta en local `python3 04_COMANDOS/buscar_copia_anon.py <palabras_clave>`: el script busca dentro del índice local **sin mostrar ningún nombre real** y devuelve únicamente la ruta ciega `doc_anon_YYYYMMDD_XXXX.pdf` para abrirla y analizarla.
+- Si devuelve `SIN_COINCIDENCIAS`, lanza primero el anonimizador en lote sobre los PDFs nuevos (control `SHA-256` anti-duplicados) y repite la búsqueda.
