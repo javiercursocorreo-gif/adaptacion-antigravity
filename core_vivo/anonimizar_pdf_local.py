@@ -159,8 +159,9 @@ def build_accent_insensitive_pattern(token: str) -> str:
     return "".join(parts)
 
 
-def anonymize_text(text: str, custom_words: list):
+def anonymize_text(text: str, custom_words: list, common_labels: list = None):
     counts = {}
+    common_labels = common_labels or []
 
     def apply(label, pattern, replacement, flags=0):
         nonlocal text
@@ -268,7 +269,19 @@ def anonymize_text(text: str, custom_words: list):
         _sub_dob, text
     )
 
-    # 5. Diccionario local personalizado (insensible a tildes)
+    # 5. Etiquetas comunitarias (etiquetas_anonimizacion.txt) — oculta el valor tras cada etiqueta
+    for lbl in sorted({x.strip() for x in common_labels if x.strip()}, key=len, reverse=True):
+        lbl_pat = build_accent_insensitive_pattern(lbl).replace(r"\ ", r"\s+")
+        pat_lbl = r"(?im)((?<![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])" + lbl_pat + r"\s*[:.]\s*\r?\n?\s*)([^\n;|]{2,80})"
+        def _sub_common(m):
+            val = m.group(2).strip()
+            if val.startswith("[") and "OCULT" in val:
+                return m.group(0)
+            counts["Etiqueta comunitaria"] = counts.get("Etiqueta comunitaria", 0) + 1
+            return f"{m.group(1)}[DATO OCULTO]"
+        text = re.sub(pat_lbl, _sub_common, text)
+
+    # 6. Diccionario local personalizado (diccionario_anonimizar.txt, insensible a tildes)
     words = sorted({w.strip() for w in custom_words if w.strip()}, key=len, reverse=True)
     for w in words:
         w_pat = build_accent_insensitive_pattern(w)
@@ -409,11 +422,28 @@ def main():
         print("Plan B: si es papel, tapa la cabecera con un papelito antes de hacer la foto.")
         sys.exit(2)
 
-    # Carga solo diccionario local (no se aceptan nombres reales por el chat)
+    # Carga diccionario comunitario de etiquetas genéricas (se actualiza desde core_vivo/)
+    common_labels = []
+    seen_lbl = set()
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    for cand in [
+        os.path.join(script_dir, "etiquetas_anonimizacion.txt"),
+        os.path.join(os.path.dirname(src), "etiquetas_anonimizacion.txt"),
+    ]:
+        if os.path.isfile(cand):
+            with open(cand, "r", encoding="utf-8", errors="ignore") as f:
+                for ln in f:
+                    ln = ln.strip().rstrip(":.")
+                    if ln and not ln.startswith("#") and ln.lower() not in seen_lbl:
+                        seen_lbl.add(ln.lower())
+                        common_labels.append(ln)
+
+    # Carga diccionario personal local (opcional, típico del Consultor; nunca se sube al chat)
     custom = []
     for cand in [
         os.path.join(os.path.dirname(src), "diccionario_anonimizar.txt"),
-        os.path.join(os.path.dirname(os.path.abspath(__file__)), "diccionario_anonimizar.txt"),
+        os.path.join(script_dir, "diccionario_anonimizar.txt"),
+        os.path.join(os.path.dirname(script_dir), "04_COMANDOS", "diccionario_anonimizar.txt"),
     ]:
         if os.path.isfile(cand):
             with open(cand, "r", encoding="utf-8", errors="ignore") as f:
@@ -422,7 +452,7 @@ def main():
                     if ln and not ln.startswith("#"):
                         custom.append(ln.split("=")[0].strip())
 
-    clean, counts = anonymize_text(text, custom)
+    clean, counts = anonymize_text(text, custom, common_labels)
     level, alerts = self_check_residual(clean)
 
     out_dir = os.path.abspath(args.salida) if args.salida else os.path.join(os.path.dirname(src), "01_COPIAS_LIMPIAS")
@@ -435,6 +465,7 @@ def main():
     total_hidden = sum(counts.values())
 
     print(f"OK | Motor usado: {method}")
+    print(f"OK | Etiquetas comunitarias cargadas: {len(common_labels)} | Entradas personales cargadas: {len(custom)}")
     print(f"OK | Datos ocultados: {total_hidden} -> {counts if counts else 'ninguno automático'}")
     print(f"OK | PDF ciego creado ({pages} pag.): {os.path.basename(out_pdf)}")
     print(f"SELF-CHECK [{level}]: " + ("Sin alertas residuales." if not alerts else " | ".join(alerts)))

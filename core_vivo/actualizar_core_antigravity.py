@@ -9,15 +9,20 @@ BASE_DIR = os.path.dirname(THIS_DIR) if os.path.basename(THIS_DIR) in ("04_COMAN
 AUX_DIR = os.path.join(BASE_DIR, "99_AUXILIAR_SISTEMA")
 
 ARCHIVOS_CORE = [
-    "00_FECHA_ULTIMA_ACTUALIZACION.txt",
-    "AGENTS.md",
-    "GEMINI.md",
-    ".agents/skills/gobernanza/SKILL.md",
-    ".agents/skills/analista-gap/SKILL.md",
-    ".agents/skills/roast-room/SKILL.md",
-    ".agents/skills/verifica/SKILL.md",
-    ".agents/skills/relevo/SKILL.md",
+    ("00_FECHA_ULTIMA_ACTUALIZACION.txt", "00_FECHA_ULTIMA_ACTUALIZACION.txt"),
+    ("AGENTS.md", "AGENTS.md"),
+    ("GEMINI.md", "GEMINI.md"),
+    (".agents/skills/gobernanza/SKILL.md", ".agents/skills/gobernanza/SKILL.md"),
+    (".agents/skills/analista-gap/SKILL.md", ".agents/skills/analista-gap/SKILL.md"),
+    (".agents/skills/roast-room/SKILL.md", ".agents/skills/roast-room/SKILL.md"),
+    (".agents/skills/verifica/SKILL.md", ".agents/skills/verifica/SKILL.md"),
+    (".agents/skills/relevo/SKILL.md", ".agents/skills/relevo/SKILL.md"),
+    ("anonimizar_pdf_local.py", "04_COMANDOS/anonimizar_pdf_local.py"),
+    ("etiquetas_anonimizacion.txt", "04_COMANDOS/etiquetas_anonimizacion.txt"),
+    ("ANONIMIZAR_AQUI.command", "04_COMANDOS/ANONIMIZAR_AQUI.command"),
+    ("ANONIMIZAR_AQUI.bat", "04_COMANDOS/ANONIMIZAR_AQUI.bat"),
 ]
+# NOTA: Nunca se sobrescribe 04_COMANDOS/diccionario_anonimizar.txt (privado del consultor).
 
 def descargar_texto(url):
     req = urllib.request.Request(url, headers={"Cache-Control": "no-cache"})
@@ -39,14 +44,14 @@ def main():
     if not args.forzar and remota == local:
         print(f"[OK] Core Antigravity ya actualizado ({remota.split('|')[0]}).")
         return
-    for rel in ARCHIVOS_CORE:
-        dest = os.path.join(BASE_DIR, rel)
+    for src_rel, dst_rel in ARCHIVOS_CORE:
+        dest = os.path.join(BASE_DIR, dst_rel)
         os.makedirs(os.path.dirname(dest), exist_ok=True)
         with open(dest, "w", encoding="utf-8") as f:
-            f.write(descargar_texto(f"{BASE_URL}/{rel}"))
+            f.write(descargar_texto(f"{BASE_URL}/{src_rel}"))
     with open(ver_file, "w", encoding="utf-8") as f:
         f.write(remota + "\n")
-    print("[LISTO] Core actualizado sin tocar tus datos ni informes.")
+    print("[LISTO] Core y etiquetas comunes actualizados sin tocar tus datos, informes ni diccionario_anonimizar.txt.")
 
 if __name__ == "__main__":
     main()

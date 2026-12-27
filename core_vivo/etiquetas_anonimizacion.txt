@@ -1,0 +1,83 @@
+# ==============================================================================
+# ETIQUETAS COMUNES DE ANONIMIZACIÓN (DICCIONARIO COMUNITARIO · v1.0 · 27/12/2026)
+# ==============================================================================
+# Este fichero SÍ se actualiza desde el Kit / core_vivo/.
+# Contiene ÚNICAMENTE nombres genéricos de campos/etiquetas de documentos
+# españoles (salud, facturas, seguros, contratos).
+#
+# PROHIBIDO escribir aquí nombres reales, DNI, clientes, médicos o pólizas.
+# (Para datos privados propios, el Consultor usa diccionario_anonimizar.txt,
+# que es local y NUNCA se sobrescribe al actualizar.)
+#
+# Formato: una etiqueta por línea (sin los dos puntos).
+# Ejemplo: Referencia catastral
+# El script anonimizar_pdf_local.py oculta el valor que sigue a esa etiqueta
+# en la misma línea o en la línea siguiente.
+# ==============================================================================
+
+# --- Salud e informes médicos ---
+Paciente
+Asegurado
+Asegurada
+Titular de la póliza
+Beneficiario
+Beneficiaria
+N.º de episodio
+Numero de episodio
+N.º de petición
+Numero de peticion
+N.º de muestra
+Numero de muestra
+N.º de informe
+Numero de informe
+Médico peticionario
+Facultativo peticionario
+Médico prescriptor
+Médico solicitante
+Centro prescriptor
+Centro solicitante
+Servicio solicitante
+Procedencia
+Responsable de validación
+
+# --- Facturas, suministros y vivienda ---
+Referencia catastral
+N.º de suministro
+Numero de suministro
+N.º de contador
+Numero de contador
+N.º de póliza de suministro
+Código de contrato
+Identificador de contrato
+N.º de factura rectificativa
+Mandato SEPA
+Referencia del mandato
+Titular de la cuenta
+Titular del contrato
+Dirección de envío
+Dirección de facturación
+Domicilio fiscal
+Lugar de suministro
+
+# --- Seguros, banca y contratos ---
+Tomador
+Tomadora
+Conductor habitual
+Mediador
+Agente
+N.º de siniestro
+Numero de siniestro
+N.º de expediente
+Numero de expediente
+N.º de cuenta
+Referencia bancaria
+IBAN de cargo
+Entidad pagadora
+Pagador
+Pagadora
+Representante legal
+Administrador único
+Interviniente
+Firmante
+Persona de contacto
+Contacto

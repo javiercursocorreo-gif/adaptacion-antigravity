@@ -1,1 +1,1 @@
-v1.10-empresa|2026-12-26|Analisis Funcional de requisitos nuevos + Plan de Pruebas Exhaustivo determinista (AF + TC + SHA-256)
+v1.11-empresa|2026-12-27|Anonimizador PDF v1.9 + etiquetas_anonimizacion.txt + guia diccionario_anonimizar.txt personal del consultor
