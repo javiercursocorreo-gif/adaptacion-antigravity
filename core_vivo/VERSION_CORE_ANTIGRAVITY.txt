@@ -1,1 +1,1 @@
-v1.12-empresa|2026-12-27|Caja Fuerte + Copias Anonimizadas + OCR local Mac + buscar_copia_anon.py + etiquetas_anonimizacion.txt (97)
+v1.14-empresa|2026-12-30|Protocolo de congelacion + revision Core obligatoria al cerrar chat
