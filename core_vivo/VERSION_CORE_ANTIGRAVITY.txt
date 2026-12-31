@@ -1,1 +1,1 @@
-v1.14-empresa|2026-12-30|Protocolo de congelacion + revision Core obligatoria al cerrar chat
+v1.15-empresa|2026-12-31|Vigilante ASCII por contenido + compilacion PDF con && y <br/> ReportLab + listas aireadas con linea en blanco
