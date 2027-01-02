@@ -1,5 +1,11 @@
 # HISTORIAL DE VERSIONES — ANTIGRAVITY EMPRESA & GITLAB
 
+## v1.16-empresa (02/01/2027) — Objetividad y rigor + Carbon/Neon + Apps Script privado
+- Añadida la sección **9. Objetividad, rigor y ausencia de complacencia** (12 reglas permanentes + criterio rector) en `core_vivo/AGENTS.md` y `GEMINI.md`.
+- Actualizada la selección de modelos (`Gemini Helium` por defecto, `Carbon High` para auditorías completas/*Red Team* y `Neon High/xhigh` para depuración difícil multi-archivo).
+- Añadida recomendación de abrir **Google Apps Script / Extensiones** en ventana privada de Safari.
+- Actualizados `00_FECHA_ULTIMA_ACTUALIZACION.txt`, `ACTUALIZAR_KIT_EMPRESA.html`, `index.html` y regenerado `WORKSPACE-ANTIGRAVITY-EMPRESA-2026-12-26.zip`.
+
 ## v1.10-empresa / Portal v2.7 (26/12/2026) — Análisis Funcional + Plan de Pruebas Exhaustivo (Determinista)
 - Añadidos `validar_analisis_y_pruebas.py` y `generar_paso2_analisis_y_pruebas.py` en `99_AUXILIAR_SISTEMA/motor_gap/` (puerta determinista de 0 errores + huellas SHA-256).
 - Añadidos datasets de ejemplo completos para los 8 requisitos parciales ADMS: `analisis_funcional_nuevos.json` (`AF-001`..`AF-008`) y `plan_pruebas_exhaustivo.json` (32 casos `TC-XXX-YY`, 4 categorías obligatorias: `Positivo`, `Negativo`, `Limite`, `Regresion`).

@@ -1,19 +1,14 @@
 ========================================================
   ANTIGRAVITY EMPRESA — ESTADO DEL CORE
 ========================================================
-Versión instalada: v1.10-empresa
-Fecha de última actualización: 26/12/2026
+Versión instalada: v1.16-empresa
+Fecha de última actualización: 02/01/2027
 
-Novedades incluidas en v1.10-empresa:
-- Nuevos entregables deterministas a partir de requisitos nuevos
-  (Parcialmente Cubierto / No Cubierto) en el GAP:
-  1. Análisis Funcional estructurado (AF-XXX) con trazabilidad 100%.
-  2. Plan de Pruebas Funcionales Exhaustivo (TC-XXX-YY) con 4 categorías
-     obligatorias por requisito (Positivo, Negativo, Limite, Regresion).
-  3. Puerta de validación determinista con huellas SHA-256
-     (validar_analisis_y_pruebas.py + generar_paso2_analisis_y_pruebas.py).
-- Mantiene al 100% la Privacidad Reforzada v1.9 (00_CAJA_FUERTE_PRIVADA,
-  01_COPIAS_LIMPIAS, 5 riesgos/5 condiciones y línea roja NDA).
+Novedades incluidas en v1.16-empresa:
+- Regla permanente de objetividad, rigor y ausencia de complacencia (12 puntos).
+- Selección inteligente de modelo: Helium (día a día), Carbon High (auditorías/Red Team) y Neon (bugs complejos).
+- Google Apps Script / Extensiones siempre en ventana privada de Safari.
+- Mantiene íntegros el flujo determinista AF + Pruebas Exhaustivas (v1.10), Privacidad Reforzada (v1.9) y mejoras previas (v1.15).
 
 CÓMO SABER SI ESTÁS AL DÍA:
 Compara la fecha de arriba con la que aparece en el portal

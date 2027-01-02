@@ -1,1 +1,1 @@
-v1.15-empresa|2026-12-31|Vigilante ASCII por contenido + compilacion PDF con && y <br/> ReportLab + listas aireadas con linea en blanco
+v1.16-empresa|2027-01-02|Objetividad y rigor (12 reglas) + seleccion Carbon/Neon + Apps Script en ventana privada
